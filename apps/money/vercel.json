@@ -1,0 +1,186 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "cd ../.. && npm install --workspace=@clear-web/money --include-workspace-root --no-audit --no-fund",
+  "buildCommand": "cd ../.. && npx turbo run build --filter=@clear-web/money",
+  "outputDirectory": "dist",
+  "ignoreCommand": "bash ../../scripts/vercel-ignore.sh apps/money",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/static/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(css|js)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/capital",
+      "destination": "https://coop.useclear.org/capital",
+      "statusCode": 301
+    },
+    {
+      "source": "/contribute",
+      "destination": "https://coop.useclear.org/contribute",
+      "statusCode": 301
+    },
+    {
+      "source": "/coop",
+      "destination": "https://coop.useclear.org/coop",
+      "statusCode": 301
+    },
+    {
+      "source": "/directory",
+      "destination": "https://coop.useclear.org/directory",
+      "statusCode": 301
+    },
+    {
+      "source": "/directory/:path+",
+      "destination": "https://coop.useclear.org/directory/:path+",
+      "statusCode": 301
+    },
+    {
+      "source": "/events",
+      "destination": "https://coop.useclear.org/events",
+      "statusCode": 301
+    },
+    {
+      "source": "/events/:path+",
+      "destination": "https://coop.useclear.org/events/:path+",
+      "statusCode": 301
+    },
+    {
+      "source": "/housing",
+      "destination": "https://coop.useclear.org/housing",
+      "statusCode": 301
+    },
+    {
+      "source": "/how",
+      "destination": "https://coop.useclear.org/how",
+      "statusCode": 301
+    },
+    {
+      "source": "/join",
+      "destination": "https://coop.useclear.org/join",
+      "statusCode": 301
+    },
+    {
+      "source": "/shop",
+      "destination": "https://coop.useclear.org/shop",
+      "statusCode": 301
+    },
+    {
+      "source": "/shop/:path+",
+      "destination": "https://coop.useclear.org/shop/:path+",
+      "statusCode": 301
+    },
+    {
+      "source": "/shops",
+      "destination": "https://coop.useclear.org/shops",
+      "statusCode": 301
+    },
+    {
+      "source": "/shops/:path+",
+      "destination": "https://coop.useclear.org/shops/:path+",
+      "statusCode": 301
+    },
+    {
+      "source": "/style",
+      "destination": "https://coop.useclear.org/style",
+      "statusCode": 301
+    },
+    {
+      "source": "/capital.html",
+      "destination": "https://coop.useclear.org/capital.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/clearcapital",
+      "destination": "https://coop.useclear.org/clearcapital",
+      "statusCode": 301
+    },
+    {
+      "source": "/clearcapital.html",
+      "destination": "https://coop.useclear.org/clearcapital.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/brand/:path+",
+      "destination": "https://coop.useclear.org/brand/:path+",
+      "statusCode": 301
+    },
+    {
+      "source": "/card/:path+",
+      "destination": "https://coop.useclear.org/card/:path+",
+      "statusCode": 301
+    },
+    {
+      "source": "/icon-192.png",
+      "destination": "https://coop.useclear.org/icon-192.png",
+      "statusCode": 301
+    },
+    {
+      "source": "/icon-512.png",
+      "destination": "https://coop.useclear.org/icon-512.png",
+      "statusCode": 301
+    },
+    {
+      "source": "/logo.svg",
+      "destination": "https://coop.useclear.org/logo.svg",
+      "statusCode": 301
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/s/:path*",
+      "destination": "https://rewards.useclear.org/s/:path*"
+    },
+    {
+      "source": "/_rw/:path*",
+      "destination": "https://rewards.useclear.org/_rw/:path*"
+    },
+    {
+      "source": "/p/:path*",
+      "destination": "https://app.useclear.org/p/:path*"
+    },
+    {
+      "source": "/r/:path*",
+      "destination": "https://app.useclear.org/r/:path*"
+    },
+    {
+      "source": "/assets/:path*",
+      "destination": "https://app.useclear.org/assets/:path*"
+    },
+    {
+      "source": "/api/shop/:path*",
+      "destination": "https://coop.useclear.org/api/shop/:path*"
+    }
+  ]
+}
