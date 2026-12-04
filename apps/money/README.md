@@ -40,6 +40,20 @@ npm test -w @clear-web/money
 
 `dist/` also gets `sitemap.xml`, without `invite` and `joined`, and `robots.txt`.
 
+## Patches on top of the source
+
+The design source arrives as a zip; `site/` is re-synced from it. These changes live in `site/` itself and have to be re-applied after every re-sync:
+
+1. **`site/assets/` becomes `site/static/`.** Change the four references in `shell.html` and the five font URLs in `css/base.css`.
+2. **The footer's `{{site:…}}` placeholders in `sections/footer.html`:**
+   - the co-op column: `coop`, `coop-host`, `coop-housing`, `coop-shops`;
+   - the Legal column: `terms`, `privacy`, `card-agreement`, `points-terms`;
+   - the legal line: `legal`.
+3. **`js/base.js`: the hero waitlist forms.** These are the forms outside `[data-wl]`: `hero`, `cp-hero`, `rw-hero`, `er-hero`, `sf-hero` and `er-members`. They hand their email to the join section's form and submit it there, so `js/join.js` sends it. In the source they're a prototype mock that says "You're on the list" and sends nothing.
+4. **`css/join.css`: `#joined [hidden] { display: none !important; }`.** Without it, the confirmation page shows the sample share link and the Share button in states that have no link.
+
+`test/patches.test.mjs` fails until all four are back.
+
 ## The waitlist
 
 `js/join.js` owns the flow, and its header comment is the contract.
