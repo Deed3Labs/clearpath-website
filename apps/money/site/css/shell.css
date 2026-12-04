@@ -1,6 +1,6 @@
 /* Header + mobile sheet. Owned by the lead. */
 .site-head {
-  --hd-bg: rgba(223,227,222,.97); --hd-fg: var(--ink); --hd-fg2: var(--ink-70); --hd-btn: var(--ink); --hd-btn-fg: var(--on-ink);
+  --hd-bg: var(--paper); --hd-fg: var(--ink); --hd-fg2: var(--ink-70); --hd-btn: var(--ink); --hd-btn-fg: var(--on-ink);
   color: var(--hd-fg);
   transition: background-color .7s var(--ease), color .45s var(--ease), border-color .3s var(--ease);
 }
@@ -17,8 +17,12 @@
 .site-head .nav-menu { color: var(--hd-fg); }
 .site-head .btn-ink { background: var(--hd-btn); color: var(--hd-btn-fg); transition: background-color .45s var(--ease), color .45s var(--ease); }
 .site-head[data-tone="cobalt"] .live, .site-head[data-tone="ink"] .live { background: var(--green); box-shadow: none; }
-.site-head { position: sticky; top: 0; z-index: 40; background: var(--hd-bg); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid transparent; }
+/* Opaque, and no backdrop-filter: iOS 26 Safari paints the status bar from a sticky header's
+   background-color, but reads a blurred one as "several colours" and falls back to the page's. */
+.site-head { position: sticky; top: 0; z-index: 40; background-color: var(--hd-bg); border-bottom: 1px solid transparent; }
 .site-head.scrolled { border-bottom-color: var(--ink-13); }
+/* Over a section that sets the header's colour (story's paper Earn step included), no hairline. */
+.site-head.on-band { border-bottom-color: transparent; }
 .site-head-in { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: inline-flex; align-items: center; gap: 9px; font-family: var(--f-display); font-weight: 800; font-size: 21px; letter-spacing: -0.035em; color: var(--ink); }
 .brand svg { width: 22px; height: 22px; }

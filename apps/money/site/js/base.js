@@ -35,17 +35,25 @@
     /* The header takes the colour of whatever section sits under it
        (any element with data-head="green|cobalt|ink|amber"; paper otherwise). */
     const toned = () => [...document.querySelectorAll('[data-head]')];
+    /* theme-color follows the header for browsers that still read it (Safari before 26, Chrome
+       on Android); Safari 26 reads the header's own background. Patched in clearpath-website. */
+    const theme = document.querySelector('meta[name="theme-color"]');
     let tone = '';
     const onScroll = () => {
       head.classList.toggle('scrolled', window.scrollY > 8);
       const y = head.getBoundingClientRect().bottom + 1;   // the line just under the header: at the top of the page that is the hero
-      let t = 'paper';
+      let t = 'paper', band = false;
       for (const el of toned()) {
         if (!el.offsetHeight) continue;            // hidden at this width
         const r = el.getBoundingClientRect();
-        if (r.top <= y && r.bottom > y) t = el.dataset.head;
+        if (r.top <= y && r.bottom > y) { t = el.dataset.head; band = true; }
       }
-      if (t !== tone) { tone = t; head.dataset.tone = t; }
+      head.classList.toggle('on-band', band);
+      if (t !== tone) {
+        tone = t; head.dataset.tone = t;
+        const c = getComputedStyle(head).getPropertyValue('--hd-bg').trim();
+        if (theme && c) theme.content = c;
+      }
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });

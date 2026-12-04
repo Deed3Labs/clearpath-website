@@ -26,3 +26,19 @@ test('3. the hero waitlist forms hand their email to the join section instead of
 test("4. the confirmation page hides what it marks [hidden]", () => {
   assert.match(read('css/join.css'), /#joined \[hidden\] \{ display: none !important; \}/);
 });
+
+test("5. the header is opaque with no backdrop-filter, drops its hairline over a band, and drives theme-color", () => {
+  const shell = read('css/shell.css');
+  assert.match(shell, /--hd-bg: var\(--paper\);/);
+  assert.doesNotMatch(shell.replace(/\/\*[^]*?\*\//g, ""), /\.site-head \{[^}]*backdrop-filter/);
+  assert.match(shell, /\.site-head\.on-band \{ border-bottom-color: transparent; \}/);
+  const b = read('js/base.js');
+  assert.match(b, /head\.classList\.toggle\('on-band', band\)/);
+  assert.match(b, /theme\.content = c/);
+});
+
+test("6. the story stage's colour runs under the address bar on phones", () => {
+  const s = read('css/story.css');
+  assert.match(s, /#story \.st-stage \{ height: 100vh; height: 100lvh; \}/);
+  assert.match(s, /#story \.st-in \{ height: 100vh; height: 100svh; \}/);
+});
