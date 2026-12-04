@@ -1,0 +1,16 @@
+{
+  "name": "@clear-web/site-config",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "license": "UNLICENSED",
+  "description": "Shared config for Clear's websites: origins, cross-site links, the footer legal line, the waitlist endpoint variable, analytics hosts",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./index.js" }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}
