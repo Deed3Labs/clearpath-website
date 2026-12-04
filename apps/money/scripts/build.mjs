@@ -12,17 +12,44 @@
 //   2. Links between the pages are clean (/card, not card.html), so a click isn't a redirect.
 //   3. Each page has a canonical link on https://useclear.org.
 //   4. js/join.js gets the waitlist endpoint, from NEXT_PUBLIC_JOIN_ENDPOINT at build time.
+//   5. The footer's "The co-op" links go to coop.useclear.org (from @clear-web/site-config):
+//      the published build linked useclear.org, which is this site now, and had "#" for
+//      Housing and For shops.
 // dist/ also gets sitemap.xml and robots.txt.
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { JOIN_ENDPOINT_ENV as JOIN_ENV, LEGAL_LINE, LINKS, ORIGINS, host } from '@clear-web/site-config';
 
 export const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const SITE = path.join(APP, 'site');
 export const DIST = path.join(APP, 'dist');
-export const ORIGIN = 'https://useclear.org';
-export const JOIN_ENDPOINT_ENV = 'NEXT_PUBLIC_JOIN_ENDPOINT';
+export const ORIGIN = ORIGINS.apex;
+export const JOIN_ENDPOINT_ENV = JOIN_ENV;
+
+/* {{site:…}} placeholders in the sections, filled from @clear-web/site-config: the footer's links
+   to the co-op site and the legal line both footers share. Reference mode fills them with what
+   the published build had, so it still matches build.py byte for byte. */
+export const FILL = {
+  coop: LINKS.money.coop,
+  'coop-host': host(LINKS.money.coop),
+  'coop-housing': LINKS.money.housing,
+  'coop-shops': LINKS.money.shops,
+  legal: LEGAL_LINE,
+};
+export const REFERENCE_FILL = {
+  coop: 'https://useclear.org',
+  'coop-host': 'useclear.org',
+  'coop-housing': '#',
+  'coop-shops': '#',
+  legal: 'Clear is a member-owned cooperative, not a bank.',
+};
+const fill = (page, values) =>
+  page.replace(/\{\{site:([a-z-]+)\}\}/g, (_, k) => {
+    if (!(k in values)) throw new Error(`unknown placeholder {{site:${k}}}`);
+    return values[k];
+  });
 
 /* The pages, as build.py's PAGES: each page's sections in order, its title and description, and
    the nav link that marks it current. */
@@ -91,8 +118,10 @@ export function assemble(file, { reference = false } = {}) {
   if (desc) page = page.replace(/<meta name="description" content="[^"]*">/, () => `<meta name="description" content="${desc}">`);
   if (nav) page = swap(page, `href="${nav}"`, `href="${nav}" aria-current="page"`);
 
-  /* build.py's output still had the static folder under its old name. */
-  if (reference) return swap(page, '"static/', '"assets/');
+  /* build.py's output: the published links, and the static folder under its old name. */
+  if (reference) return swap(fill(page, REFERENCE_FILL), '"static/', '"assets/');
+  // 5. the links to the co-op site, and the shared legal line
+  page = fill(page, FILL);
 
   // 2. clean links between the pages
   const names = Object.keys(PAGES).map((f) => f.replace(/\.html$/, '')).join('|');

@@ -14,25 +14,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ORIGINS as SITE_ORIGINS, PRINTED_PATHS } from '@clear-web/site-config';
 import { APP, PAGES, pagePath } from './build.mjs';
 
 const COOP_APP = path.resolve(APP, '..', 'coop');
-export const ORIGINS = {
-  coop: 'https://coop.useclear.org',
-  rewards: 'https://rewards.useclear.org',
-  app: 'https://app.useclear.org',
-};
+export const ORIGINS = SITE_ORIGINS;
 
 /* Paths this site serves itself. A co-op redirect may never take one of them. */
 export const OWN = [...Object.keys(PAGES).map(pagePath), '/css', '/js', '/static', '/sitemap.xml', '/robots.txt'];
-/* The printed paths and where they go. */
-export const PRINTED = [
-  ['/s/:path*', `${ORIGINS.rewards}/s/:path*`],
-  ['/_rw/:path*', `${ORIGINS.rewards}/_rw/:path*`],
-  ['/p/:path*', `${ORIGINS.app}/p/:path*`],
-  ['/r/:path*', `${ORIGINS.app}/r/:path*`],
-  ['/assets/:path*', `${ORIGINS.app}/assets/:path*`],
-];
+/* The printed paths and where they go, from @clear-web/site-config. */
+export const PRINTED = PRINTED_PATHS.map((p) => [p.source, p.destination]);
 const PRINTED_ROOTS = PRINTED.map(([s]) => s.split('/')[1]);
 
 /* Every co-op path on the apex, from the co-op app itself. */
