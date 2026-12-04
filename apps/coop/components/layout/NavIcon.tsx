@@ -1,3 +1,5 @@
+import { DOCS } from '@/content/nav';
+
 /* Small line icons for the Community and Resources links, drawn at the same weight as the
    shop's bag pill so the two read as one family. Decorative: the link text
    already says where it goes. */
@@ -39,7 +41,7 @@ export function NavIcon({ href, size = 18 }: { href: string; size?: number }) {
       </svg>
     );
   }
-  if (href === 'https://docs.useclear.org') {
+  if (href === DOCS.href) {
     return (
       <svg {...common}>
         <path d="M4 2.5h7.5L14 5v10.5H4z" />

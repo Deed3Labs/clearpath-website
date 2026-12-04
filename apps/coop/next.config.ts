@@ -1,9 +1,10 @@
 import path from 'node:path';
 import type { NextConfig } from 'next';
+import { ORIGINS } from '@clear-web/site-config';
 
 /* Where the apex's app paths are served from (Clear's monorepo, Deed3Labs/Protocol-Contracts). */
-const REWARDS = (process.env.REWARDS_ORIGIN || 'https://rewards.useclear.org').replace(/\/+$/, '');
-const APP = (process.env.CLEAR_APP_ORIGIN || 'https://app.useclear.org').replace(/\/+$/, '');
+const REWARDS = (process.env.REWARDS_ORIGIN || ORIGINS.rewards).replace(/\/+$/, '');
+const APP = (process.env.CLEAR_APP_ORIGIN || ORIGINS.app).replace(/\/+$/, '');
 
 const config: NextConfig = {
   reactStrictMode: true,

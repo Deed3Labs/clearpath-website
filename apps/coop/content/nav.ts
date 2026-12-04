@@ -6,6 +6,8 @@
  * 1080px. /join is a button rather than a nav link, which is what keeps the
  * count at five without hiding it. Easy to promote later if that is wrong. */
 
+import { ORIGINS } from '@clear-web/site-config';
+
 export type Route = { href: string; label: string };
 
 export const NAV: readonly Route[] = [
@@ -59,7 +61,7 @@ export const COMMUNITY: { label: string; links: (Route & { note: string })[] } =
 
 /* The reader docs at docs.useclear.org: a separate site, so not in ROUTES.
    In the footer under The co-op, and in the mobile sheet's Resources. */
-export const DOCS: Route = { href: 'https://docs.useclear.org', label: 'Documentation' };
+export const DOCS: Route = { href: ORIGINS.docs, label: 'Documentation' };
 
 export const RESOURCES: { label: string; links: (Route & { note: string })[] } = {
   label: 'Resources',

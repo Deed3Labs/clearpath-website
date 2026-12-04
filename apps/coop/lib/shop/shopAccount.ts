@@ -1,4 +1,5 @@
 import { createHmac, createPublicKey, generateKeyPairSync, randomBytes, sign, timingSafeEqual, verify, type KeyObject } from 'node:crypto';
+import { ORIGINS } from '@clear-web/site-config';
 
 /* The shop account: who is checking out a pre-order.
  *
@@ -184,7 +185,7 @@ export function mockToken(state: string, shop: Shop = MOCK_SHOP, now = Math.floo
 
 /* Where "Sign in to your shop" / "Set up a shop" go. */
 export function connectUrl(returnTo: string, state: string, setup: boolean): string {
-  const base = process.env.MERCHANT_CONNECT_URL || 'https://merchant.useclear.org/connect';
+  const base = process.env.MERCHANT_CONNECT_URL || `${ORIGINS.merchant}/connect`;
   const u = new URL(base);
   u.searchParams.set('return', returnTo);
   u.searchParams.set('state', state);
