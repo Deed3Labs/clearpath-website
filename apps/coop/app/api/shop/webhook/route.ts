@@ -9,7 +9,7 @@ export const runtime = 'nodejs';
 /* Stripe fulfilment webhook.
  *
  * In the Stripe dashboard, add an endpoint at
- *   https://useclear.org/api/shop/webhook
+ *   https://coop.useclear.org/api/shop/webhook
  * subscribed to `checkout.session.completed`, and put its signing secret in
  * STRIPE_WEBHOOK_SECRET. Test mode and live mode have separate endpoints and
  * separate secrets. Locally:

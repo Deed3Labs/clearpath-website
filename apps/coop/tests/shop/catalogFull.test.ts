@@ -21,14 +21,14 @@ test('a full record is the product without its drawing: nothing else left out, n
 });
 
 test('?full=1 needs the token: without it, the summary', async () => {
-  const open = await get('https://www.useclear.org/api/shop/catalog?full=1');
+  const open = await get('https://coop.useclear.org/api/shop/catalog?full=1');
   assert.ok(open.products.every((p: Record<string, unknown>) => !('description' in p)));
-  const wrong = await get('https://www.useclear.org/api/shop/catalog?full=1', 'nope');
+  const wrong = await get('https://coop.useclear.org/api/shop/catalog?full=1', 'nope');
   assert.ok(wrong.products.every((p: Record<string, unknown>) => !('description' in p)));
-  const whole = await get('https://www.useclear.org/api/shop/catalog?full=1', 'token-for-tests');
+  const whole = await get('https://coop.useclear.org/api/shop/catalog?full=1', 'token-for-tests');
   assert.equal(whole.products.length, PRODUCTS.length);
   assert.deepEqual(whole.products[0], JSON.parse(JSON.stringify(full(PRODUCTS[0]))));
-  assert.deepEqual(whole.moved, (await get('https://www.useclear.org/api/shop/catalog', 'token-for-tests')).moved);
+  assert.deepEqual(whole.moved, (await get('https://coop.useclear.org/api/shop/catalog', 'token-for-tests')).moved);
   // with the token and no ?full=1, the summary as before
-  assert.ok((await get('https://www.useclear.org/api/shop/catalog', 'token-for-tests')).products.every((p: Record<string, unknown>) => !('description' in p)));
+  assert.ok((await get('https://coop.useclear.org/api/shop/catalog', 'token-for-tests')).products.every((p: Record<string, unknown>) => !('description' in p)));
 });

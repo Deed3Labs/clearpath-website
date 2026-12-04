@@ -1,8 +1,9 @@
 import type { MetadataRoute } from 'next';
+import { ORIGINS } from '@clear-web/site-config';
 import { ROUTES } from '@/content/nav';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = 'https://useclear.org';
+  const base = ORIGINS.coop;
   return [
     { url: `${base}/`, changeFrequency: 'weekly', priority: 1 },
     ...ROUTES.map((r) => ({
