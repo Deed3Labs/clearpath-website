@@ -1,0 +1,52 @@
+// The committed vercel.json is what scripts/vercel-config.mjs makes of the co-op app today.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { OWN, PRINTED, render, vercelConfig } from '../scripts/vercel-config.mjs';
+
+const committed = fs.readFileSync(new URL('../vercel.json', import.meta.url), 'utf8');
+const config = vercelConfig();
+/* path-to-regexp's :path* also matches the bare folder; :path+ needs at least one segment */
+const matches = (source, p) => new RegExp(`^${source.replace(/\/:path\+$/, '/.+').replace(/\/:path\*$/, '(/.*)?')}$`).test(p);
+
+test('vercel.json is up to date (run: node apps/money/scripts/vercel-config.mjs)', () => {
+  assert.equal(committed, render());
+});
+
+test('the printed paths go where the co-op site sent them', () => {
+  const next = fs.readFileSync(new URL('../../coop/next.config.ts', import.meta.url), 'utf8');
+  const rewards = next.match(/REWARDS_ORIGIN \|\| '([^']+)'/)?.[1];
+  const app = next.match(/CLEAR_APP_ORIGIN \|\| '([^']+)'/)?.[1];
+  assert.deepEqual(
+    config.rewrites.filter((r) => !r.source.startsWith('/api/')).map((r) => [r.source, r.destination]),
+    [
+      ['/s/:path*', `${rewards}/s/:path*`],
+      ['/_rw/:path*', `${rewards}/_rw/:path*`],
+      ['/p/:path*', `${app}/p/:path*`],
+      ['/r/:path*', `${app}/r/:path*`],
+      ['/assets/:path*', `${app}/assets/:path*`],
+    ],
+  );
+  assert.deepEqual(PRINTED.map(([s]) => s), ['/s/:path*', '/_rw/:path*', '/p/:path*', '/r/:path*', '/assets/:path*']);
+});
+
+test("no redirect takes one of this site's pages or a printed path", () => {
+  for (const r of config.redirects) {
+    for (const own of [...OWN, '/s/x', '/p/x', '/r/x', '/_rw/x', '/assets/x']) assert.ok(!matches(r.source, own), `${r.source} catches ${own}`);
+  }
+});
+
+test('the co-op paths move to coop.useclear.org, 301, same path', () => {
+  const to = (p) => config.redirects.find((r) => matches(r.source, p));
+  for (const p of ['/coop', '/how', '/capital', '/capital.html', '/clearcapital', '/clearcapital.html', '/contribute', '/housing', '/directory', '/directory/mi-casa', '/events', '/events/calendar.ics', '/shop', '/shop/logo-tee', '/shops', '/shops/tools', '/style', '/join', '/brand/clear-mark-ink.svg', '/card/fallback.webp']) {
+    const r = to(p);
+    assert.ok(r, `${p} has no redirect`);
+    assert.equal(r.statusCode, 301, p);
+    assert.match(r.destination, /^https:\/\/coop\.useclear\.org\//, p);
+  }
+});
+
+test('/api/shop/* is rewritten to the co-op site, not redirected', () => {
+  assert.deepEqual(config.rewrites.at(-1), { source: '/api/shop/:path*', destination: 'https://coop.useclear.org/api/shop/:path*' });
+  assert.ok(!config.redirects.some((r) => r.source.startsWith('/api')));
+});
