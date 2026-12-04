@@ -42,6 +42,16 @@
   ],
   "redirects": [
     {
+      "source": "/w/:code",
+      "destination": "/invite?ref=:code",
+      "statusCode": 307
+    },
+    {
+      "source": "/i/:code",
+      "destination": "/invite?invite=:code",
+      "statusCode": 307
+    },
+    {
       "source": "/capital",
       "destination": "https://coop.useclear.org/capital",
       "statusCode": 301

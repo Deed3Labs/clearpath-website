@@ -9,6 +9,9 @@
 //   - a 301 for every co-op path, to the same path on coop.useclear.org with its query string,
 //     read from the co-op app's route table, its redirects and its public folders so the list
 //     can't drift from the site it points to.
+//   - the waitlist's share links: /w/<code> (a waitlister's) to /invite?ref=<code>, and
+//     /i/<code> (a member's invite) to /invite?invite=<code>. Temporary (307): they're links people
+//     share, not addresses that moved. Separate from the printed paths.
 //   - a rewrite (not a redirect: POST bodies and the Stripe signature must survive) of
 //     /api/shop/* to the co-op site, so Stripe and Shippo calls to the old address keep working.
 import fs from 'node:fs';
@@ -20,8 +23,13 @@ import { APP, PAGES, pagePath } from './build.mjs';
 const COOP_APP = path.resolve(APP, '..', 'coop');
 export const ORIGINS = SITE_ORIGINS;
 
+/* The waitlist's share links, to the invite page with the code as it expects it. */
+export const SHARE_LINKS = [
+  { source: '/w/:code', destination: '/invite?ref=:code', statusCode: 307 },
+  { source: '/i/:code', destination: '/invite?invite=:code', statusCode: 307 },
+];
 /* Paths this site serves itself. A co-op redirect may never take one of them. */
-export const OWN = [...Object.keys(PAGES).map(pagePath), '/css', '/js', '/static', '/sitemap.xml', '/robots.txt'];
+export const OWN = [...Object.keys(PAGES).map(pagePath), '/w', '/i', '/css', '/js', '/static', '/sitemap.xml', '/robots.txt'];
 /* The printed paths and where they go, from @clear-web/site-config. */
 export const PRINTED = PRINTED_PATHS.map((p) => [p.source, p.destination]);
 const PRINTED_ROOTS = PRINTED.map(([s]) => s.split('/')[1]);
@@ -60,7 +68,7 @@ export function coopPaths() {
 }
 
 export function vercelConfig() {
-  const redirects = [];
+  const redirects = [...SHARE_LINKS];
   for (const r of coopPaths()) {
     // /card is this site's page; the co-op's /card/* files still move
     if (!r.filesOnly) redirects.push({ source: r.path, destination: `${ORIGINS.coop}${r.path}`, statusCode: 301 });

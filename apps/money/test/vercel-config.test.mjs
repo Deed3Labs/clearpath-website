@@ -50,3 +50,11 @@ test('/api/shop/* is rewritten to the co-op site, not redirected', () => {
   assert.deepEqual(config.rewrites.at(-1), { source: '/api/shop/:path*', destination: 'https://coop.useclear.org/api/shop/:path*' });
   assert.ok(!config.redirects.some((r) => r.source.startsWith('/api')));
 });
+
+test('the waitlist share links go to the invite page, kept apart from the printed paths', () => {
+  const r = (s) => config.redirects.find((x) => x.source === s);
+  assert.deepEqual(r('/w/:code'), { source: '/w/:code', destination: '/invite?ref=:code', statusCode: 307 });
+  assert.deepEqual(r('/i/:code'), { source: '/i/:code', destination: '/invite?invite=:code', statusCode: 307 });
+  assert.ok(!config.rewrites.some((x) => /^\/(w|i|invite|joined)\b/.test(x.source)));
+  for (const p of ['/invite', '/joined', '/w/ABC', '/i/7KQ2M-RX4PA']) assert.ok(!config.redirects.some((x) => x.destination.startsWith('https://coop.') && matches(x.source, p)), p);
+});
