@@ -42,3 +42,9 @@ test("6. the story stage's colour runs under the address bar on phones", () => {
   assert.match(s, /#story \.st-stage \{ height: 100vh; height: 100lvh; \}/);
   assert.match(s, /#story \.st-in \{ height: 100vh; height: 100svh; \}/);
 });
+
+test("7. sf-traps' description size stays off the section's eyebrow", () => {
+  const s = read('css/sf-traps.css');
+  assert.match(s, /^#sf-traps li p \{/m);
+  assert.doesNotMatch(s, /^#sf-traps p \{/m);
+});
