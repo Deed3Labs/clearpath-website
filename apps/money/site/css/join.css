@@ -18,6 +18,10 @@
    Used by #join on every page and by the invite page. The invite code is a dashed pill above the
    email pill: a ticket stub, not a second form. A successful signup goes to joined.html. */
 [data-wl] [hidden] { display: none !important; }
+/* The confirmation page sets [hidden] on its share block (only a new place in line has a link) and
+   on the native Share button (only where navigator.share exists); .fs-act and .btn would show them
+   anyway. Patched in clearpath-website. */
+#joined [hidden] { display: none !important; }
 [data-wl] { --wl-err: #9B2C22; }
 [data-wl] .wl-ask { display: grid; justify-items: center; gap: 14px; width: 100%; }
 [data-wl] .join-note { font-size: var(--t-small); line-height: 1.5; color: var(--ink-70); }

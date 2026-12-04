@@ -53,12 +53,20 @@
     document.addEventListener('head:retone', onScroll);
   }
 
-  /* Waitlist forms: mock submit for the prototype. */
+  /* Waitlist forms outside the join section (the heroes, er-members): hand the email to the join
+     section's form and submit that, so js/join.js sends it to the waitlist and, on success, goes
+     to joined.html. A problem (a bad address, the API failing) shows in the join section, so the
+     page scrolls there. Patched in clearpath-website: the prototype's mock said "You're on the
+     list" and sent nothing. */
   document.querySelectorAll('form.waitlist').forEach((f) => !f.closest('[data-wl]') && f.addEventListener('submit', (e) => {
     e.preventDefault();
-    const note = f.parentElement.querySelector('[data-waitlist-note]');
-    if (note) note.textContent = "You're on the list. Your invite comes by email.";
-    f.querySelector('input')?.blur();
+    const main = document.querySelector('#join [data-wl] form.waitlist');
+    if (!main) { location.hash = 'join'; return; }
+    const from = f.querySelector('input[type=email]');
+    main.querySelector('input[type=email]').value = from ? from.value.trim() : '';
+    from?.blur();
+    document.getElementById('join').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+    main.requestSubmit();
   }));
 
   if (reduced || !window.gsap) {
