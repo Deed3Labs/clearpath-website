@@ -1,0 +1,9 @@
+{
+  "_": "sha256 of each page in reference-build/ (build.py output, self-hosted fonts and GSAP), as published 2026-12-03. The folder itself is not committed.",
+  "card.html": "c6441f8c4aadef011ff2054eee880ef5b85e9d00bf14a65b84c99b7339af5c29",
+  "earn.html": "7adb9975f044f78b4eda0c22a928084608711f9562f8dbef5b3b7216cf30d846",
+  "help.html": "7b0a84e4fc4de5d4e2065d7d866767aad278d001632b003f870efb1b72c4d33e",
+  "index.html": "e3e380cc6e2bdcf4d8be0bbea99aecca9b8833938fea01f91e3bf2b112d944d4",
+  "rewards.html": "b98bb2f5608ec07b03e95e7856fedf283bb1aeffab795cb3d08aff50deedf10f",
+  "safety.html": "14e276b468d0c26c6b6e5e09bc6f1a0b45fedfdfa8996dea173c11d45cec1bfc"
+}
