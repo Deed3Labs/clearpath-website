@@ -1,0 +1,13 @@
+<div class="wl-ask" data-wl-ask>
+  <div class="wl-code" data-wl-code hidden>
+    <label class="label wl-code-lab" for="wl-code">Invite code</label>
+    <input id="wl-code" name="invite" form="wl-form" placeholder="XXXXX-XXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12">
+    <button class="wl-code-x" type="button" data-wl-code-off aria-label="Remove invite code"><svg viewBox="0 0 32 32" class="ci" aria-hidden="true"><path d="M17.4141 16 24 9.4141 22.5859 8 16 14.5859 9.4143 8 8 9.4141 14.5859 16 8 22.5859 9.4143 24 16 17.4141 22.5859 24 24 22.5859 17.4141 16z"/></svg></button>
+  </div>
+  <form id="wl-form" class="waitlist" action="#" novalidate>
+    <input type="email" name="email" placeholder="Email address" aria-label="Email address" autocomplete="email" required>
+    <button class="btn btn-ink" type="submit"><span class="live"></span><span data-wl-cta>Join the waitlist</span></button>
+  </form>
+  <p class="wl-err" data-wl-err role="alert" hidden></p>
+  <p class="join-note" data-waitlist-note><span data-wl-note>Invites go out by email, in line order.</span> <button class="wl-skip" type="button" data-wl-code-on>Have an invite? Skip the line</button></p>
+</div>

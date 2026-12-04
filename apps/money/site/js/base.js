@@ -54,7 +54,7 @@
   }
 
   /* Waitlist forms: mock submit for the prototype. */
-  document.querySelectorAll('form.waitlist').forEach((f) => f.addEventListener('submit', (e) => {
+  document.querySelectorAll('form.waitlist').forEach((f) => !f.closest('[data-wl]') && f.addEventListener('submit', (e) => {
     e.preventDefault();
     const note = f.parentElement.querySelector('[data-waitlist-note]');
     if (note) note.textContent = "You're on the list. Your invite comes by email.";
