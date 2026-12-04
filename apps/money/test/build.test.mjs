@@ -1,0 +1,70 @@
+// node --test test/*.test.mjs — the Node build against build.py's published output.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { PAGES, ORIGIN, assemble, buildSite, pagePath } from '../scripts/build.mjs';
+
+const sha = (s) => createHash('sha256').update(s).digest('hex');
+const REFERENCE = JSON.parse(fs.readFileSync(new URL('./reference-build.sha256.json', import.meta.url), 'utf8'));
+const FILES = Object.keys(PAGES);
+
+test('the pages are the ones the review build published', () => {
+  assert.deepEqual([...FILES].sort(), Object.keys(REFERENCE).filter((k) => k !== '_').sort());
+});
+
+for (const file of FILES) {
+  test(`${file}: reference mode is build.py's output, byte for byte`, () => {
+    assert.equal(sha(assemble(file, { reference: true })), REFERENCE[file]);
+  });
+
+  test(`${file}: the site differs from it only by the intended changes`, () => {
+    const names = FILES.map((f) => f.replace(/\.html$/, '')).join('|');
+    const expected = assemble(file, { reference: true })
+      .split('"assets/').join('"static/')
+      .replace(new RegExp(`href="(${names})\\.html(#[^"]*)?"`, 'g'), (_, n, h = '') => `href="${pagePath(`${n}.html`)}${h}"`)
+      .replace(/(<meta name="description" content="[^"]*">)/, (m) => `${m}\n<link rel="canonical" href="${ORIGIN}${pagePath(file)}">`);
+    assert.equal(assemble(file), expected);
+  });
+}
+
+test('no page links to another by its .html name, or into assets/', () => {
+  for (const file of FILES) {
+    const page = assemble(file);
+    assert.doesNotMatch(page, /href="[a-z]+\.html/, file);
+    assert.doesNotMatch(page, /"(\.\.\/)?assets\//, file);
+    assert.equal(page.match(/<link rel="canonical"/g)?.length, 1, file);
+  }
+});
+
+test('the build writes the pages, the static files, the endpoint, a sitemap and robots.txt', () => {
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'money-'));
+  try {
+    buildSite({ env: { NEXT_PUBLIC_JOIN_ENDPOINT: 'https://formspree.io/f/test' }, out, log: () => {} });
+    for (const file of FILES) assert.ok(fs.existsSync(path.join(out, file)), file);
+    for (const f of ['static/fonts/bricolage.woff2', 'static/js/gsap.min.js', 'css/base.css', 'js/join.js']) assert.ok(fs.existsSync(path.join(out, f)), f);
+    assert.ok(!fs.existsSync(path.join(out, 'assets')));
+    assert.match(fs.readFileSync(path.join(out, 'css/base.css'), 'utf8'), /url\("\.\.\/static\/fonts\/bricolage\.woff2"\)/);
+    const join = fs.readFileSync(path.join(out, 'js/join.js'), 'utf8');
+    assert.match(join, /"https:\/\/formspree\.io\/f\/test"/);
+    assert.doesNotMatch(join, /__JOIN_ENDPOINT__/);
+    const sitemap = fs.readFileSync(path.join(out, 'sitemap.xml'), 'utf8');
+    for (const p of ['/', '/card', '/rewards', '/earn', '/safety', '/help']) assert.match(sitemap, new RegExp(`<loc>${ORIGIN}${p}</loc>`));
+    assert.doesNotMatch(sitemap, /\.html/);
+    assert.match(fs.readFileSync(path.join(out, 'robots.txt'), 'utf8'), new RegExp(`Sitemap: ${ORIGIN}/sitemap.xml`));
+  } finally {
+    fs.rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test('a production build without the waitlist endpoint fails rather than shipping a dead form', () => {
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'money-'));
+  try {
+    assert.throws(() => buildSite({ env: { VERCEL_ENV: 'production' }, out, log: () => {} }), /NEXT_PUBLIC_JOIN_ENDPOINT/);
+    assert.throws(() => buildSite({ env: { NEXT_PUBLIC_JOIN_ENDPOINT: 'http://x" onload="y' }, out, log: () => {} }), /https URL/);
+  } finally {
+    fs.rmSync(out, { recursive: true, force: true });
+  }
+});
