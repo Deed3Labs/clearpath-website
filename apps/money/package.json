@@ -4,6 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "license": "UNLICENSED",
+  "dependencies": {
+    "@clear-web/site-config": "*"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "dev": "node scripts/dev.mjs",

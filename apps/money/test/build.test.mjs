@@ -24,15 +24,22 @@ for (const file of FILES) {
     const names = FILES.map((f) => f.replace(/\.html$/, '')).join('|');
     const expected = assemble(file, { reference: true })
       .split('"assets/').join('"static/')
+      // the footer's "The co-op" column now links the co-op site
+      .replace('<a href="https://useclear.org">useclear.org<', '<a href="https://coop.useclear.org">coop.useclear.org<')
+      .replace('<a href="#">Housing<', '<a href="https://coop.useclear.org/housing">Housing<')
+      .replace('<a href="#">For shops<', '<a href="https://coop.useclear.org/shops">For shops<')
       .replace(new RegExp(`href="(${names})\\.html(#[^"]*)?"`, 'g'), (_, n, h = '') => `href="${pagePath(`${n}.html`)}${h}"`)
       .replace(/(<meta name="description" content="[^"]*">)/, (m) => `${m}\n<link rel="canonical" href="${ORIGIN}${pagePath(file)}">`);
     assert.equal(assemble(file), expected);
   });
 }
 
-test('no page links to another by its .html name, or into assets/', () => {
+test('no page links to another by its .html name, or into assets/, and no placeholder is left', () => {
   for (const file of FILES) {
     const page = assemble(file);
+    assert.doesNotMatch(page, /\{\{/, file);
+    assert.doesNotMatch(page, /href="https:\/\/useclear\.org"/, file);
+    assert.match(page, /Clear is a member-owned cooperative, not a bank\. Accounts/, file);
     assert.doesNotMatch(page, /href="[a-z]+\.html/, file);
     assert.doesNotMatch(page, /"(\.\.\/)?assets\//, file);
     assert.equal(page.match(/<link rel="canonical"/g)?.length, 1, file);

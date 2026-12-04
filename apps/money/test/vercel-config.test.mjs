@@ -13,18 +13,18 @@ test('vercel.json is up to date (run: node apps/money/scripts/vercel-config.mjs)
   assert.equal(committed, render());
 });
 
-test('the printed paths go where the co-op site sent them', () => {
+test('the printed paths go where the co-op site sends them: both read @clear-web/site-config', () => {
   const next = fs.readFileSync(new URL('../../coop/next.config.ts', import.meta.url), 'utf8');
-  const rewards = next.match(/REWARDS_ORIGIN \|\| '([^']+)'/)?.[1];
-  const app = next.match(/CLEAR_APP_ORIGIN \|\| '([^']+)'/)?.[1];
+  assert.match(next, /REWARDS_ORIGIN \|\| ORIGINS\.rewards\)/);
+  assert.match(next, /CLEAR_APP_ORIGIN \|\| ORIGINS\.app\)/);
   assert.deepEqual(
     config.rewrites.filter((r) => !r.source.startsWith('/api/')).map((r) => [r.source, r.destination]),
     [
-      ['/s/:path*', `${rewards}/s/:path*`],
-      ['/_rw/:path*', `${rewards}/_rw/:path*`],
-      ['/p/:path*', `${app}/p/:path*`],
-      ['/r/:path*', `${app}/r/:path*`],
-      ['/assets/:path*', `${app}/assets/:path*`],
+      ['/s/:path*', 'https://rewards.useclear.org/s/:path*'],
+      ['/_rw/:path*', 'https://rewards.useclear.org/_rw/:path*'],
+      ['/p/:path*', 'https://app.useclear.org/p/:path*'],
+      ['/r/:path*', 'https://app.useclear.org/r/:path*'],
+      ['/assets/:path*', 'https://app.useclear.org/assets/:path*'],
     ],
   );
   assert.deepEqual(PRINTED.map(([s]) => s), ['/s/:path*', '/_rw/:path*', '/p/:path*', '/r/:path*', '/assets/:path*']);
