@@ -1,0 +1,46 @@
+# Type checking, lint and tests for pull requests, in the pattern of Deed3Labs/Protocol-Contracts.
+#
+# Vercel only builds the sites; this is what keeps a type error or a failing test out of main.
+# Make the `ci` job a required check on main.
+
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  TURBO_TELEMETRY_DISABLED: 1
+
+jobs:
+  ci:
+    name: ci
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # turbo --affected compares with the base branch, so it needs the history to find it.
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Typecheck, lint and test what the pull request affects
+        run: npx turbo run typecheck lint test --affected
+        env:
+          # turbo reads GITHUB_BASE_REF as a local branch (`main`), which the checkout doesn't
+          # have as one, and then runs everything.
+          TURBO_SCM_BASE: origin/${{ github.base_ref }}
+      # Two tests read files from other packages, which --affected can't see: the brand drift test
+      # reads both sites' token files, and Clear Money's vercel.json test reads the co-op site's
+      # routes. Both take about a second.
+      - name: Brand drift and Clear Money's vercel.json, every time
+        run: npx turbo run test --filter=@clear-web/brand --filter=@clear-web/money
