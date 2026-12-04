@@ -51,8 +51,13 @@ The design source arrives as a zip; `site/` is re-synced from it. These changes 
    - the legal line: `legal`.
 3. **`js/base.js`: the hero waitlist forms.** These are the forms outside `[data-wl]`: `hero`, `cp-hero`, `rw-hero`, `er-hero`, `sf-hero` and `er-members`. They hand their email to the join section's form and submit it there, so `js/join.js` sends it. In the source they're a prototype mock that says "You're on the list" and sends nothing.
 4. **`css/join.css`: `#joined [hidden] { display: none !important; }`.** Without it, the confirmation page shows the sample share link and the Share button in states that have no link.
+5. **The header, for iOS 26 Safari's bars and the hairline:**
+   - **`css/shell.css`:** the header's paper is opaque (`var(--paper)`) and it has no `backdrop-filter`. Safari 26 colours the status bar from a sticky header's `background-color`. It reads a blurred header as several colours and falls back to the page's paper.
+   - **`css/shell.css` + `js/base.js`:** `.on-band` drops the hairline while the header is over any `[data-head]` section. Story's Earn step is `paper`, and showed it.
+   - **`js/base.js`:** `<meta name="theme-color">` follows the header's tone. Older Safari and Chrome on Android read it.
+6. **`css/story.css`: on phones and tablets the stage is `100lvh` and `.st-in` is `100svh`.** The colour field runs under Safari 26's floating address bar, so the bar takes the step's colour. In the source, the field stopped at `100svh` and the bar showed a stale colour.
 
-`test/patches.test.mjs` fails until all four are back.
+`test/patches.test.mjs` fails until all six are back.
 
 ## The waitlist
 
