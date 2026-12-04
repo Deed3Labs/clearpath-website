@@ -22,6 +22,8 @@ for (const file of FILES) {
 
   test(`${file}: the site differs from it only by the intended changes`, () => {
     const names = FILES.map((f) => f.replace(/\.html$/, '')).join('|');
+    const head = PAGES[file].noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${ORIGIN}${pagePath(file)}">`;
+    const endpoint = 'https://api.example/api/command/join';
     const expected = assemble(file, { reference: true })
       .split('"assets/').join('"static/')
       // the footer's "The co-op" column now links the co-op site
@@ -34,8 +36,10 @@ for (const file of FILES) {
       .replace('<a href="#">Card agreement<', '<a href="https://docs.useclear.org/legal/card-agreement">Card agreement<')
       .replace('<a href="#">Points terms<', '<a href="https://docs.useclear.org/legal/points-terms">Points terms<')
       .replace(new RegExp(`href="(${names})\\.html(#[^"]*)?"`, 'g'), (_, n, h = '') => `href="${pagePath(`${n}.html`)}${h}"`)
-      .replace(/(<meta name="description" content="[^"]*">)/, (m) => `${m}\n<link rel="canonical" href="${ORIGIN}${pagePath(file)}">`);
+      .replace(/(<meta name="description" content="[^"]*">)/, (m) => `${m}\n${head}`);
     assert.equal(assemble(file), expected);
+    // and with an endpoint, the one line js/join.js reads
+    assert.equal(assemble(file, { endpoint }), expected.replace('</head>', `<script>window.CLEAR_WAITLIST = {"endpoint":"${endpoint}"};</script>\n</head>`));
   });
 }
 
@@ -44,34 +48,36 @@ test('no page links to another by its .html name, or into assets/, and no placeh
     const page = assemble(file);
     assert.doesNotMatch(page, /\{\{/, file);
     assert.doesNotMatch(page, /href="https:\/\/useclear\.org"/, file);
-    assert.match(page, /Clear is a member-owned cooperative, not a bank\. Accounts/, file);
+    if (PAGES[file].order.includes('footer')) assert.match(page, /Clear is a member-owned cooperative, not a bank\. Accounts/, file);
     assert.doesNotMatch(page, /href="[a-z]+\.html/, file);
     assert.doesNotMatch(page, /"(\.\.\/)?assets\//, file);
-    assert.equal(page.match(/<link rel="canonical"/g)?.length, 1, file);
+    assert.equal(page.match(/<link rel="canonical"/g)?.length ?? 0, PAGES[file].noindex ? 0 : 1, file);
+    assert.equal(page.match(/<meta name="robots" content="noindex">/g)?.length ?? 0, PAGES[file].noindex ? 1 : 0, file);
+    assert.doesNotMatch(page, /CLEAR_WAITLIST =/, `${file}: no endpoint, no config`);
   }
 });
 
 test('the build writes the pages, the static files, the endpoint, a sitemap and robots.txt', () => {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'money-'));
   try {
-    buildSite({ env: { NEXT_PUBLIC_JOIN_ENDPOINT: 'https://formspree.io/f/test' }, out, log: () => {} });
+    buildSite({ env: { NEXT_PUBLIC_JOIN_ENDPOINT: 'https://api.example/api/command/join' }, out, log: () => {} });
     for (const file of FILES) assert.ok(fs.existsSync(path.join(out, file)), file);
     for (const f of ['static/fonts/bricolage.woff2', 'static/js/gsap.min.js', 'css/base.css', 'js/join.js']) assert.ok(fs.existsSync(path.join(out, f)), f);
     assert.ok(!fs.existsSync(path.join(out, 'assets')));
     assert.match(fs.readFileSync(path.join(out, 'css/base.css'), 'utf8'), /url\("\.\.\/static\/fonts\/bricolage\.woff2"\)/);
-    const join = fs.readFileSync(path.join(out, 'js/join.js'), 'utf8');
-    assert.match(join, /"https:\/\/formspree\.io\/f\/test"/);
-    assert.doesNotMatch(join, /__JOIN_ENDPOINT__/);
+    // js/join.js ships as the source wrote it; the endpoint is in each page
+    assert.equal(fs.readFileSync(path.join(out, 'js/join.js'), 'utf8'), fs.readFileSync(new URL('../site/js/join.js', import.meta.url), 'utf8'));
+    for (const file of FILES) assert.match(fs.readFileSync(path.join(out, file), 'utf8'), /<script>window\.CLEAR_WAITLIST = \{"endpoint":"https:\/\/api\.example\/api\/command\/join"\};<\/script>/, file);
     const sitemap = fs.readFileSync(path.join(out, 'sitemap.xml'), 'utf8');
     for (const p of ['/', '/card', '/rewards', '/earn', '/safety', '/help']) assert.match(sitemap, new RegExp(`<loc>${ORIGIN}${p}</loc>`));
-    assert.doesNotMatch(sitemap, /\.html/);
+    assert.doesNotMatch(sitemap, /\.html|\/invite|\/joined/);
     assert.match(fs.readFileSync(path.join(out, 'robots.txt'), 'utf8'), new RegExp(`Sitemap: ${ORIGIN}/sitemap.xml`));
   } finally {
     fs.rmSync(out, { recursive: true, force: true });
   }
 });
 
-test('a production build without the waitlist endpoint fails rather than shipping a dead form', () => {
+test('a production build without the waitlist endpoint fails rather than shipping a simulated form', () => {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'money-'));
   try {
     assert.throws(() => buildSite({ env: { VERCEL_ENV: 'production' }, out, log: () => {} }), /NEXT_PUBLIC_JOIN_ENDPOINT/);
