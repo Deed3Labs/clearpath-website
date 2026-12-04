@@ -1,10 +1,16 @@
 # Internal — do not publish
-reference/strategy.md
+apps/coop/reference/strategy.md
 
 # Next
-/.next/
-/out/
+.next/
+out/
 next-env.d.ts
+
+# Turborepo
+.turbo/
+
+# Clear Money build output
+apps/money/dist/
 
 # Local tooling / preview config
 .claude/
