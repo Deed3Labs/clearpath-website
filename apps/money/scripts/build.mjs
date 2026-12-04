@@ -1,8 +1,10 @@
 // Build the Clear Money site into apps/money/dist: `npm run build -w @clear-web/money`.
 //
 // A port of build.py (kept in git history; see README.md). Each page is shell.html with its
-// sections dropped in: sections/<id>.html, plus css/<id>.css and js/<id>.js when they exist. A
-// page's title and description replace the shell's, and its nav link gets aria-current.
+// sections dropped in: sections/<id>.html, plus css/<id>.css and js/<id>.js when they exist, and
+// the css/js of the sections in its `extra` list without their markup. {{part:<name>}} in a
+// section pulls in sections/_<name>.html. A page's title and description replace the shell's, and
+// its nav link gets aria-current.
 //
 // assemble(file, { reference: true }) is build.py exactly, byte for byte: test/build.test.mjs
 // checks it against the hashes of the published review build. The site itself differs from that
@@ -10,12 +12,14 @@
 //   1. The static folder is site/static, not site/assets: the apex's /assets/* is a printed path
 //      that belongs to the Clear app (see vercel.json), so this site can't own it.
 //   2. Links between the pages are clean (/card, not card.html), so a click isn't a redirect.
-//   3. Each page has a canonical link on https://useclear.org.
-//   4. js/join.js gets the waitlist endpoint, from NEXT_PUBLIC_JOIN_ENDPOINT at build time.
+//   3. Each page has a canonical link on https://useclear.org, except the noindex pages
+//      (invite, joined), which get <meta name="robots" content="noindex"> instead.
+//   4. Each page sets window.CLEAR_WAITLIST = { endpoint } from NEXT_PUBLIC_JOIN_ENDPOINT at build
+//      time, the contract js/join.js documents. With no endpoint (a local build) join.js simulates.
 //   5. The footer's "The co-op" links go to coop.useclear.org (from @clear-web/site-config):
 //      the published build linked useclear.org, which is this site now, and had "#" for
 //      Housing and For shops. The Legal column links the docs site's pages; Sign in stays "#".
-// dist/ also gets sitemap.xml and robots.txt.
+// dist/ also gets sitemap.xml (without the noindex pages) and robots.txt.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -98,6 +102,24 @@ export const PAGES = {
     title: 'FAQ — Clear Money',
     desc: "Answers about the waitlist, the Clear Visa, savings, points, Earn and clearing. If it isn't here, a real person is.",
   },
+  /* Full-screen pages for the waitlist flow: joined is the confirmation after any signup; invite
+     is where /w/<code> (?ref=) and /i/<code> (?invite=) land. Kept out of search and the sitemap. */
+  'joined.html': {
+    order: ['joined'],
+    extra: ['join'],
+    nav: null,
+    title: "You're on the list — Clear Money",
+    desc: 'Your place in line for Clear Money.',
+    noindex: true,
+  },
+  'invite.html': {
+    order: ['invite'],
+    extra: ['join'],
+    nav: null,
+    title: 'Get in line — Clear Money',
+    desc: 'Spend, save and earn points toward a home of your own. Clear Money is invite-only. Get in line.',
+    noindex: true,
+  },
 };
 
 const read = (p) => fs.readFileSync(path.join(SITE, p), 'utf8');
@@ -110,12 +132,14 @@ const swap = (s, from, to) => s.split(from).join(to);
 export const pagePath = (file) => (file === 'index.html' ? '/' : `/${file.replace(/\.html$/, '')}`);
 
 /** One page, as build.py writes it (reference) or as the site serves it. */
-export function assemble(file, { reference = false } = {}) {
-  const { order, title, desc, nav } = PAGES[file];
+export function assemble(file, { reference = false, endpoint = '' } = {}) {
+  const { order, title, desc, nav, extra = [], noindex = false } = PAGES[file];
   const ids = order.filter((i) => exists(`sections/${i}.html`));
-  const css = ids.filter((i) => exists(`css/${i}.css`)).map((i) => `<link rel="stylesheet" href="css/${i}.css">\n`).join('');
-  const js = ids.filter((i) => exists(`js/${i}.js`)).map((i) => `<script src="js/${i}.js" defer></script>\n`).join('');
-  const body = ids.filter((i) => i !== 'footer').map((i) => read(`sections/${i}.html`)).join('\n');
+  const assets = [...extra, ...ids];
+  const css = assets.filter((i) => exists(`css/${i}.css`)).map((i) => `<link rel="stylesheet" href="css/${i}.css">\n`).join('');
+  const js = assets.filter((i) => exists(`js/${i}.js`)).map((i) => `<script src="js/${i}.js" defer></script>\n`).join('');
+  let body = ids.filter((i) => i !== 'footer').map((i) => read(`sections/${i}.html`)).join('\n');
+  body = body.replace(/\{\{part:([\w-]+)\}\}/g, (_, name) => read(`sections/_${name}.html`));
   const footer = ids.includes('footer') ? read('sections/footer.html') : '';
   let page = read('shell.html');
   page = swap(page, '{{CSS}}', css);
@@ -134,8 +158,11 @@ export function assemble(file, { reference = false } = {}) {
   // 2. clean links between the pages
   const names = Object.keys(PAGES).map((f) => f.replace(/\.html$/, '')).join('|');
   page = page.replace(new RegExp(`href="(${names})\\.html(#[^"]*)?"`, 'g'), (_, name, hash = '') => `href="${pagePath(`${name}.html`)}${hash}"`);
-  // 3. the canonical address
-  page = page.replace(/(<meta name="description" content="[^"]*">)/, (m) => `${m}\n<link rel="canonical" href="${ORIGIN}${pagePath(file)}">`);
+  // 3. the canonical address, or noindex
+  const head = noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${ORIGIN}${pagePath(file)}">`;
+  page = page.replace(/(<meta name="description" content="[^"]*">)/, (m) => `${m}\n${head}`);
+  // 4. the waitlist endpoint, read by js/join.js
+  if (endpoint) page = page.replace('</head>', () => `<script>window.CLEAR_WAITLIST = ${JSON.stringify({ endpoint })};</script>\n</head>`);
   return page;
 }
 
@@ -145,23 +172,20 @@ const copyDir = (from, to) => fs.cpSync(from, to, { recursive: true, filter: (sr
 export function buildSite({ env = process.env, out = DIST, log = console.log } = {}) {
   const endpoint = (env[JOIN_ENDPOINT_ENV] || '').trim();
   if (!endpoint && env.VERCEL_ENV === 'production') {
-    throw new Error(`${JOIN_ENDPOINT_ENV} is not set: the waitlist form would fail for every visitor.`);
+    throw new Error(`${JOIN_ENDPOINT_ENV} is not set: the waitlist form would only simulate its answers.`);
   }
   if (endpoint && !/^https:\/\/[^\s"'<>]+$/.test(endpoint)) throw new Error(`${JOIN_ENDPOINT_ENV} is not an https URL.`);
 
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(out, { recursive: true });
-  for (const file of Object.keys(PAGES)) fs.writeFileSync(path.join(out, file), assemble(file));
+  for (const file of Object.keys(PAGES)) fs.writeFileSync(path.join(out, file), assemble(file, { endpoint }));
   for (const dir of ['css', 'js', 'static']) copyDir(path.join(SITE, dir), path.join(out, dir));
+  if (!endpoint) log(`apps/money: ${JOIN_ENDPOINT_ENV} is not set; the waitlist form will simulate its answers.`);
 
-  // 4. the waitlist endpoint. Unset locally, the form says it didn't send rather than pretending.
-  const joinJs = path.join(out, 'js', 'join.js');
-  const src = fs.readFileSync(joinJs, 'utf8');
-  if (!src.includes("'__JOIN_ENDPOINT__'")) throw new Error('js/join.js has lost its __JOIN_ENDPOINT__ placeholder.');
-  fs.writeFileSync(joinJs, swap(src, "'__JOIN_ENDPOINT__'", JSON.stringify(endpoint)));
-  if (!endpoint) log(`apps/money: ${JOIN_ENDPOINT_ENV} is not set; the waitlist form will say it didn't send.`);
-
-  const urls = Object.keys(PAGES).map((f) => `  <url><loc>${ORIGIN}${pagePath(f)}</loc></url>`).join('\n');
+  const urls = Object.keys(PAGES)
+    .filter((f) => !PAGES[f].noindex)
+    .map((f) => `  <url><loc>${ORIGIN}${pagePath(f)}</loc></url>`)
+    .join('\n');
   fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
   fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
   log(`apps/money: built ${Object.keys(PAGES).length} pages into ${path.relative(process.cwd(), out) || out}`);

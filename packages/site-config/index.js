@@ -44,7 +44,8 @@ export const LINKS = Object.freeze({
 /** The legal line both footers share. */
 export const LEGAL_LINE = 'Clear is a member-owned cooperative, not a bank.';
 
-/** The env var holding the waitlist endpoint (one Formspree form for both sites). */
+/** The env var holding the waitlist endpoint both sites post to: meant to be the Clear API's
+ * join route (POST /api/command/join). In Vercel it is still a Formspree form; see docs/cutover.md. */
 export const JOIN_ENDPOINT_ENV = 'NEXT_PUBLIC_JOIN_ENDPOINT';
 
 /** The hosts Umami counts on, per site: a preview or localhost never sends a pageview. */
