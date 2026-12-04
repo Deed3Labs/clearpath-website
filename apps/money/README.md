@@ -56,8 +56,9 @@ The design source arrives as a zip; `site/` is re-synced from it. These changes 
    - **`css/shell.css` + `js/base.js`:** `.on-band` drops the hairline while the header is over any `[data-head]` section. Story's Earn step is `paper`, and showed it.
    - **`js/base.js`:** `<meta name="theme-color">` follows the header's tone. Older Safari and Chrome on Android read it.
 6. **`css/story.css`: on phones and tablets the stage is `100lvh` and `.st-in` is `100svh`.** The colour field runs under Safari 26's floating address bar, so the bar takes the step's colour. In the source, the field stopped at `100svh` and the bar showed a stale colour.
+7. **`css/sf-traps.css`: `#sf-traps li p`, not `#sf-traps p`.** The source's rule sized the list's descriptions and caught the section's eyebrow too, so it showed at 19px instead of 11.5px.
 
-`test/patches.test.mjs` fails until all six are back.
+`test/patches.test.mjs` fails until all seven are back.
 
 ## The waitlist
 
