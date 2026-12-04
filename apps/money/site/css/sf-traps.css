@@ -1,0 +1,6 @@
+/* four statements, each on its own ruled row; ruled top AND bottom */
+#sf-traps .sf-traps { margin-top: clamp(36px, 4vw, 56px); border-top: 1px solid var(--rule); }
+#sf-traps li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; align-items: center; padding: clamp(22px, 2.4vw, 32px) 0; border-bottom: 1px solid var(--rule); }
+#sf-traps b { font-family: var(--f-display); font-weight: 700; font-size: clamp(26px, 2.6vw, 38px); line-height: 1; letter-spacing: -0.035em; }
+#sf-traps p { text-wrap: pretty; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.45; color: var(--fg2); max-width: 44ch; }
+@media (max-width: 760px) { #sf-traps li { grid-template-columns: minmax(0, 1fr); gap: 10px; } }

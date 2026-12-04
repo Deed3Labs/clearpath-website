@@ -1,0 +1,25 @@
+#rw-rates .rw-rates { margin-top: clamp(36px, 4vw, 56px); border-top: 1px solid var(--rule); }
+#rw-rates .rw-rates li { display: grid; grid-template-columns: minmax(150px, 2.2fr) minmax(0, 3fr) minmax(0, 3fr); gap: 32px; align-items: center; padding: 28px 0; border-bottom: 1px solid var(--rule); }
+#rw-rates .rw-rate { font-family: var(--f-display); font-weight: 800; font-size: clamp(56px, 6vw, 92px); line-height: .9; letter-spacing: -0.05em; }
+#rw-rates .rw-what h3 { font-family: var(--f-display); font-weight: 700; font-size: clamp(21px, 1.8vw, 26px); letter-spacing: -0.025em; }
+#rw-rates .rw-what p { margin-top: 6px; color: var(--fg2); font-size: 16px; line-height: 1.45; max-width: 36ch; }
+@media (max-width: 900px) { #rw-rates .rw-rates li { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-bottom: 16px; } }
+
+/* ---- Worked examples: a receipt line per rate. Money in, a ruled arrow, points out.
+   Points sit in a fixed right column so every arrowhead and every figure lines up down the list. ---- */
+#rw-rates .rw-ex { --cr-w: 2.5em; display: grid; grid-template-columns: auto minmax(40px, 1fr) var(--cr-w); grid-template-rows: auto auto; column-gap: 14px; row-gap: 10px; align-items: baseline; font-size: clamp(36px, 3.1vw, 46px); width: 100%; max-width: 460px; justify-self: end; }
+#rw-rates .rw-ex-lab { grid-row: 1; grid-column: 1 / 3; font-family: var(--f-mono); font-size: var(--t-label); letter-spacing: .1em; text-transform: uppercase; line-height: 1; color: var(--fg2); white-space: nowrap; }
+#rw-rates .rw-ex-lab-r { grid-column: 3; justify-self: end; }
+#rw-rates .rw-ex-amt { grid-row: 2; grid-column: 1; font-family: var(--f-text); font-weight: 600; font-size: 20px; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#rw-rates .rw-ex-arw { grid-row: 2; grid-column: 2; width: 100%; height: 14px; overflow: visible; fill: none; stroke: var(--fg); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: clip-path .8s var(--ease); clip-path: inset(-4px -4px -4px -4px); }
+#rw-rates .rw-ex-arw line { stroke: var(--ink-28); stroke-dasharray: 0 5; stroke-width: 2; }
+#rw-rates .rw-ex-cr { grid-row: 2; grid-column: 3; justify-self: end; font-family: var(--f-display); font-weight: 800; font-size: 1em; line-height: .8; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#rw-rates .rw-ex.is-pre .rw-ex-arw { clip-path: inset(-4px 100% -4px -4px); }
+@media (max-width: 900px) {
+  #rw-rates .rw-ex { max-width: 560px; justify-self: start; margin-top: 6px; padding-top: 16px; border-top: 1px dashed var(--ink-28); }
+}
+@media (max-width: 640px) {
+  #rw-rates .rw-ex { max-width: none; justify-self: stretch; font-size: 36px; }
+  #rw-rates .rw-ex-lab { font-size: 12.5px; }
+  #rw-rates .rw-ex-amt { font-size: 18px; }
+}

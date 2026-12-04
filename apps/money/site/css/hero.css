@@ -1,0 +1,60 @@
+/* ==========================================================================
+   #hero — one line of type, centred, and the product rising out of the fold.
+   No labels, no stickers: the headline and the phone do the work.
+   ========================================================================== */
+#hero { position: relative; z-index: 2; overflow: clip; text-align: center; padding-top: clamp(40px, 4.4vw, 72px); }
+
+#hero .hero-pill .live { background: var(--green); box-shadow: none; }
+#hero .hero-pill {
+  display: inline-flex; align-items: center; gap: 10px; height: 36px; padding: 0 16px 0 14px; border-radius: var(--r-pill);
+  border: 1.5px solid var(--ink); background: var(--paper-2); font-size: 14px; font-weight: 500; color: var(--ink);
+}
+#hero .hero-title { margin-top: clamp(20px, 2vw, 28px); font-size: clamp(46px, 8.4vw, 136px); line-height: .86; letter-spacing: -0.055em; }
+#hero .hero-title .hl { display: block; overflow: clip; padding-bottom: .1em; margin-bottom: -.1em; white-space: nowrap; }
+#hero .hero-title .hl > span { display: inline-block; }
+
+#hero .hero-lead { margin: clamp(18px, 1.6vw, 24px) auto 0; max-width: 62ch; text-wrap: balance; }
+#hero .hero-join { margin: clamp(24px, 2.2vw, 32px) auto 0; max-width: 480px; }
+#hero .hero-note { margin-top: 14px; font-size: var(--t-small); color: var(--ink-50); }
+
+/* Stage: a fixed-height window. The phone is taller than it, so the fold crops it. */
+#hero .hero-stage { --pw: clamp(260px, 27vw, 400px); position: relative; height: calc(var(--pw) * 1.36); margin-top: clamp(40px, 3.8vw, 64px); pointer-events: none; text-align: left; }
+#hero .hero-stage::before {
+  content: ""; position: absolute; left: 50%; top: 4%; width: calc(var(--pw) * 3.2); aspect-ratio: 1; translate: -50% 0;
+  border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.6), rgba(255,255,255,0));
+}
+#hero .h-rise { position: absolute; left: 50%; top: 0; width: var(--pw); translate: -50% 0; will-change: transform; }
+#hero .h-phone { position: relative; z-index: 2; }
+#hero .h-phone .phone { --pw: inherit; width: var(--pw); }
+#hero .h-card { position: absolute; z-index: 1; width: calc(var(--pw) * 1.02); right: 60%; top: 9%; rotate: -11deg; transform-origin: 80% 50%; }
+#hero .h-card .ccard { box-shadow: 0 30px 60px -24px rgba(22,33,29,.55), inset 0 0 0 1px rgba(255,255,255,.14); }
+
+/* A push notification arriving over the phone's edge: the product talking, not a badge. */
+#hero .h-note { position: absolute; z-index: 3; left: 70%; top: 1.5%; width: max(calc(var(--pw) * 1.02), 316px); }
+#hero .push-t > span:last-child { white-space: nowrap; }
+#hero .push {
+  display: flex; align-items: center; gap: 14px; padding: 14px 18px 14px 14px; border-radius: 22px;
+  background: rgba(242,244,241,.86); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 24px 50px -22px rgba(22,33,29,.45), inset 0 0 0 1px rgba(255,255,255,.7);
+  font-size: 15px; line-height: 1.35; color: var(--ink);
+}
+#hero .push-ico { flex: none; width: 42px; height: 42px; border-radius: 11px; background: var(--ink); color: var(--green-light); display: grid; place-items: center; }
+#hero .push-ico svg { width: 24px; height: 24px; }
+#hero .push-t { flex: 1; display: grid; gap: 1px; min-width: 0; }
+#hero .push-top { display: flex; justify-content: space-between; gap: 12px; }
+#hero .push-top span { color: var(--ink-50); font-size: 13px; }
+#hero .push-g { color: var(--green); font-weight: 600; }
+
+/* Phones: a smaller stage and the card tucked tighter so nothing leaves the screen. */
+@media (max-width: 640px) {
+  #hero .hero-title .hl { white-space: normal; }
+  #hero .hero-join { padding-inline: 0; }
+  #hero .hero-stage { --pw: min(272px, 68vw); height: calc(var(--pw) * 1.3); }
+  #hero .h-card { z-index: 3; width: calc(var(--pw) * .64); right: auto; left: -17%; top: 44%; rotate: -8deg; }
+  #hero .h-note { left: 10%; top: 4%; width: calc(var(--pw) * 1.04); }
+  #hero .push { font-size: 13.5px; padding: 12px 14px 12px 12px; }
+  #hero .push-ico { width: 36px; height: 36px; }
+}
+
+/* the hero screen's own status bar spacing */
+#hero .hx .a-status { padding: 0 32px 0 36px; }

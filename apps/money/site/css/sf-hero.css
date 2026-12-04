@@ -1,0 +1,27 @@
+/* Safety hero: centred like Earn; the four places illustration spans the width below */
+#sf-hero { padding-block: clamp(56px, 5vw, 88px) clamp(64px, 6vw, 104px); }
+#sf-hero .sf-hero-tag { display: flex; width: max-content; margin-inline: auto; }
+#sf-hero .sf-hero-h { text-align: center; font-size: clamp(48px, 7vw, 124px); }
+#sf-hero .sf-hero-row { margin: clamp(20px, 2vw, 28px) auto 0; display: grid; justify-items: center; gap: clamp(26px, 2.6vw, 36px); max-width: 560px; text-align: center; }
+#sf-hero .sf-hero-row .cp-lead { margin: 0; max-width: 44ch; text-wrap: balance; }
+#sf-hero .sf-hero-join { width: min(100%, 480px); display: grid; gap: 12px; }
+#sf-hero .waitlist { background: var(--paper-3); border-color: var(--paper-3); }
+#sf-hero .cp-note { font-size: var(--t-small); color: var(--fg2); }
+@media (max-width: 560px) { #sf-hero .sf-hero-h { font-size: 11.6vw; } }
+
+/* the block (gen/places.py): one street, D. Rivera's money along it. Wide from 1200; below, two rows (mid to 700, tall on phones) */
+#sf-hero .sfp { margin: clamp(40px, 4.4vw, 72px) auto 0; }
+#sf-hero .sfp-svg { display: block; width: 100%; height: auto; overflow: visible; }
+#sf-hero .sfp-mid, #sf-hero .sfp-tall { display: none; }
+#sf-hero .sfp-t-mono { font-family: var(--f-mono); letter-spacing: .14em; }
+#sf-hero .sfp-t-disp { font-family: var(--f-display); font-weight: 800; letter-spacing: -0.035em; }
+#sf-hero .sfp-t-text { font-family: var(--f-text); }
+@media (min-width: 700px) and (max-width: 1199px) {
+  #sf-hero .sfp-wide { display: none; }
+  #sf-hero .sfp-mid { display: block; max-width: 620px; margin-inline: auto; overflow: hidden; }
+}
+@media (max-width: 699px) {
+  #sf-hero .sfp-wide { display: none; }
+  #sf-hero .sfp-tall { display: block; max-width: 480px; margin-inline: auto; overflow: hidden; }
+}
+@media (max-width: 400px) { #sf-hero .sf-hero-tag .ht-sep, #sf-hero .sf-hero-tag .ht-s { display: none; } }

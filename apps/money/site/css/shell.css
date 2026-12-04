@@ -1,0 +1,55 @@
+/* Header + mobile sheet. Owned by the lead. */
+.site-head {
+  --hd-bg: rgba(223,227,222,.97); --hd-fg: var(--ink); --hd-fg2: var(--ink-70); --hd-btn: var(--ink); --hd-btn-fg: var(--on-ink);
+  color: var(--hd-fg);
+  transition: background-color .7s var(--ease), color .45s var(--ease), border-color .3s var(--ease);
+}
+/* Tones: the header matches the section under it. */
+.site-head[data-tone="green"]  { --hd-bg: #6FCB9F; --hd-fg: var(--ink); --hd-fg2: rgba(22,33,29,.72); }
+.site-head[data-tone="amber"]  { --hd-bg: #E3B667; --hd-fg: var(--ink); --hd-fg2: rgba(22,33,29,.72); }
+.site-head[data-tone="cobalt"] { --hd-bg: #24409E; --hd-fg: #F2F4F1; --hd-fg2: rgba(242,244,241,.74); --hd-btn: #F2F4F1; --hd-btn-fg: var(--ink); }
+.site-head[data-tone="ink"]    { --hd-bg: #16211D; --hd-fg: #F2F4F1; --hd-fg2: rgba(242,244,241,.66); --hd-btn: #F2F4F1; --hd-btn-fg: var(--ink); }
+.site-head:not([data-tone="paper"]):not([data-tone=""]) { border-bottom-color: transparent; }
+.site-head .brand { color: var(--hd-fg); transition: color .45s var(--ease); }
+.site-head .brand span { color: var(--hd-fg2); }
+.site-head .nav-links { color: var(--hd-fg2); }
+.site-head .nav-links a:hover { color: var(--hd-fg); }
+.site-head .nav-menu { color: var(--hd-fg); }
+.site-head .btn-ink { background: var(--hd-btn); color: var(--hd-btn-fg); transition: background-color .45s var(--ease), color .45s var(--ease); }
+.site-head[data-tone="cobalt"] .live, .site-head[data-tone="ink"] .live { background: var(--green); box-shadow: none; }
+.site-head { position: sticky; top: 0; z-index: 40; background: var(--hd-bg); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid transparent; }
+.site-head.scrolled { border-bottom-color: var(--ink-13); }
+.site-head-in { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { display: inline-flex; align-items: center; gap: 9px; font-family: var(--f-display); font-weight: 800; font-size: 21px; letter-spacing: -0.035em; color: var(--ink); }
+.brand svg { width: 22px; height: 22px; }
+.brand span { color: var(--ink-50); margin-left: -2px; font-weight: 700; }
+.nav { display: flex; align-items: center; gap: 36px; }
+.nav-links { display: flex; gap: 30px; font-size: 15px; color: var(--ink-70); }
+.nav-links a { display: inline-flex; align-items: center; min-height: 44px; transition: color .2s var(--ease); }
+.nav-links a:hover { color: var(--ink); }
+.nav-join-sm, .nav-menu { display: none; }
+.nav-menu { align-items: center; gap: 10px; min-height: 44px; font-size: 15px; font-weight: 500; }
+.nav-menu svg { width: 16px; height: 16px; }
+@media (max-width: 960px) {
+  .nav-links, .nav-join { display: none; }
+  .nav-join-sm, .nav-menu { display: inline-flex; }
+  /* a shorter, longer pill; the tap target stays 44px tall via the invisible ::after */
+  .nav-join-sm { position: relative; min-height: 34px; padding: 0 17px; font-size: 14px; }
+  .nav-join-sm::after { content: ""; position: absolute; inset: -5px 0; }
+  .nav { gap: 18px; }
+  .site-head-in { height: 64px; }
+}
+
+.sheet { position: fixed; inset: 0; z-index: 60; background: var(--paper); overflow-y: auto; animation: sheet-in .35s var(--ease); }
+.sheet[hidden] { display: none; }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(-8px); } }
+.sheet-top { height: 64px; display: flex; align-items: center; justify-content: space-between; }
+.sheet-close { width: 44px; height: 44px; display: grid; place-items: center; margin-right: -10px; }
+.sheet-close svg { width: 18px; height: 18px; }
+.sheet-body { padding-top: 12px; padding-bottom: 40px; display: grid; gap: 28px; }
+.sheet-links { border-top: 1.5px solid var(--ink); }
+.sheet-links a { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1.5px solid var(--ink); font-family: var(--f-display); font-weight: 800; font-size: clamp(36px, 10vw, 52px); letter-spacing: -0.04em; line-height: 1; }
+.sheet-links svg { width: 20px; height: 14px; }
+.sheet-join { width: 100%; }
+.sheet-note { color: var(--ink-50); text-align: center; }
+.site-head .nav-links a[aria-current="page"] { color: var(--hd-fg); }

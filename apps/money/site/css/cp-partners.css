@@ -1,0 +1,59 @@
+/* ==========================================================================
+   #cp-partners — "Local shops pay you more." A partner counter, drawn in the
+   homepage's street language (flat planes, a lit left side, the same oblique
+   camera): the Clear Point shows its code, a phone scans it, $18.50 paid.
+   The SVG is generated (see the report); stickers are HTML laid on top.
+   ========================================================================== */
+#cp-partners .pz { position: relative; margin: 0; }
+#cp-partners .pz-box { position: relative; width: 100%; max-width: 600px; margin-inline: 0 auto; }
+#cp-partners .pz-art { width: 100%; height: auto; aspect-ratio: 1; }
+
+/* type inside the drawing (scene units) */
+#cp-partners .pz-sign { font-family: var(--f-display); font-weight: 800; font-size: 46px; letter-spacing: -0.04em; fill: #F0DDB0; }
+#cp-partners .pz-sign-s { font-family: var(--f-mono); font-size: 9.5px; letter-spacing: .22em; fill: #E3B667; }
+#cp-partners .pz-menu { font-family: var(--f-text); font-weight: 500; font-size: 10.5px; fill: #16211D; }
+#cp-partners .pz-decal { font-family: var(--f-mono); font-size: 5.4px; letter-spacing: .1em; fill: #16211D; }
+#cp-partners .pz-ep-s { font-family: var(--f-mono); font-size: 7px; letter-spacing: .1em; fill: #16211D; }
+#cp-partners .pz-ep-big { font-family: var(--f-display); font-weight: 800; font-size: 21px; letter-spacing: -0.04em; fill: #16211D; }
+#cp-partners .pz-ph-s { font-family: var(--f-text); font-weight: 600; font-size: 7.5px; fill: #16211D; }
+#cp-partners .pz-ph-s2 { font-family: var(--f-text); font-size: 6.5px; fill: #4F5954; }
+#cp-partners .pz-ph-r { font-family: var(--f-mono); font-size: 7px; fill: #0E6B4E; }
+#cp-partners .pz-ph-big { font-family: var(--f-display); font-weight: 800; font-size: 17px; letter-spacing: -0.04em; fill: #16211D; }
+#cp-partners .pz-ph-btn { font-family: var(--f-text); font-weight: 600; font-size: 7px; fill: #F2F4F1; }
+
+/* stickers laid on the scene */
+#cp-partners .sticker { position: absolute; z-index: 2; box-shadow: var(--sh-sticker); }
+#cp-partners .sticker > span:last-child { display: grid; gap: 4px; }
+#cp-partners .pz-k { font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; line-height: 1.1; }
+#cp-partners .pz-rate { left: 4%; top: -4%; padding: 12px 18px 12px 12px; }
+#cp-partners .pz-rate .ico { width: 40px; height: 40px; background: var(--cobalt); }
+#cp-partners .pz-rate .ico svg { width: 22px; height: 22px; }
+#cp-partners .pz-rate .sticker-big { font-size: 34px; }
+#cp-partners .pz-done { left: 6%; right: auto; top: auto; bottom: 7%; }
+#cp-partners .pz-done b { font-size: 17px; line-height: 1.1; }
+#cp-partners .pz-done .ico { background: var(--ink); }
+
+/* states: the pay sheet shows "Pay" until the phone lands, then "Paid" */
+#cp-partners .pz-paid { opacity: 0; }
+#cp-partners .is-paid .pz-paid { opacity: 1; }
+#cp-partners .is-paid .pz-pay { opacity: 0; }
+#cp-partners .is-paid .pz-brk { stroke: #6FCB9F; }
+#cp-partners .pz-scan { opacity: 0; }
+
+@media (max-width: 1100px) {
+  #cp-partners .pz-rate { left: 4%; }
+  #cp-partners .pz-done { left: 5%; }
+}
+@media (max-width: 900px) {
+  #cp-partners .pz { margin-top: clamp(8px, 2vw, 24px); }
+  #cp-partners .pz-rate { left: 3%; top: -20px; }
+  #cp-partners .pz-done { left: 4%; right: auto; top: auto; bottom: 5%; }
+}
+@media (max-width: 560px) {
+  #cp-partners .sticker { padding: 9px 12px 9px 9px; gap: 10px; }
+  #cp-partners .pz-rate .ico, #cp-partners .pz-done .ico { width: 32px; height: 32px; }
+  #cp-partners .pz-rate .ico svg { width: 18px; height: 18px; }
+  #cp-partners .pz-rate .sticker-big { font-size: 26px; }
+  #cp-partners .pz-done b { font-size: 15px; }
+  #cp-partners .pz-k { font-size: 12.5px; letter-spacing: .06em; }
+}
