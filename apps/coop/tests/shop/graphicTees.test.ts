@@ -63,7 +63,7 @@ test('the Graphic Tees are on sale (pre-order) even with drafts hidden, as on pr
 test('the Stripe line name reads "Devore Tee (Black · M)"', () => {
   const lines = drafts(true, () => priceBag([{ slug: 'graphic-tee-devore', variant: 'black-m', qty: 1 }]));
   assert.ok(lines);
-  const p = sessionParams({ lines, rate, address, email: 'a@b.co', shop: null, origin: 'https://www.useclear.org', taxOn: false });
+  const p = sessionParams({ lines, rate, address, email: 'a@b.co', shop: null, origin: 'https://coop.useclear.org', taxOn: false });
   assert.deepEqual(
     p.line_items!.map((li) => li.price_data!.product_data!.name),
     ['Devore Tee (Black · M)'],

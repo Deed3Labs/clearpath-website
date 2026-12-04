@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ORIGINS } from '@clear-web/site-config';
 import { Bricolage_Grotesque, Instrument_Sans, IBM_Plex_Mono } from 'next/font/google';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -31,7 +32,7 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://useclear.org'),
+  metadataBase: new URL(ORIGINS.coop),
   title: {
     default: 'Clear — a member-owned cooperative',
     template: '%s · Clear',

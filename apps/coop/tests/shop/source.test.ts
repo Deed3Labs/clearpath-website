@@ -75,8 +75,8 @@ test('Command down or wrong: the last catalog read, and failing that the content
 
 test('the revalidate route needs the token', async () => {
   process.env.COMMAND_CATALOG_TOKEN = 'tok';
-  const r = await revalidate(new Request('https://www.useclear.org/api/shop/revalidate', { method: 'POST', headers: { authorization: 'Bearer nope' } }));
+  const r = await revalidate(new Request('https://coop.useclear.org/api/shop/revalidate', { method: 'POST', headers: { authorization: 'Bearer nope' } }));
   assert.equal(r.status, 401);
-  const none = await revalidate(new Request('https://www.useclear.org/api/shop/revalidate', { method: 'POST' }));
+  const none = await revalidate(new Request('https://coop.useclear.org/api/shop/revalidate', { method: 'POST' }));
   assert.equal(none.status, 401);
 });

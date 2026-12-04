@@ -37,7 +37,7 @@ test('a free rate goes to Stripe as a $0 shipping option', () => {
     address,
     email: 'a@b.co',
     shop: null,
-    origin: 'https://www.useclear.org',
+    origin: 'https://coop.useclear.org',
     taxOn: false,
   });
   assert.equal(p.shipping_options![0].shipping_rate_data!.fixed_amount!.amount, 0);

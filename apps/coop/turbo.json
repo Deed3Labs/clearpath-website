@@ -6,8 +6,6 @@
       "outputs": [".next/**", "!.next/cache/**"],
       "env": [
         "NEXT_PUBLIC_*",
-        "REWARDS_ORIGIN",
-        "CLEAR_APP_ORIGIN",
         "SHOP_OPEN",
         "SHOP_SHOW_DRAFTS",
         "SHOP_ACCOUNT",
