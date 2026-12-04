@@ -5,7 +5,7 @@ Shared config for Clear's two websites. It's plain JavaScript (`index.js`) with 
 | Export | What it is | Read by |
 |---|---|---|
 | `ORIGINS` | apex, coop, app, rewards, merchant, docs, pay, demo | coop: `next.config.ts`, `content/nav.ts`, `content/footer.ts`, `lib/shop/shopAccount.ts`. Money: `scripts/build.mjs`, `scripts/vercel-config.mjs` |
-| `LINKS` | cross-site links: the money footer's "The co-op" column to coop; coop's "Clear Money" to the apex | money footer (`{{site:…}}` placeholders); coop's link arrives with the domain swap |
+| `LINKS` | cross-site links: the money footer's "The co-op" column to coop and its Legal column to the docs site; coop's "Clear Money" to the apex | money footer (`{{site:…}}` placeholders); coop's link arrives with the domain swap |
 | `LEGAL_LINE` | "Clear is a member-owned cooperative, not a bank." | money footer |
 | `JOIN_ENDPOINT_ENV` | `NEXT_PUBLIC_JOIN_ENDPOINT`, the waitlist's Formspree form | money build |
 | `ANALYTICS_HOSTS` | the hosts Umami counts on, per site | coop's analytics, with the domain swap |

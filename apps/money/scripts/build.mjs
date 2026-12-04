@@ -14,7 +14,7 @@
 //   4. js/join.js gets the waitlist endpoint, from NEXT_PUBLIC_JOIN_ENDPOINT at build time.
 //   5. The footer's "The co-op" links go to coop.useclear.org (from @clear-web/site-config):
 //      the published build linked useclear.org, which is this site now, and had "#" for
-//      Housing and For shops.
+//      Housing and For shops. The Legal column links the docs site's pages; Sign in stays "#".
 // dist/ also gets sitemap.xml and robots.txt.
 
 import fs from 'node:fs';
@@ -36,6 +36,10 @@ export const FILL = {
   'coop-host': host(LINKS.money.coop),
   'coop-housing': LINKS.money.housing,
   'coop-shops': LINKS.money.shops,
+  terms: LINKS.money.terms,
+  privacy: LINKS.money.privacy,
+  'card-agreement': LINKS.money.cardAgreement,
+  'points-terms': LINKS.money.pointsTerms,
   legal: LEGAL_LINE,
 };
 export const REFERENCE_FILL = {
@@ -43,6 +47,10 @@ export const REFERENCE_FILL = {
   'coop-host': 'useclear.org',
   'coop-housing': '#',
   'coop-shops': '#',
+  terms: '#',
+  privacy: '#',
+  'card-agreement': '#',
+  'points-terms': '#',
   legal: 'Clear is a member-owned cooperative, not a bank.',
 };
 const fill = (page, values) =>
