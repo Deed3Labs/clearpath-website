@@ -79,7 +79,7 @@ async function getText(url: string, accept: string, revalidate = REVALIDATE_SECO
       const res = await fetch(url, {
         /* Say who is asking. A bare server fetch looks like a scraper, and
            Luma answered Vercel's with 429s. */
-        headers: { Accept: accept, 'User-Agent': 'coop.useclear.org events (+https://coop.useclear.org/events)' },
+        headers: { Accept: accept, 'User-Agent': 'useclear.org events (+https://www.useclear.org/events)' },
         signal: AbortSignal.timeout(TIMEOUT_MS),
         next: { revalidate },
       });

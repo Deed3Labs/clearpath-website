@@ -25,10 +25,8 @@ import { ORIGINS } from '@clear-web/site-config';
  *     address  { line1, line2?, city, state, zip, country }
  *     founding true for a founding partner
  *     state    the value the site sent  iat, exp at most 15 minutes apart
- *   The merchant app only returns to an allowlisted address (the API's
- *   SHOP_CONNECT_RETURN_ORIGINS, which must include coop.useclear.org), or the
- *   token could be handed to any site. The audience stays "useclear.org/shop":
- *   it names the shop, not a host, and the API mints it.
+ *   The merchant app only returns to an allowlisted address (useclear.org and
+ *   its previews), or the token could be handed to any site.
  *
  * SHOP_ACCOUNT picks the adapter:
  *   clear  the real hand-off. Needs CLEAR_API_PUBLIC_KEY (PEM, Ed25519) and

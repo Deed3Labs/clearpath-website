@@ -40,13 +40,13 @@ test('stored public, with a random suffix and a year’s cache; deleting refuses
 });
 
 test('the route: the token, a photo’s type, its size and its product, before anything is stored', async () => {
-  const U = 'https://coop.useclear.org/api/shop/photos?product=logotee&name=front.jpg';
+  const U = 'https://www.useclear.org/api/shop/photos?product=logotee&name=front.jpg';
   const auth = { authorization: 'Bearer tok' };
   assert.equal((await POST(req('POST', U, { headers: { 'content-type': 'image/jpeg' }, body: new Uint8Array([1]) }))).status, 401);
   assert.equal((await POST(req('POST', U, { headers: { ...auth, 'content-type': 'image/gif' }, body: new Uint8Array([1]) }))).status, 415);
   assert.equal((await POST(req('POST', U.replace('logotee', '..'), { headers: { ...auth, 'content-type': 'image/jpeg' }, body: new Uint8Array([1]) }))).status, 400);
   assert.equal((await POST(req('POST', U, { headers: { ...auth, 'content-type': 'image/jpeg' }, body: new Uint8Array(0) }))).status, 400);
   assert.equal((await POST(req('POST', U, { headers: { ...auth, 'content-type': 'image/jpeg' }, body: new Uint8Array(4 * 1024 * 1024 + 1) }))).status, 413);
-  assert.equal((await DELETE(req('DELETE', 'https://coop.useclear.org/api/shop/photos', { headers: { 'content-type': 'application/json' }, body: JSON.stringify({ url: 'x' }) }))).status, 401);
-  assert.equal((await DELETE(req('DELETE', 'https://coop.useclear.org/api/shop/photos', { headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify({ url: 'https://evil.example/shop/x.jpg' }) }))).status, 400);
+  assert.equal((await DELETE(req('DELETE', 'https://www.useclear.org/api/shop/photos', { headers: { 'content-type': 'application/json' }, body: JSON.stringify({ url: 'x' }) }))).status, 401);
+  assert.equal((await DELETE(req('DELETE', 'https://www.useclear.org/api/shop/photos', { headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify({ url: 'https://evil.example/shop/x.jpg' }) }))).status, 400);
 });

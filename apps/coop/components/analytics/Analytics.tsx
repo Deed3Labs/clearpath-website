@@ -2,15 +2,14 @@
 
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
-import { ANALYTICS_HOSTS, ORIGINS } from '@clear-web/site-config';
 
-/* Umami on coop.useclear.org, for the Clear Command Center's Growth page, which
+/* Umami on useclear.org, for the Clear Command Center's Growth page, which
    reads the numbers back through Umami's API. Umami is self-hosted, open
    source and cookie-free.
 
    The tracker's address goes in NEXT_PUBLIC_UMAMI_SRC (https://…/script.js on
    the co-op's own Umami) and the site's id in NEXT_PUBLIC_UMAMI_WEBSITE_ID,
-   both from the co-op site's website in Umami's settings. Nothing loads
+   both from the useclear.org website in Umami's settings. Nothing loads
    without them, and nothing loads anywhere but the live site, so previews and
    local dev never count.
 
@@ -27,7 +26,7 @@ declare global {
   }
 }
 
-const LIVE_HOSTS: readonly string[] = ANALYTICS_HOSTS.coop;
+const LIVE_HOSTS = ['www.useclear.org', 'useclear.org'];
 const ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /* The tracker, only from an https address ending in .js, and the site's id, only as a uuid. */
@@ -48,7 +47,7 @@ export function cleanUrl(u: string): string {
   if (!u) return u;
   try {
     const relative = !/^[a-z][a-z0-9+.-]*:/i.test(u);
-    const url = new URL(u, ORIGINS.coop);
+    const url = new URL(u, 'https://www.useclear.org');
     url.hash = '';
     for (const k of [...url.searchParams.keys()]) if (!k.startsWith('utm_')) url.searchParams.delete(k);
     return relative ? url.pathname + url.search : url.toString();

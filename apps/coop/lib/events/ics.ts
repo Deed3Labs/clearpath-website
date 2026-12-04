@@ -1,10 +1,7 @@
-import { ORIGINS } from '@clear-web/site-config';
 import type { CalEvent } from './sources';
 import { icsStamp } from './time';
 
-/* Event links go to the co-op site. The UIDs below keep @useclear.org for good: a calendar app
-   that already holds an event knows it by its UID, and a new one would show it twice. */
-const SITE = ORIGINS.coop;
+const SITE = 'https://useclear.org';
 
 function esc(s: string): string {
   return s.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1');

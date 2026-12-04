@@ -1,6 +1,6 @@
 /* Footer copy. §7 — "Footer, every page". */
 
-import { LINKS, ORIGINS } from '@clear-web/site-config';
+import { ORIGINS } from '@clear-web/site-config';
 import { DOCS } from './nav';
 
 export const BRAND_LINE = 'A member-owned cooperative, building in Inland Empire, California.';
@@ -11,8 +11,6 @@ export const FOOTER_COLUMNS: { heading: string; links: FooterLink[] }[] = [
   {
     heading: 'Members',
     links: [
-      /* Clear Money is the member-facing product, at the apex (apps/money). */
-      { href: LINKS.coop.clearMoney, label: 'Clear Money', external: true },
       { href: '/how', label: 'How it works' },
       { href: '/housing', label: 'Housing' },
       { href: '/join', label: 'Join the waitlist' },

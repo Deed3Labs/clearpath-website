@@ -13,10 +13,10 @@ test('vercel.json is up to date (run: node apps/money/scripts/vercel-config.mjs)
   assert.equal(committed, render());
 });
 
-test('the printed paths are this site\'s, from @clear-web/site-config, and the co-op site no longer proxies them', () => {
-  // the co-op site (coop.useclear.org) no longer proxies them: the apex is this site's
+test('the printed paths go where the co-op site sends them: both read @clear-web/site-config', () => {
   const next = fs.readFileSync(new URL('../../coop/next.config.ts', import.meta.url), 'utf8');
-  assert.doesNotMatch(next, /rewrites\s*\(/);
+  assert.match(next, /REWARDS_ORIGIN \|\| ORIGINS\.rewards\)/);
+  assert.match(next, /CLEAR_APP_ORIGIN \|\| ORIGINS\.app\)/);
   assert.deepEqual(
     config.rewrites.filter((r) => !r.source.startsWith('/api/')).map((r) => [r.source, r.destination]),
     [

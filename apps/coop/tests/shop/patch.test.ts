@@ -34,7 +34,7 @@ test('the Stripe line names read "Logo Patch (Square)" and "Logo Patch (Circle)"
     { slug: 'logo-patch', variant: 'circle', qty: 1 },
   ]);
   assert.ok(lines);
-  const p = sessionParams({ lines, rate, address, email: 'a@b.co', shop: null, origin: 'https://coop.useclear.org', taxOn: false });
+  const p = sessionParams({ lines, rate, address, email: 'a@b.co', shop: null, origin: 'https://www.useclear.org', taxOn: false });
   assert.deepEqual(
     p.line_items!.map((li) => li.price_data!.product_data!.name),
     ['Logo Patch (Square)', 'Logo Patch (Circle)'],

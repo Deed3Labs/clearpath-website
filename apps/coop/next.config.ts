@@ -1,10 +1,10 @@
 import path from 'node:path';
 import type { NextConfig } from 'next';
+import { ORIGINS } from '@clear-web/site-config';
 
-/* The paths printed on receipts, Points and shop QR codes (/s, /_rw, /p, /r, /assets) belong to
-   the apex, useclear.org, which Clear Money serves (apps/money/vercel.json, from
-   @clear-web/site-config's PRINTED_PATHS). This site is coop.useclear.org and no longer proxies
-   them. */
+/* Where the apex's app paths are served from (Clear's monorepo, Deed3Labs/Protocol-Contracts). */
+const REWARDS = (process.env.REWARDS_ORIGIN || ORIGINS.rewards).replace(/\/+$/, '');
+const APP = (process.env.CLEAR_APP_ORIGIN || ORIGINS.app).replace(/\/+$/, '');
 
 const config: NextConfig = {
   reactStrictMode: true,
@@ -22,6 +22,21 @@ const config: NextConfig = {
       };
     }
     return webpackConfig;
+  },
+  /* Paths printed on things, served by Clear's apps behind this domain (rewards DECISIONS, Hosts).
+   *   /s/<shop>   a shop's rewards app (apps/rewards), with its files under /_rw
+   *   /p/<code>   a Point's bill, /r/<code> a receipt: the Clear app's phone pages (apps/member),
+   *               with their files under /assets
+   * External rewrites run after this site's own pages and files, so nothing here is shadowed:
+   * public/assets/logo.png is still this site's. */
+  async rewrites() {
+    return [
+      { source: '/s/:path*', destination: `${REWARDS}/s/:path*` },
+      { source: '/_rw/:path*', destination: `${REWARDS}/_rw/:path*` },
+      { source: '/p/:path*', destination: `${APP}/p/:path*` },
+      { source: '/r/:path*', destination: `${APP}/r/:path*` },
+      { source: '/assets/:path*', destination: `${APP}/assets/:path*` },
+    ];
   },
   async redirects() {
     /* Every route the old static site published keeps working. §8 — Redirects.

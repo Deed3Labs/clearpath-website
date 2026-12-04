@@ -10,7 +10,7 @@ import { MOCK_SHOP, type Shop } from '@/lib/shop/shopAccount';
 
 const address: Address = { name: 'Ana R.', street1: '1450 N Mountain Ave', city: 'Ontario', state: 'CA', zip: '91762', country: 'US' };
 const rate: Quote = { rateId: 'rate_1', label: 'USPS Ground', amountCents: 640, estimatedDays: 3 };
-const origin = 'https://coop.useclear.org';
+const origin = 'https://www.useclear.org';
 const price = (lines: { slug: string; variant: string; qty: number }[]) => {
   const out = priceBag(lines);
   assert.ok(out, 'the bag prices');
