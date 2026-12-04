@@ -1,0 +1,14 @@
+{
+  "name": "@clear-web/brand",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "license": "UNLICENSED",
+  "description": "The brand values Clear's two websites share, and a test that keeps both sites' token files in step with them",
+  "exports": {
+    "./tokens.css": "./tokens.css"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}
