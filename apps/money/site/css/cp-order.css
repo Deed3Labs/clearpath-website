@@ -1,0 +1,128 @@
+/* cp-order — "Cash, then savings, then cushion." Accent: green, plus ink.
+   One panel (a self-contained widget, so --r-object): pick a purchase, one bar splits
+   across cash (ink) / savings (green) / cushion (green-light, hatched: it is credit, not your money). */
+#cp-order {
+  --co-cash: var(--ink);
+  --co-sav: var(--green);
+  --co-cush: repeating-linear-gradient(135deg, var(--green-light) 0 6px, color-mix(in srgb, var(--green) 26%, var(--green-light)) 6px 8px);
+  --co-line: var(--ink-13);
+  --co-px: clamp(20px, 2.6vw, 36px);
+}
+
+#cp-order .co {
+  margin-top: clamp(44px, 5vw, 72px);
+  background: rgba(255,255,255,.35); border: 1px solid rgba(22,33,29,.24);
+  overflow: hidden;
+}
+
+/* header */
+#cp-order .co-h { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 0 var(--co-px); border-bottom: 1px solid var(--co-line); color: var(--ink-50); }
+#cp-order .co-who { white-space: nowrap; }
+
+/* main: picks + amount, then the bar */
+#cp-order .co-m { padding: clamp(24px, 2.8vw, 36px) var(--co-px) 0; }
+#cp-order .co-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+#cp-order .co-picks { display: flex; flex-wrap: wrap; gap: 10px; }
+#cp-order .co-pick {
+  display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px; border-radius: var(--r-pill);
+  border: 1.5px solid var(--ink-28); background: transparent; white-space: nowrap;
+  font-size: 16px; font-weight: 500; line-height: 1; color: var(--ink);
+  transition: background-color .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease), transform .2s var(--ease);
+}
+#cp-order .co-pick b { font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; color: var(--ink-70); transition: color .3s var(--ease); }
+#cp-order .co-pick:hover { border-color: var(--ink); }
+#cp-order .co-pick:active { transform: scale(.98); }
+#cp-order .co-pick[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper-3); }
+#cp-order .co-pick[aria-pressed="true"] b { color: var(--green-light); }
+#cp-order .co-pick:focus-visible { outline-offset: 3px; border-radius: var(--r-pill); }
+
+#cp-order .co-now { display: grid; justify-items: end; gap: 10px; flex: none; text-align: right; }
+#cp-order .co-name { color: var(--ink-50); }
+#cp-order .co-amt { font-family: var(--f-display); font-weight: 800; font-size: clamp(44px, 4.6vw, 68px); line-height: .82; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#cp-order .co-amt small { font-size: .5em; letter-spacing: -0.02em; color: var(--ink-50); margin-left: .02em; }
+
+/* the bar: one purchase, split in pay order */
+#cp-order .co-bar { --g: 4px; position: relative; display: flex; height: 76px; margin-top: clamp(24px, 2.6vw, 32px); padding-bottom: 0; }
+#cp-order .co-seg { font-style: normal;
+  position: relative; flex: 1 1 0; min-width: 0; margin-left: var(--g); border-radius: 8px;
+  transition: flex-grow .8s var(--ease), margin-left .8s var(--ease), opacity .4s var(--ease);
+}
+#cp-order .co-seg:first-child { margin-left: 0; }
+#cp-order .co-seg[data-k="cash"] { background: var(--co-cash); color: var(--paper-3); }
+#cp-order .co-seg[data-k="sav"]  { background: var(--co-sav);  color: var(--paper-3); }
+#cp-order .co-seg[data-k="cush"] { background: var(--co-cush); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--green); }
+#cp-order .co-seg.off { flex-grow: 0 !important; margin-left: 0; opacity: 0; }
+
+/* label inside the segment: name over amount */
+#cp-order .co-in { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); display: grid; gap: 6px; white-space: nowrap; transition: opacity .3s var(--ease); }
+#cp-order .co-seg em, #cp-order .co-out em { font-style: normal; font-family: var(--f-mono); font-size: var(--t-label); letter-spacing: .1em; text-transform: uppercase; line-height: 1; }
+#cp-order .co-in em { opacity: .78; }
+#cp-order .co-in b { font-weight: 600; font-size: 20px; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+#cp-order .co-seg[data-k="cush"] .co-in { left: 8px; padding: 7px 8px; border-radius: 5px; background: var(--green-light); }
+/* label under the segment, for a segment too narrow to hold it */
+#cp-order .co-out {
+  position: absolute; left: 0; top: calc(100% + 10px); display: flex; align-items: baseline; gap: 8px; white-space: nowrap;
+  padding-left: 8px; border-left: 1.5px solid currentColor; color: var(--ink); opacity: 0; transition: opacity .3s var(--ease);
+}
+#cp-order .co-out em { color: var(--ink-50); }
+#cp-order .co-out b { font-weight: 600; font-size: 15px; line-height: 1; font-variant-numeric: tabular-nums; }
+#cp-order .co-seg[data-k="sav"] .co-out { border-left-color: var(--green); }
+#cp-order .co-seg[data-k="cush"] .co-out { border-left-color: var(--green); }
+#cp-order .co-seg.tight .co-in { opacity: 0; }
+#cp-order .co-seg.tight .co-out { opacity: 1; }
+#cp-order .co-seg.tight.end .co-out { left: auto; right: 0; padding-left: 0; padding-right: 8px; border-left: 0; border-right: 1.5px solid var(--green); }
+#cp-order .co-m { padding-bottom: 44px; }
+
+/* pockets: what is left in each source */
+#cp-order .co-pockets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--co-line); }
+#cp-order .co-pk { display: grid; gap: 14px; align-content: start; padding: 22px var(--co-px) 24px; min-width: 0; }
+#cp-order .co-pk + .co-pk { border-left: 1px solid var(--co-line); }
+#cp-order .co-pk dt { display: flex; align-items: center; gap: 10px; min-width: 0; }
+#cp-order .co-pk dt .label { color: var(--ink); white-space: nowrap; }
+#cp-order .co-sub { margin-left: auto; font-size: 13px; color: var(--ink-50); white-space: nowrap; }
+#cp-order .co-key { flex: none; width: 12px; height: 12px; border-radius: 3px; }
+#cp-order .co-key[data-k="cash"] { background: var(--co-cash); }
+#cp-order .co-key[data-k="sav"]  { background: var(--co-sav); }
+#cp-order .co-key[data-k="cush"] { background: var(--co-cush); box-shadow: inset 0 0 0 1.25px var(--green); }
+#cp-order .co-pk dd { display: grid; gap: 8px; }
+#cp-order .co-val { font-family: var(--f-display); font-weight: 700; font-size: clamp(28px, 2.5vw, 36px); line-height: 1; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#cp-order .co-use { font-size: 14.5px; color: var(--ink-70); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#cp-order .co-pk.is-empty .co-val { color: var(--ink-50); }
+#cp-order .co-pk.is-idle .co-use { color: var(--ink-50); }
+
+/* footer: what happened, in words */
+#cp-order .co-f { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 14px var(--co-px); border-top: 1px solid var(--co-line); font-size: 16px; font-weight: 500; line-height: 1.35; text-wrap: pretty; }
+#cp-order .co-dot { flex: none; width: 8px; height: 8px; border-radius: 1.5px; background: var(--green); }
+#cp-order .co.uses-cush .co-dot { background: var(--co-cush); box-shadow: inset 0 0 0 1.25px var(--green); width: 10px; height: 10px; }
+
+/* the figures row sits under the panel */
+#cp-order .cp-figs { margin-top: clamp(48px, 5vw, 72px); }
+
+@media (max-width: 1100px) {
+  #cp-order .co-top { flex-direction: column-reverse; align-items: stretch; gap: 22px; }
+  #cp-order .co-now { display: flex; justify-content: space-between; align-items: flex-end; text-align: left; }
+}
+@media (max-width: 900px) {
+  #cp-order .co-sub { display: none; }
+  #cp-order .co-picks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  #cp-order .co-pick { display: grid; justify-items: start; align-content: center; gap: 5px; height: 64px; padding: 0 18px; border-radius: 18px; font-size: 15px; }
+  #cp-order .co-pick:focus-visible { border-radius: 18px; }
+  #cp-order .co-pick b { font-size: 15px; }
+}
+@media (max-width: 640px) {
+  #cp-order .co-h { min-height: 50px; }
+  #cp-order .co-lg { display: none; }
+  #cp-order .co-picks { grid-template-columns: 1fr 1fr; }
+  #cp-order .co-bar { --g: 3px; height: 64px; }
+  #cp-order .co-in { left: 12px; gap: 5px; }
+  #cp-order .co-in b { font-size: 17px; }
+  #cp-order .co-pockets { grid-template-columns: minmax(0, 1fr); }
+  #cp-order .co-pk { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 16px var(--co-px); gap: 4px 16px; }
+  #cp-order .co-pk + .co-pk { border-left: 0; border-top: 1px solid var(--co-line); }
+  #cp-order .co-pk dd { display: contents; }
+  #cp-order .co-pk dt { grid-column: 1; grid-row: 1; }
+  #cp-order .co-val { grid-column: 2; grid-row: 1 / span 2; font-size: 26px; text-align: right; }
+  #cp-order .co-use { grid-column: 1; grid-row: 2; font-size: 13.5px; padding-left: 22px; }
+  #cp-order .co-f { font-size: 15px; align-items: flex-start; }
+  #cp-order .co-f .co-dot { margin-top: 6px; }
+}

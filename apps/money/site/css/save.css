@@ -1,0 +1,100 @@
+/* save — "Save $1. Get 1 point." Accent: green. Designer B. */
+/* The headline is the answer: it changes as you pick an amount. */
+#save .sv-headline { margin-top: var(--s3); }
+#save .sv-h { font-size: clamp(34px, 4.4vw, 68px); line-height: 1; letter-spacing: -0.045em; }
+#save .sv-h .sv-date { display: flex; gap: .2em; margin-top: .06em; font-size: clamp(60px, 18.5vw, 268px); line-height: .86; letter-spacing: -0.06em; color: var(--green); white-space: nowrap; }
+
+/* The calculator: a self-contained widget, so soft corners; drawn, not lifted. */
+#save .sv-calc { margin-top: clamp(40px, 4.4vw, 72px); }
+#save .sv-top { display: grid; grid-template-columns: auto; grid-template-rows: auto 1fr auto; column-gap: var(--s4); }
+#save .sv-pick, #save .sv-out { grid-row: span 3; display: grid; grid-template-rows: subgrid; }
+#save .sv-pick .sv-seg { align-self: end; }
+#save .sv-k { color: var(--ink-50); display: block; margin-bottom: 14px; padding: 0; float: none; }
+#save .sv-pick { min-width: 0; }
+
+/* Segmented picker: a pill track with a sliding ink thumb. */
+#save .sv-seg {
+  position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+  padding: 5px; border: 1.5px solid var(--ink); border-radius: var(--r-pill); background: var(--paper);
+  width: max-content;
+}
+#save .sv-seg label { position: relative; z-index: 1; cursor: pointer; }
+#save .sv-seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+#save .sv-seg label span {
+  display: grid; place-items: center; height: 54px; padding: 0 26px; border-radius: var(--r-pill);
+  font-weight: 600; font-size: 18px; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; white-space: nowrap;
+  color: var(--ink-70); transition: color .35s var(--ease);
+}
+#save .sv-seg label:hover span { color: var(--ink); }
+#save .sv-seg input:checked + span { color: var(--paper); }
+#save .sv-seg input:focus-visible + span { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+#save .sv-thumb {
+  position: absolute; top: 5px; bottom: 5px; left: 0; width: 0; transform: translateX(var(--tx, 0)); border-radius: var(--r-pill); background: var(--ink);
+  transition: transform .55s var(--ease), width .55s var(--ease);
+}
+#save .sv-seg:active .sv-thumb { transform: translateX(var(--tx, 0)) scale(.97); }
+#save .sv-rate { margin-top: 16px; font-size: 16px; color: var(--ink-70); }
+#save .sv-plus { color: var(--green); }
+
+/* Output: the date is the hero of the widget. */
+#save .sv-out { text-align: right; justify-self: end; }
+
+#save .sv-slot { position: relative; display: inline-block; overflow: hidden; padding: .06em .1em; margin: -.06em -.1em; transition: width .5s var(--ease); }
+#save .sv-slot > span { display: block; white-space: nowrap; }
+#save .sv-slot > .sv-old { position: absolute; left: .1em; top: .06em; }
+#save .sv-headline { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: end; column-gap: clamp(20px, 2.4vw, 40px); }
+#save .sv-headline .sv-in { padding-bottom: .5em; }
+@media (max-width: 900px) {
+  #save .sv-headline { grid-template-columns: 1fr; }
+  /* stacked: the gap above "in N months" matches the gap between the two headline lines */
+  #save .sv-h .sv-date { margin-top: calc(.06em + 6px); }
+  #save .sv-headline .sv-in { padding: 0; }
+}
+@media (max-width: 560px) { #save .sv-headline .sv-in { margin-top: -2px; } }
+#save .sv-in { font-family: var(--f-display); font-weight: 700; font-size: clamp(26px, 2.6vw, 40px); letter-spacing: -0.035em; color: var(--ink-50); }
+#save .sv-in [data-sv="months"] { color: var(--ink); }
+
+/* The months: ONE line, one segment per month. Never wraps. */
+#save .sv-track { margin-top: var(--s5); }
+#save .sv-ends { display: flex; justify-content: space-between; color: var(--ink-50); margin-bottom: 12px; padding-right: 2px; }
+#save .sv-row { display: flex; align-items: center; gap: 12px; }
+#save .sv-bar { --g: 4px; flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: nowrap; height: 36px; padding-bottom: 0; }
+#save .sv-bar i {
+  position: relative; flex: 1 1 0; min-width: 0; margin-left: var(--g); border-radius: 3px; background: var(--green);
+  transition: flex-grow .8s var(--ease), margin-left .8s var(--ease), opacity .4s var(--ease), background-color .4s var(--ease);
+}
+#save .sv-bar i:first-child { margin-left: 0; }
+#save .sv-bar i.off { flex-grow: 0; margin-left: 0; opacity: 0; }
+#save .sv-bar i.land { background: repeating-linear-gradient(135deg, var(--green) 0 2px, var(--green-light) 2px 6px); }
+#save .sv-bar i b {
+  position: absolute; left: 0; top: calc(100% + 8px); padding-top: 8px; border-left: 1.5px solid var(--ink-28);
+  padding-left: 6px; font: 400 var(--t-label)/1 var(--f-mono); letter-spacing: .08em; color: var(--ink-50); white-space: nowrap;
+}
+#save .sv-track { padding-bottom: 22px; }
+#save .sv-home {
+  flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--ink); color: var(--green-light);
+}
+#save .sv-home svg { width: 22px; height: 22px; }
+
+@media (max-width: 900px) {
+  #save .sv-top { grid-template-columns: 1fr; grid-template-rows: none; gap: var(--s4); }
+  #save .sv-pick, #save .sv-out { grid-row: auto; display: block; }
+  #save .sv-out { text-align: left; justify-self: start; }
+  #save .sv-date { justify-content: flex-start; font-size: clamp(56px, 11vw, 96px); }
+  #save .sv-seg { width: 100%; }
+}
+@media (max-width: 560px) {
+  #save .sv-calc { margin-top: var(--s4); }
+  #save .sv-seg label span { height: 50px; padding: 0 6px; font-size: 16px; }
+  #save .sv-date { font-size: clamp(56px, 18vw, 80px); }
+  #save .sv-track { margin-top: var(--s4); }
+  #save .sv-bar { --g: 2px; height: 30px; }
+  #save .sv-bar i { border-radius: 1.5px; }
+  #save .sv-home { width: 36px; height: 36px; }
+  #save .sv-home svg { width: 18px; height: 18px; }
+  #save .sv-row { gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #save .sv-thumb, #save .sv-bar i, #save .sv-slot { transition: none; }
+}

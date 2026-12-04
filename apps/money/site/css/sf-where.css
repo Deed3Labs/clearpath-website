@@ -1,0 +1,36 @@
+/* one ruled row per place: ruled top AND bottom; the column heads label the rows on desktop, each cell labels itself below */
+#sf-where .sf-where-list { margin-top: clamp(36px, 4vw, 56px); border-top: 1px solid var(--rule); }
+#sf-where li { display: grid; grid-template-columns: 44px minmax(140px, 1.2fr) minmax(0, 2.2fr) minmax(0, 2.2fr) 150px; column-gap: clamp(20px, 2.4vw, 36px); align-items: center; padding: 26px 0; border-bottom: 1px solid var(--rule); }
+#sf-where .sw-head { padding: 14px 0; }
+#sf-where .sw-head .label { color: var(--ink-50); }
+#sf-where .sw-head .label:last-child { justify-self: end; }
+#sf-where .sw-ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--ink); color: var(--paper-3); }
+#sf-where .sw-ic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#sf-where h3 { font-family: var(--f-display); font-weight: 700; font-size: clamp(22px, 2vw, 28px); letter-spacing: -0.03em; }
+#sf-where li p { text-wrap: pretty; font-size: 16px; line-height: 1.45; color: var(--fg2); max-width: 36ch; }
+#sf-where li p .label { display: none; }
+#sf-where .sw-b { justify-self: end; display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 999px; background: var(--ink); color: var(--paper-3); font-size: 13px; font-weight: 600; white-space: nowrap; }
+#sf-where .sw-b.no { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px rgba(22,33,29,.3); }
+@media (max-width: 1000px) {
+  #sf-where .sw-head { display: none; }
+  #sf-where li { grid-template-columns: 44px minmax(0, 1fr) auto; row-gap: 12px; padding: 24px 0; }
+  #sf-where li > p { grid-column: 2 / -1; }
+  #sf-where li p .label { display: block; margin-bottom: 4px; color: var(--ink-50); }
+  #sf-where .sw-b { grid-row: 1; grid-column: 3; }
+}
+/* phones: a compact spec card per place. Header row (icon, name, badge), then a two-column
+   label | value table under it, full width, separated from the header by a hairline */
+@media (max-width: 640px) {
+  #sf-where li { grid-template-columns: 36px minmax(0, 1fr) auto; column-gap: 14px; row-gap: 0; padding: 20px 0 22px; }
+  #sf-where .sw-ic { width: 36px; height: 36px; border-radius: 10px; }
+  #sf-where .sw-ic svg { width: 18px; height: 18px; }
+  #sf-where h3 { font-size: 22px; }
+  #sf-where .sw-b { height: 28px; padding: 0 10px; font-size: 12.5px; }
+  #sf-where li > p { grid-column: 1 / -1; display: grid; grid-template-columns: 88px minmax(0, 1fr); column-gap: 12px; align-items: baseline; max-width: none; font-size: 15px; line-height: 1.45; }
+  #sf-where li > p:nth-of-type(1) { margin-top: 16px; padding-top: 14px; border-top: 1px dashed rgba(22,33,29,.18); }
+  #sf-where li > p:nth-of-type(2) { margin-top: 10px; }
+  #sf-where li p .label { margin: 0; font-size: 11px; letter-spacing: .08em; line-height: 1.6; }
+}
+@media (max-width: 360px) {
+  #sf-where li > p { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+}

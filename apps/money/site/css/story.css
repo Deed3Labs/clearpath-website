@@ -1,0 +1,328 @@
+/* ==========================================================================
+   #story — five steps, five colour fields. On desktop one stage stays put:
+   the colour, the headline, the screen and the line beside it all change
+   together as you scroll. On phones each step is its own coloured block.
+   ========================================================================== */
+
+#story { --c-save: #6FCB9F; --c-spend: #24409E; --c-clear: #16211D; --c-rewards: #E3B667; --c-earn: var(--paper); }
+#story .st-h { font-size: clamp(44px, 6.4vw, 108px); line-height: .9; letter-spacing: -0.05em; }
+#story .st-lead { font-size: clamp(17px, 1.35vw, 21px); line-height: 1.45; max-width: 34ch; }
+
+/* colour per step (shared by the stage and the blocks) */
+#story [data-on="save"],  #story .st-block[data-k="save"]  { --bg: var(--c-save);  --fg: var(--ink);   --fg2: rgba(22,33,29,.72); --st-rule: rgba(22,33,29,.22); --st-hot: var(--ink); }
+#story [data-on="spend"], #story .st-block[data-k="spend"] { --bg: var(--c-spend); --fg: #F2F4F1;      --fg2: rgba(242,244,241,.74); --st-rule: rgba(242,244,241,.22); --st-hot: var(--green-light); }
+#story [data-on="clear"], #story .st-block[data-k="clear"] { --bg: var(--c-clear); --fg: #F2F4F1;      --fg2: rgba(242,244,241,.66); --st-rule: rgba(242,244,241,.18); --st-hot: var(--green-light); }
+#story [data-on="rewards"], #story .st-block[data-k="rewards"] { --bg: var(--c-rewards); --fg: var(--ink); --fg2: rgba(22,33,29,.72); --st-rule: rgba(22,33,29,.22); --st-hot: var(--ink); }
+/* earn lands back on the page's own paper (the header's paper tone matches it) */
+#story [data-on="earn"],  #story .st-block[data-k="earn"]  { --bg: var(--c-earn);  --fg: var(--ink);   --fg2: var(--ink-70); --st-rule: rgba(22,33,29,.22); --st-hot: var(--green); }
+
+/* ---------- Desktop: the stage --------------------------------------- */
+#story .st-blocks { display: none; }
+#story .st-track { position: relative; background: var(--c-earn); height: calc(var(--n) * 100vh); }
+#story .st-stage {
+  position: sticky; top: 0; height: 100vh; overflow: clip;
+  background: var(--bg); color: var(--fg);
+  transition: background-color .7s var(--ease), color .5s var(--ease);
+}
+#story .st-in {
+  height: 100%; padding-top: 72px; /* the site header */
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 1fr auto auto 1fr; column-gap: clamp(40px, 6vw, 120px);
+}
+#story .st-heads { grid-column: 1; grid-row: 2; }
+#story .st-leads { grid-column: 1; grid-row: 3; margin-top: clamp(22px, 2.2vw, 32px); }
+/* keep the words clear of the progress rules along the bottom */
+@media (min-width: 1024px) { #story .st-leads { margin-bottom: 72px; } }
+#story .st-dev { grid-column: 2; grid-row: 1 / -1; align-self: center; margin-right: clamp(0px, 4vw, 72px); }
+#story .st-heads, #story .st-leads { display: grid; }
+#story .st-heads > *, #story .st-leads > * { grid-area: 1 / 1; }
+#story .st-head, #story .st-body { opacity: 0; translate: 0 36px; transition: opacity .45s var(--ease), translate .8s var(--ease); }
+#story .st-body { translate: 0 18px; align-self: start; }
+#story .st-head.is-on, #story .st-body.is-on { opacity: 1; translate: 0 0; transition-delay: .12s; }
+#story .st-head.is-out, #story .st-body.is-out { translate: 0 -36px; }
+/* the steps share one spot: only the one on screen takes clicks */
+#story .st-head:not(.is-on), #story .st-body:not(.is-on) { pointer-events: none; }
+#story .st-h { margin-top: 22px; }
+#story .st-lead { color: var(--fg2); transition: color .5s var(--ease); }
+
+/* eyebrow and figures, coloured by the ground */
+#story .st-ey { color: var(--fg2); }
+#story .st-n { font-variant-numeric: tabular-nums; color: var(--fg); }
+/* the three facts under each lead: a ruled row (top AND bottom rules, hairlines between),
+   each fact with a small drawing that shows it, then the figure, then what it means */
+#story .st-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 620px; margin-top: clamp(28px, 2.8vw, 40px); border-top: 1px solid var(--st-rule, rgba(242,244,241,.18)); border-bottom: 1px solid var(--st-rule, rgba(242,244,241,.18)); transition: border-color .5s var(--ease); }
+#story .st-facts li { display: grid; gap: 8px; min-width: 0; align-content: start; padding: 18px 20px 18px 0; }
+#story .st-facts li + li { padding-left: 20px; border-left: 1px solid var(--st-rule, rgba(242,244,241,.18)); }
+#story .st-facts b { font-family: var(--f-display); font-weight: 800; font-size: clamp(26px, 2.5vw, 38px); line-height: 1; letter-spacing: -0.045em; white-space: nowrap; margin-top: 6px; }
+#story .st-facts span { font-size: 14px; line-height: 1.35; color: var(--fg2); text-wrap: balance; }
+/* the small drawings: one height, quiet in the text colour, the part that matters in green */
+#story .sv { --dim: color-mix(in srgb, currentColor 24%, transparent); --hot: var(--st-hot, var(--green-light)); color: var(--fg); display: flex; align-items: flex-end; height: 12px; width: 100%; max-width: 132px; }
+#story .sv s { display: block; text-decoration: none; background: var(--dim); }
+#story .sv s.on { background: var(--hot); }
+#story .sv-cap s { position: relative; flex: 1; height: 2px; background: var(--hot); }
+#story .sv-cap s::after { content: ""; position: absolute; right: 0; bottom: -5px; width: 2px; height: 12px; background: var(--hot); }
+#story .sv-ticks { justify-content: space-between; }
+#story .sv-ticks s { width: 1.5px; height: 7px; }
+#story .sv-ticks s:last-child { height: 12px; background: var(--hot); }
+#story .sv-swap svg { width: 100%; height: 12px; overflow: visible; }
+#story .sv-swap path { fill: none; stroke: var(--hot); stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linecap: square; }
+#story .sv-seq { gap: 3px; }
+#story .sv-seq s { flex: 1; height: 6px; }
+/* $0 late fees: the same twelve cycles of a year as the grace row beside it, every one empty */
+#story .sv-none s { background: none; box-shadow: inset 0 0 0 1.5px var(--hot); }
+#story .sv-grid { gap: 3px; }
+#story .sv-grid s { flex: 1; height: 8px; max-width: 8px; }
+#story .sv-steps { gap: 3px; }
+#story .sv-steps s { width: 10px; height: calc(var(--h) * 4px); }
+/* a bond's twelve months, the last one where it ends */
+#story .sv-ticks12 { max-width: 96px; }
+#story .sv-ticks12 s { width: 2px; }
+/* earn backs your limit: the limit you have, then the part earn adds to it */
+/* share: one track, solid to 70% (the pool), lighter from 70 to 90% (bonds count up to there), empty past it */
+#story .sv-share s { flex: 1; height: 6px; background: linear-gradient(90deg, var(--hot) 70%, color-mix(in srgb, var(--hot) 45%, transparent) 70% 90%, var(--dim) 90%); }
+
+/* under the facts: one quiet link to the page that says more (and, on earn, the risk line) */
+#story .st-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 24px; max-width: 620px; margin-top: clamp(10px, 1vw, 14px); }
+#story .st-lk { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; font-weight: 600; line-height: 1.2; color: var(--fg); transition: color .5s var(--ease); }
+#story .st-lk .lk-arr { width: 14px; height: 10px; flex: none; transition: transform .3s var(--ease); }
+#story .st-lk:hover .lk-arr, #story .st-lk:focus-visible .lk-arr { transform: translateX(3px); }
+#story .st-lk:focus-visible { outline-color: currentColor; outline-offset: 2px; }
+#story .st-risk { font-size: 13px; line-height: 1.35; color: var(--fg2); }
+
+#story .st-dev { grid-column: 2; grid-row: 1 / -1; align-self: center; margin-right: clamp(0px, 4vw, 72px); }
+#story .st-heads, #story .st-leads { display: grid; }
+#story .st-heads > *, #story .st-leads > * { grid-area: 1 / 1; }
+
+#story .st-dev { --pw: min(360px, calc((100vh - 150px) * 412 / 866)); }
+#story .st-phone { --pw: inherit; box-shadow: 0 50px 90px -40px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.12); }
+#story .st-phone .sx-scr { opacity: 0; scale: .985; transition: opacity .5s var(--ease), scale .8s var(--ease); }
+#story .st-phone .sx-scr.is-on { opacity: 1; scale: 1; }
+
+/* progress: five labelled rules along the bottom, the current one fills */
+#story .st-prog-w { position: absolute; left: 0; right: 0; bottom: 36px; }
+/* as wide as the facts row above it: 620px, or the text column when that is narrower */
+#story .st-prog { --st-mr: clamp(0px, 4vw, 72px); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px;
+  max-width: min(620px, calc(100% - min(360px, (100vh - 150px) * 412 / 866) - clamp(40px, 6vw, 120px) - var(--st-mr))); }
+#story .st-prog li { display: grid; gap: 10px; }
+#story .st-prog li i { display: block; height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--fg) 22%, transparent); overflow: hidden; position: relative; }
+#story .st-prog li i::after { content: ""; position: absolute; inset: 0; width: calc(var(--p, 0) * 100%); background: var(--fg); }
+#story .st-prog li span { font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--fg2); transition: color .4s var(--ease); }
+
+/* short laptop screens: the headline gives up a little size so the step still sits between header and progress */
+@media (min-width: 1024px) and (max-height: 800px) {
+  #story .st-h { font-size: clamp(44px, min(6.4vw, 11.4vh), 108px); margin-top: 18px; }
+  #story .st-facts { margin-top: 28px; }
+}
+@media (min-width: 1024px) and (max-width: 1199.98px) {
+  #story .st-h { font-size: 72px; }
+  #story .st-dev { margin-right: 0; }
+  #story .st-prog { --st-mr: 0px; }
+}
+
+/* ---------- Phones and tablets: the same pinned stage, stacked ---------
+   Text on top, the phone below it (cropped by the screen's bottom edge),
+   progress as four thin bars under the header. The colour, words and
+   screen change together exactly as on desktop. */
+@media (max-width: 1023.98px) {
+  #story .st-blocks { display: none; }
+  #story .st-stage { height: 100vh; height: 100svh; }
+  #story .st-in {
+    display: flex; flex-direction: column; align-items: stretch;
+    padding-top: calc(64px + clamp(34px, 6vh, 52px));
+  }
+  #story .st-heads, #story .st-leads { flex: none; }
+  #story .st-leads { order: 1; }
+  #story .st-dev { order: 2; }
+  #story .st-h { margin-top: 14px; font-size: clamp(38px, 10.6vw, 60px); }
+  #story .st-leads { margin-top: 14px; }
+  #story .st-lead { font-size: 16px; max-width: 36ch; }
+  #story .st-facts { margin-top: 20px; max-width: none; }
+  #story .st-more { max-width: none; }
+  #story .st-facts li { padding: 14px 12px 14px 0; gap: 6px; }
+  #story .st-facts li + li { padding-left: 12px; }
+  #story .st-facts b { font-size: 22px; margin-top: 4px; }
+  #story .st-facts span { font-size: 12.5px; }
+  #story .sv { height: 10px; }
+  #story .sv-ticks s { width: 1px; height: 6px; } #story .sv-ticks s:last-child { height: 10px; }
+  #story .sv-cap s::after { height: 10px; bottom: -4px; }
+  #story .st-dev {
+    --pw: min(300px, 74vw);
+    flex: 1 1 auto; min-height: 0; margin: clamp(20px, 3.4vh, 32px) 0 0; align-self: center;
+    display: flex; align-items: flex-start; overflow: visible;
+  }
+  #story .st-prog-w { top: calc(64px + 14px); bottom: auto; }
+  #story .st-prog { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; max-width: none; }
+  #story .st-prog li span { display: none; }
+}
+/* phones: the risk line stays on one line beside the link. Each sentence holds together;
+   under 480px "Members only." drops (the eyebrow and Earn page carry it), and on the
+   narrowest phones the line breaks between sentences, never inside one. */
+#story .st-risk span { white-space: nowrap; }
+@media (max-width: 639.98px) {
+  #story .st-more { flex-wrap: nowrap; column-gap: 16px; }
+  #story .st-lk { flex: none; }
+  #story .st-risk { font-size: 12.5px; min-width: 0; text-align: right; }
+}
+@media (max-width: 479.98px) {
+  #story .st-risk-m { display: none; }
+}
+/* short phones: drop the figures so the phone keeps some room */
+@media (max-width: 1023.98px) and (max-height: 700px) {
+  #story .st-facts { display: none; }
+}
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  #story .st-dev { --pw: min(340px, 42vw); }
+  #story .st-lead { font-size: 18px; }
+}
+
+/* ---------- Screens (authored at 390 x 844) --------------------------- */
+#story .sx-bar { padding: 0 18px 0 20px; }
+#story .sx-title { display: flex; align-items: center; gap: 4px; font-family: var(--f-display); font-weight: 800; font-size: 26px; line-height: 1; letter-spacing: -0.035em; }
+#story .sx-back { width: 26px; height: 26px; margin-left: -6px; display: grid; place-items: center; color: var(--on-ink-70); }
+#story .sx-back svg { width: 20px; height: 20px; }
+#story .sx-hero { font-size: 46px; }
+#story .sx-g { color: var(--green-light); font-weight: 600; }
+
+/* save: the composition bar (cash · vested · vesting), legend cash first */
+#story .sx-comp { display: flex; gap: 3px; height: 10px; margin-top: 20px; }
+#story .sx-sav .ax-m { padding-bottom: 18px; }
+#story .sx-comp i, #story .sx-k i { border-radius: 2px; }
+#story .c1 { background: var(--cobalt-light); }
+#story .c2 { background: var(--green-light); }
+#story .c3 { background: repeating-linear-gradient(135deg, var(--green-light) 0 1.5px, transparent 1.5px 4px); box-shadow: inset 0 0 0 1px rgba(111,203,159,.7); }
+#story .sx-leg { display: grid; gap: 9px; margin-top: 16px; }
+#story .sx-leg > div { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; color: var(--on-ink-70); }
+#story .sx-leg b { font-weight: 600; color: var(--on-ink); font-variant-numeric: tabular-nums; }
+#story .sx-k { display: inline-flex; align-items: center; gap: 4px; }
+#story .sx-k i { width: 8px; height: 8px; }
+#story .sx-k i:last-of-type { margin-right: 5px; }
+
+/* save: milestones as a connected spine */
+#story .sx-spine { padding: 6px var(--ax-px) 6px; }
+#story .sx-sp { position: relative; display: grid; grid-template-columns: 10px 1fr auto; align-items: center; column-gap: 14px; height: 36px; font-size: 14px; color: var(--on-ink-70); }
+#story .sx-sp::before { content: ""; position: absolute; left: 4.5px; top: 0; bottom: 0; width: 1px; background: rgba(223,227,222,.2); }
+#story .sx-sp:first-child::before { top: 50%; }
+#story .sx-sp:last-child::before { bottom: 50%; }
+#story .sx-sp.is-done::before { background: var(--green-light); }
+#story .sx-sp i { position: relative; width: 10px; height: 10px; border-radius: 2px; background: var(--ax-panel); box-shadow: inset 0 0 0 1.25px var(--on-ink-50); }
+#story .sx-sp.is-done i { background: var(--green-light); box-shadow: none; }
+#story .sx-sp.is-you::before { background: linear-gradient(var(--green-light) 50%, rgba(223,227,222,.2) 50%); }
+#story .sx-sp.is-you i { background: var(--on-ink); box-shadow: 0 0 0 3px rgba(223,227,222,.16); }
+#story .sx-sp.is-you span, #story .sx-sp.is-you b { color: var(--on-ink); font-weight: 600; }
+#story .sx-sp b { font-family: var(--f-mono); font-size: 12px; font-weight: 400; letter-spacing: .02em; color: var(--on-ink-70); font-variant-numeric: tabular-nums; }
+
+/* spend */
+#story .sx-on { height: 30px; }
+#story .sx-card { padding: 0; }
+#story .sx-add { height: 32px; padding: 0 13px 0 11px; gap: 5px; font-size: 13.5px; }
+#story .sx-card .ccard { box-shadow: 0 18px 40px -16px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,255,255,.14); }
+#story .sx-ords { display: grid; }
+#story .sx-ord { position: relative; display: grid; grid-template-columns: 26px 1fr auto; align-items: center; column-gap: 12px; height: 50px; padding: 0 var(--ax-px); }
+#story .sx-ord + .sx-ord { border-top: 1px solid var(--ax-line); }
+#story .sx-n { width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; border: 1px solid rgba(223,227,222,.2); font-family: var(--f-mono); font-size: 12px; line-height: 1; color: var(--on-ink-70); }
+#story .sx-ot { display: grid; gap: 2px; min-width: 0; }
+#story .sx-ot b { font-size: 14.5px; font-weight: 600; line-height: 1.2; }
+#story .sx-ot span { font-size: 12.5px; line-height: 1.2; color: var(--on-ink-70); }
+#story .sx-ov { font-weight: 600; font-size: 14.5px; font-variant-numeric: tabular-nums; color: var(--on-ink-70); display: grid; justify-items: end; gap: 2px; }
+#story .sx-ov small { font-size: 12.5px; font-weight: 400; color: var(--on-ink-50); }
+#story .sx-ord.is-on { background: rgba(227,182,103,.07); }
+#story .sx-ord.is-on::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--amber-light); }
+#story .sx-ord.is-on .sx-n { background: var(--amber-light); border-color: var(--amber-light); color: var(--ink); }
+#story .sx-ord.is-on .sx-ov { color: var(--amber-light); }
+#story .sx-ord.is-on.is-g { background: rgba(111,203,159,.07); }
+#story .sx-ord.is-on.is-g::before { background: var(--green-light); }
+#story .sx-ord.is-on.is-g .sx-n { background: var(--green-light); border-color: var(--green-light); }
+#story .sx-ord.is-on.is-g .sx-ov { color: var(--green-light); }
+
+/* clear */
+#story .sx-cyc .ax-m { padding: 26px var(--ax-px) 24px; row-gap: 16px; }
+#story .sx-cyc .ax-cyc-amt { font-size: 48px; }
+#story .sx-cyc .ax-cyc-n { font-size: 84px; }
+#story .sx-cyc .ax-f { min-height: 46px; }
+#story .sx-facts .ax-num small.sx-unit { font-family: var(--f-text); font-size: 14px; font-weight: 500; letter-spacing: 0; margin-left: 4px; }
+#story .sx-auto-m { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px var(--ax-px); }
+#story .sx-facts .ax-kv { padding: 16px var(--ax-px); }
+
+/* rewards (a sub-page of Savings) */
+#story .sx-credrow { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; }
+#story .sx-cred .ax-m { padding: 12px var(--ax-px) 15px; }
+#story .sx-of { font-size: 15px; color: var(--on-ink-70); }
+#story .ax-rate { margin-right: 2px; }
+#story .sx-track { padding: 14px var(--ax-px) 11px; }
+#story .sx-rail { --you: .55; position: relative; height: 48px; }
+#story .sx-line { position: absolute; left: 5px; right: 5px; top: 4px; height: 2px; background: rgba(223,227,222,.16); }
+#story .sx-line i { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--you) * (100% + 10px) - 5px); background: var(--green-light); }
+#story .sx-line i::after { content: ""; position: absolute; right: -1px; top: -4px; width: 2px; height: 10px; background: var(--green-light); border-radius: 1px; }
+#story .sx-node { position: absolute; top: 0; left: calc(5px + var(--x) * (100% - 10px)); translate: -50% 0; display: grid; justify-items: center; text-align: center; white-space: nowrap; }
+#story .sx-node:nth-child(2) { translate: -5px 0; justify-items: start; text-align: left; }
+#story .sx-node:last-child { translate: calc(-100% + 5px) 0; justify-items: end; text-align: right; }
+#story .sx-node i { width: 10px; height: 10px; border-radius: 2px; background: var(--ax-panel); box-shadow: inset 0 0 0 1.25px var(--on-ink-50); margin-bottom: 10px; }
+#story .sx-node.is-on i { background: var(--green-light); box-shadow: none; }
+#story .sx-node b { font-size: 13px; font-weight: 600; line-height: 1.2; }
+#story .sx-node span { font-family: var(--f-mono); font-size: 11px; line-height: 1.3; color: var(--on-ink-50); margin-top: 2px; }
+#story .sx-node:not(.is-on) b { color: var(--on-ink-70); font-weight: 500; }
+/* earn: what's in Earn (pool + a bond as one composition bar), then the line that ties it to the limit.
+   Same screen as earn.html's #er-yours; no rates anywhere. */
+#story .sx-einm { padding: 16px var(--ax-px) 18px; }
+#story .sx-ecomp { display: flex; gap: 3px; height: 10px; margin-top: 18px; }
+#story .sx-ecomp i, #story .sx-esw { border-radius: 2px; }
+#story .ep { background: #0E6B4E; }
+#story .eb { background: #24409E; }
+#story .sx-erows { border-top: 1px solid var(--ax-line); }
+#story .sx-erow { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: center; column-gap: 12px; height: 62px; padding: 0 var(--ax-px); }
+#story .sx-erow + .sx-erow { border-top: 1px solid var(--ax-line); }
+#story .sx-esw { width: 10px; height: 10px; align-self: start; margin-top: 18px; }
+#story .sx-lim { border-color: rgba(14,107,78,.42); }
+#story .sx-lim .ax-h { border-bottom-color: rgba(14,107,78,.18); }
+#story .sx-lim .ax-f { border-top-color: rgba(14,107,78,.18); }
+#story .sx-lim .ax-f--split > span { justify-content: center; }
+#story .sx-lim .ax-f--split > span + span { border-left-color: rgba(14,107,78,.18); }
+#story .sx-limm { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px var(--ax-px); }
+#story .sx-limm b { font-size: 16px; font-weight: 600; line-height: 1.2; }
+#story .sx-plus { font-family: var(--f-display); font-weight: 700; font-size: 30px; line-height: 1; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; color: #0E6B4E; white-space: nowrap; }
+#story [data-screen="earn"] .ax-ico.c { color: #24409E; background: rgba(36,64,158,.07); border-color: rgba(36,64,158,.2); }
+#story [data-screen="earn"] .ax-ico.g { background: rgba(14,107,78,.07); border-color: rgba(14,107,78,.2); }
+/* ---------- /Screens ----------------------------------------------------- */
+
+/* ---------- Light mode: the story screens sit on colour fields, so they use
+   the app's light theme. The tokens swap (ground becomes text and back), so
+   every component re-themes without its own rules; the few literal colours
+   the dark screens use are restated below. The device frame stays dark. --- */
+#story .phone-screen.app {
+  --ink: #F5F7F4; --ink-2: #FFFFFF; --ink-3: #E3E7E2;
+  --on-ink: #16211D; --on-ink-70: #4F5954; --on-ink-50: #6A736E; --on-ink-line: rgba(22,33,29,.11);
+  --ax-line: rgba(22,33,29,.11); --ax-panel: #EEF1ED;
+  --green-light: #0E6B4E; --amber-light: #A0640F;
+}
+#story .app .a-navpill { background: rgba(255,255,255,.94); border-color: rgba(22,33,29,.1); box-shadow: 0 10px 24px -14px rgba(22,33,29,.35); }
+#story .app .a-navpill span.on { background: #16211D; color: #F5F7F4; }
+#story .app .a-fab { background: #16211D; color: #F5F7F4; }
+#story .hx .a-seg i { background: #DCE1DB; }
+#story .hx .a-seg i.on { background: #0E6B4E; }
+#story .hx .a-seg i.half { background: linear-gradient(90deg, #0E6B4E 0 81%, #DCE1DB 81%); }
+#story .ax-pill { background: #FFFFFF; }
+#story .ax-ico.pend { border-color: rgba(22,33,29,.28); }
+#story .hx-fade { background: linear-gradient(180deg, rgba(245,247,244,0), rgba(245,247,244,.94) 55%, #F5F7F4); }
+#story .ax-cyc.is-clear { border-color: rgba(14,107,78,.5); }
+#story .ax-cyc.is-clear .ax-f { border-top-color: rgba(14,107,78,.18); }
+#story .c3 { box-shadow: inset 0 0 0 1px rgba(14,107,78,.6); }
+#story .sx-sp::before { background: rgba(22,33,29,.16); }
+#story .sx-sp.is-you::before { background: linear-gradient(#0E6B4E 50%, rgba(22,33,29,.16) 50%); }
+#story .sx-sp.is-you i { box-shadow: 0 0 0 3px rgba(22,33,29,.1); }
+#story .sx-card .ccard { box-shadow: 0 16px 30px -16px rgba(22,33,29,.45), inset 0 0 0 1px rgba(255,255,255,.14); }
+#story .sx-n { border-color: rgba(22,33,29,.18); }
+#story .sx-ord.is-on.is-g { background: rgba(14,107,78,.06); }
+#story .sx-ord.is-on.is-g .sx-n { color: #F5F7F4; }
+#story .sx-line { background: rgba(22,33,29,.14); }
+#story .app .live { background: #1F9E6E; box-shadow: none; }
+/* each step's drawings draw in from the left as the step comes up */
+#story .st-leads .st-body .sv { clip-path: inset(0 100% 0 0); transition: clip-path .9s var(--ease) .2s; }
+#story .st-leads .st-body.is-on .sv { clip-path: inset(0 0 0 0); }
+#story .st-leads .st-body.is-on li:nth-child(2) .sv { transition-delay: .32s; }
+#story .st-leads .st-body.is-on li:nth-child(3) .sv { transition-delay: .44s; }
+@media (prefers-reduced-motion: reduce) {
+  #story .st-leads .st-body .sv { clip-path: none; transition: none; }
+  /* steps swap by a short cross-fade only: nothing slides or scales */
+  #story .st-head, #story .st-body, #story .st-head.is-out, #story .st-body.is-out, #story .st-phone .sx-scr { translate: none; scale: none; transition: opacity .2s linear; }
+  #story .st-head.is-on, #story .st-body.is-on { transition-delay: 0s; }
+  #story .st-lk .lk-arr { transition: none; }
+}

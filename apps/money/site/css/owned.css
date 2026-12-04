@@ -1,0 +1,82 @@
+/* ==========================================================================
+   #owned — the co-op. A full-width statement, the art, then the proof.
+   ========================================================================== */
+#owned { overflow: clip; }
+#owned .own-h { margin-top: var(--s3); font-size: clamp(48px, 8.6vw, 140px); line-height: .9; letter-spacing: -0.05em; }
+
+/* The art box: full content width, fixed proportion. */
+#owned .own-art { position: relative; margin-top: clamp(4px, 1vw, 16px); height: clamp(320px, 38vw, 560px); display: grid; place-items: center; }
+
+/* Proof: three items in one row, ruled. */
+#owned .own-trust { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(40px, 4.4vw, 72px); border-top: 1px solid var(--on-ink-line); border-bottom: 1px solid var(--on-ink-line); }
+#owned .own-trust li { display: flex; align-items: flex-start; gap: 18px; padding: 30px 28px; border-left: 1px solid var(--on-ink-line); }
+#owned .own-trust li:first-child { border-left: 0; padding-left: 0; }
+#owned .badge-ico { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--green-light); color: var(--green-light); display: grid; place-items: center; }
+#owned .badge-ico svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#owned .own-tt { display: grid; gap: 8px; padding-top: 4px; }
+#owned .own-tt b { font-family: var(--f-display); font-weight: 700; font-size: clamp(21px, 1.8vw, 26px); letter-spacing: -0.03em; line-height: 1.1; }
+#owned .own-tt span { font-size: 15px; line-height: 1.45; color: var(--on-ink-70); }
+#owned .own-fdic { margin-top: 24px; font-size: 13px; line-height: 1.5; color: var(--on-ink-50); }
+
+@media (max-width: 1100px) {
+  #owned .own-trust li { flex-direction: column; gap: 16px; padding: 26px 20px; }
+  #owned .own-tt span { font-size: 14px; }
+}
+@media (max-width: 780px) {
+  #owned .own-trust { grid-template-columns: 1fr; }
+  #owned .own-trust li { flex-direction: row; gap: 18px; border-left: 0; padding: 22px 0; border-top: 1px solid var(--on-ink-line); }
+  #owned .own-trust li:first-child { border-top: 0; }
+  #owned .badge-ico { width: 44px; height: 44px; }
+}
+
+/* ---------- The co-op illustration (art/coop.css) ---------- */
+/* ==========================================================================
+   .art-coop — the co-op illustration (section 05, "Owned by the people who use it.")
+   Night over the Inland Empire: one street of member-owned homes (an apartment
+   building, a townhome terrace, a duplex, a house and its backyard cottage) in
+   front of the San Bernardino range. Members light the windows; one is yours.
+   Pure inline SVG, flat colour planes only (no gradients, filters or masks).
+   Fills whatever box it is placed in; the scene is anchored to the street and
+   centred, so narrow boxes crop the sides and keep your window in frame.
+   ========================================================================== */
+.art-coop {
+  position: relative; width: 100%; height: 100%; min-height: 320px;
+  overflow: hidden;
+}
+.art-coop .art-coop__svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; max-width: none; }
+
+/* Framing. Desktop shows the whole street. Tablets step in a little; phones
+   centre on the apartments with the cottage and the terrace either side.
+   The pivot is the bottom of the scene; narrow framings drop it a little so the
+   street (drawn in the band's own ink) runs off the bottom edge. */
+.art-coop .cg-scene { transform: none; }
+@media (max-width: 899.98px) {
+  .art-coop .cg-scene { transform: translate(640px, 576px) scale(1.1) translate(-652px, -560px); }
+}
+@media (max-width: 560px) {
+  .art-coop .cg-scene { transform: translate(640px, 590px) scale(.8) translate(-664px, -560px); }
+}
+
+/* The one label. Scene units -> screen px is (svg scale x scene scale), so the
+   font steps up as the box shrinks and renders at about 12.5–14px everywhere. */
+.art-coop .cg-you-label {
+  font-family: var(--f-mono, "Plex Mono", ui-monospace, monospace);
+  font-size: 13.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+  fill: #6FCB9F;
+}
+@media (max-width: 1365.98px) { .art-coop .cg-you-label { font-size: 14.5px; } }
+@media (max-width: 1279.98px) { .art-coop .cg-you-label { font-size: 16px; } }
+@media (max-width: 1099.98px) { .art-coop .cg-you-label { font-size: 20px; } }
+@media (max-width: 899.98px)  { .art-coop .cg-you-label { font-size: 20px; } }
+@media (max-width: 560px)     { .art-coop .cg-you-label { font-size: 28px; } }
+/* The street runs off the page: the scene's left and right edges dissolve into the band instead of ending in a hard cut. */
+#owned .art-coop { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); }
+/* Phones: a shorter box so the street sits close under the headline instead of below a tall empty sky.
+   The scene scales up by the same ratio the box shrinks, so the buildings stay the same size on screen. */
+@media (max-width: 560px) {
+  #owned .own-art { height: 215px; margin-top: 4px; }
+  #owned .art-coop { min-height: 215px; }
+  #owned .art-coop .cg-scene { transform: translate(640px, 586px) scale(1.18) translate(-664px, -560px); }
+  #owned .art-coop .cg-you-label { font-size: 19px; }
+  #owned .own-trust { margin-top: 20px; }
+}

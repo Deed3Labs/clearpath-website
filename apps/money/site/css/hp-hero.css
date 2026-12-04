@@ -1,0 +1,21 @@
+#hp-hero { padding-block: clamp(56px, 5vw, 88px) clamp(72px, 7vw, 112px); text-align: center; }
+#hp-hero .hp-hero-tag { display: flex; width: max-content; margin-inline: auto; }
+#hp-hero .hp-hero-h { font-size: clamp(52px, 7.6vw, 128px); }
+#hp-hero .hp-hero-lead { margin-inline: auto; max-width: 40ch; text-wrap: balance; }
+#hp-hero .hp-search { position: relative; margin: clamp(28px, 3vw, 40px) auto 0; width: min(100%, 640px); height: 64px; display: flex; align-items: center; gap: 12px; padding: 0 10px 0 24px; border-radius: 999px; background: var(--paper-3); color: var(--ink); box-shadow: 0 2px 4px rgba(0,0,0,.14), 0 24px 48px -20px rgba(8,16,48,.6); }
+#hp-hero .hp-search > svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--ink-70); stroke-width: 1.8; stroke-linecap: round; }
+#hp-hero .hp-search input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; font: inherit; font-size: 17px; color: var(--ink); outline: none; }
+#hp-hero .hp-search input::placeholder { color: var(--ink-50); }
+#hp-hero .hp-search input::-webkit-search-cancel-button { display: none; }
+#hp-hero .hp-search:focus-within { box-shadow: 0 0 0 3px var(--green-light), 0 24px 48px -20px rgba(8,16,48,.6); }
+#hp-hero .hp-clear { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(22,33,29,.06); cursor: pointer; }
+#hp-hero .hp-clear svg { width: 16px; height: 16px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; }
+#hp-hero .hp-chips { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+#hp-hero .hp-chips button { height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(242,244,241,.32); background: rgba(242,244,241,.06); color: var(--fg); font: inherit; font-size: 14.5px; cursor: pointer; transition: background-color .25s var(--ease), border-color .25s var(--ease); }
+#hp-hero .hp-chips button:hover, #hp-hero .hp-chips button[aria-pressed="true"] { background: var(--paper-3); border-color: var(--paper-3); color: var(--ink); }
+@media (max-width: 560px) {
+  #hp-hero .hp-hero-h { font-size: 12.2vw; }
+  #hp-hero .hp-search { height: 56px; padding-left: 20px; }
+  #hp-hero .hp-search input { font-size: 16px; }
+}
+#hp-hero .hp-clear[hidden] { display: none; }

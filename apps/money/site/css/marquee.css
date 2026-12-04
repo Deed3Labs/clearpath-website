@@ -1,0 +1,35 @@
+/* Marquee: the ticker under the hero, as a sheet of frosted paper-glass. Clear with a frost, a hairline of
+   ink at 10% top and bottom (one line each, nothing doubled), so what passes behind softens rather than shows. */
+#marquee { position: relative; z-index: 6; padding-block: clamp(22px, 1.9vw, 28px); overflow: clip;
+  background: rgba(242,244,241,.62);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6);
+  border-top: 1px solid rgba(22,33,29,.1); border-bottom: 1px solid rgba(22,33,29,.1);
+  /* it rides up over the foot of the hero, so the phone passes behind the glass */
+  margin-top: calc(-2 * clamp(22px, 1.9vw, 28px) - var(--t-d3) * 1.1 - 2px); }
+#marquee .mq-view {
+  overflow: clip;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+}
+#marquee .mq-track { display: flex; width: max-content; }
+#marquee .mq-set { display: flex; flex: none; }
+#marquee .mq-set li {
+  display: flex; align-items: center; flex: none; white-space: nowrap;
+  gap: clamp(18px, 2vw, 30px); padding-right: clamp(18px, 2vw, 30px);
+  font-family: var(--f-display); font-weight: 800; font-size: var(--t-d3); line-height: 1.1; letter-spacing: -0.03em;
+  color: var(--ink);
+}
+#marquee .mq-set em { font-style: normal; color: var(--green); }
+#marquee .mq-mark { flex: none; width: .62em; height: .62em; color: var(--green); }
+
+@media (prefers-reduced-motion: no-preference) {
+  #marquee .mq-track { animation: mq-run var(--mq-dur, 40s) linear infinite; }
+  #marquee .mq-view:hover .mq-track { animation-play-state: paused; }
+}
+@keyframes mq-run { to { transform: translate3d(var(--mq-shift, 0px), 0, 0); } }
+
+/* Reduced motion: the same row, still, centred, with the edge fade. */
+@media (prefers-reduced-motion: reduce) {
+  #marquee .mq-view { display: flex; justify-content: center; }
+  #marquee .mq-track { flex: none; }
+}

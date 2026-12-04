@@ -1,0 +1,25 @@
+#hp-answers { padding-top: clamp(40px, 4vw, 64px); }
+#hp-answers .hp-ans { margin-top: clamp(36px, 4vw, 56px); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: clamp(40px, 5vw, 80px); align-items: start; }
+#hp-answers .hp-nav { position: sticky; top: calc(var(--head-h, 72px) + 32px); display: grid; border-left: 2px solid var(--rule); }
+#hp-answers .hp-nav a { margin-left: -2px; padding: 9px 0 9px 18px; border-left: 2px solid transparent; font-size: 15.5px; color: var(--fg2); text-decoration: none; transition: color .2s var(--ease), border-color .2s var(--ease); }
+#hp-answers .hp-nav a:hover { color: var(--fg); }
+#hp-answers .hp-nav a.on { color: var(--fg); font-weight: 600; border-left-color: var(--ink); }
+#hp-answers .hp-nav a.off { opacity: .35; }
+#hp-answers .hp-group { scroll-margin-top: calc(var(--head-h, 72px) + 24px); }
+#hp-answers .hp-group + .hp-group { margin-top: clamp(44px, 4.6vw, 64px); }
+#hp-answers .hp-group h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-family: var(--f-display); font-weight: 700; font-size: clamp(24px, 2.2vw, 30px); letter-spacing: -0.03em; }
+#hp-answers .hp-group h3 .label { color: var(--ink-50); }
+#hp-answers .hp-group .cp-acc { margin-top: 16px; }
+#hp-answers .hp-group .cp-acc summary { font-size: clamp(17px, 1.45vw, 20px); padding: 18px 0; }
+#hp-answers .hp-group[hidden], #hp-answers details[hidden] { display: none; }
+#hp-answers .hp-none { padding: 32px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+#hp-answers .hp-none b { font-family: var(--f-display); font-weight: 700; font-size: 24px; letter-spacing: -0.025em; }
+#hp-answers .hp-none p { margin-top: 8px; color: var(--fg2); }
+@media (max-width: 1000px) {
+  #hp-answers .hp-ans { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  #hp-answers .hp-nav { top: var(--head-h, 64px); z-index: 3; display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; border-left: 0; border-bottom: 1px solid var(--rule); background: var(--bg); margin-inline: calc(-1 * var(--gut, 20px)); padding-inline: var(--gut, 20px); }
+  #hp-answers .hp-nav::-webkit-scrollbar { display: none; }
+  #hp-answers .hp-nav a { flex: none; margin: 0 0 -1px; padding: 14px 0; border-left: 0; border-bottom: 2px solid transparent; white-space: nowrap; }
+  #hp-answers .hp-nav a.on { border-bottom-color: var(--ink); }
+  #hp-answers .hp-group { scroll-margin-top: calc(var(--head-h, 64px) + 64px); }
+}

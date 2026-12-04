@@ -1,0 +1,12 @@
+/* three steps on a rule: ruled top AND bottom, tops level */
+#er-how .er-steps { margin-top: clamp(36px, 4vw, 56px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+#er-how .er-steps li { padding: 28px 28px 28px 0; display: grid; gap: 10px; align-content: start; }
+#er-how .er-steps li + li { padding-left: 28px; border-left: 1px solid var(--rule); }
+#er-how .er-steps .label { color: var(--fg2); }
+#er-how .er-steps h3 { font-family: var(--f-display); font-weight: 700; font-size: clamp(22px, 2vw, 28px); letter-spacing: -0.03em; }
+#er-how .er-steps p { color: var(--fg2); font-size: 16px; line-height: 1.45; max-width: 32ch; }
+@media (max-width: 760px) {
+  #er-how .er-steps { grid-template-columns: minmax(0, 1fr); }
+  #er-how .er-steps li { padding: 22px 0; }
+  #er-how .er-steps li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+}
