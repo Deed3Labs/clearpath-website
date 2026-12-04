@@ -29,12 +29,11 @@ export const LINKS = Object.freeze({
     coop: ORIGINS.coop,
     housing: `${ORIGINS.coop}/housing`,
     shops: `${ORIGINS.coop}/shops`,
-    /* The footer's Legal column: the docs site's pages until each document has one of its own.
-       There's no privacy page yet; Privacy goes to the legal-agreements page. */
-    terms: `${ORIGINS.docs}/governance/legal-agreements#member-and-merchant-terms`,
-    privacy: `${ORIGINS.docs}/governance/legal-agreements`,
-    cardAgreement: `${ORIGINS.docs}/members/clear-visa-card`,
-    pointsTerms: `${ORIGINS.docs}/members/savings-and-equity-credits#equity-credits`,
+    /* The footer's Legal column: the legal pages on the docs site. */
+    terms: `${ORIGINS.docs}/legal/terms`,
+    privacy: `${ORIGINS.docs}/legal/privacy`,
+    cardAgreement: `${ORIGINS.docs}/legal/card-agreement`,
+    pointsTerms: `${ORIGINS.docs}/legal/points-terms`,
   }),
   /** Where the co-op site points for Clear Money. */
   coop: Object.freeze({
