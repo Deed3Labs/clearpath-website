@@ -13,6 +13,7 @@
         "SHOP_ACCOUNT",
         "DIRECTORY_SHOW_DRAFTS",
         "EVENTS_*",
+        "COMMAND_CATALOG_URL",
         "VERCEL_ENV"
       ],
       "passThroughEnv": [
