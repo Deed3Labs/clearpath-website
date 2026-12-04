@@ -15,17 +15,17 @@ Today:
 ## 1. Bring up coop.useclear.org (nothing moves yet)
 
 1. **Kai, Namecheap:** add `CNAME coop → cname.vercel-dns.com`.
-2. **Claude:** `vercel domains add coop.useclear.org clearpath-website`. Wait for the certificate.
+2. **Done 2026-12-04:** coop.useclear.org is attached to `clearpath-website` and its ownership is verified. Vercel issues the certificate once the CNAME resolves.
 3. **Claude:** check `https://coop.useclear.org/`, `/shop`, `/join?as=shop&utm_source=poster` and `/api/shop/catalog` all serve. It's the same deployment as useclear.org.
 
 ## 2. Point the third parties at coop as well (still nothing moves)
 
 | Who | Where | Change |
 |---|---|---|
-| Kai | Railway, protocol API (production: `protocol-contracts-preview`) | `SHOP_CONNECT_RETURN_ORIGINS=https://coop.useclear.org,https://www.useclear.org,https://useclear.org`. The merchant app only returns a shop sign-in to these. Unset, the default is the apex and www only, so shop sign-in from coop would fail. |
-| Kai | Railway, protocol API (the Command Center's env) | `COMMAND_SHOP_CATALOG_URL=https://coop.useclear.org/api/shop/catalog` and `COMMAND_SITE_PHOTOS_URL=https://coop.useclear.org/api/shop/photos`. The apex's `/api/shop/*` rewrite covers the old values meanwhile. |
-| Kai | Formspree, the waitlist form | If "allowed domains" is restricted, add `coop.useclear.org` (`/join`) and keep `www.useclear.org` and `useclear.org` (Clear Money's forms). Check the monthly quota: both sites now post to it. |
-| Kai | Stripe (live, and test if used) | **Edit the existing webhook endpoint's URL** to `https://coop.useclear.org/api/shop/webhook`. Don't add a second endpoint: the co-op site verifies one signing secret (`STRIPE_WEBHOOK_SECRET`), and a new endpoint gets a new secret. Editing the URL keeps the secret. Checkout's success/cancel URLs and image URLs come from the request's own origin, so they follow the site with no change. |
+| Done 2026-12-04 | Railway, `Clear App` project, **dev** environment, `Protocol-Contracts` service (protocol-contracts-dev) | `SHOP_CONNECT_RETURN_ORIGINS=https://coop.useclear.org,https://www.useclear.org,https://useclear.org`. It was unset, which meant apex and www only. The shop sign-in runs against the dev API: merchant.useclear.org is pinned to `dev`, and production (`protocol-contracts-preview`) doesn't have the connect route while the production hold is on. Set it there too when production is released. |
+| Claude, **after step 1** | Railway, the API the Command Center reads (dev and production) | `COMMAND_SHOP_CATALOG_URL=https://coop.useclear.org/api/shop/catalog` and `COMMAND_SITE_PHOTOS_URL=https://coop.useclear.org/api/shop/photos`. Not before coop.useclear.org serves, or the Command Center loses the catalog. |
+| Kai | the waitlist endpoint | `NEXT_PUBLIC_JOIN_ENDPOINT` is a Formspree form in both projects. Clear Money's `join.js` expects the Clear API's join route. As of 2026-12-04, production has no `/api/command/join` (404), and dev's still requires `name` (Clear Money sends only an email) and doesn't allow `https://coop.useclear.org` in CORS. Switch both projects' variable once the API changes ship to production. Until then Clear Money's waitlist shows an error on submit, so **don't run step 3 before this is done**. |
+| Kai, **after step 1** | Stripe (live, and test if used) | **Edit the existing webhook endpoint's URL** to `https://coop.useclear.org/api/shop/webhook`. Don't add a second endpoint: the co-op site verifies one signing secret (`STRIPE_WEBHOOK_SECRET`), and a new endpoint gets a new secret. Editing the URL keeps the secret. Checkout's success/cancel URLs and image URLs come from the request's own origin, so they follow the site with no change. |
 | — | Shippo | Nothing: Shippo never calls the site. Labels are bought from the Stripe webhook. |
 | Kai | Umami | Add coop.useclear.org to the co-op site's website (or make it its own). Clear Money has no tracker until its values exist. |
 
