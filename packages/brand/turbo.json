@@ -1,0 +1,10 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "test": {
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/apps/coop/lib/tokens.css", "$TURBO_ROOT$/apps/coop/app/styles/system.css", "$TURBO_ROOT$/apps/money/site/css/base.css"],
+      "outputs": []
+    }
+  }
+}

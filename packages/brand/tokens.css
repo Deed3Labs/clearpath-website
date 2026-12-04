@@ -1,0 +1,53 @@
+/* ==========================================================================
+   Clear — the brand values both websites share.
+
+   The co-op site (apps/coop: lib/tokens.css, app/styles/system.css) and Clear
+   Money (apps/money: site/css/base.css) each keep their own token files, under
+   their own names. This file is the list of values they hold in common, under
+   neutral names, and test/drift.test.mjs fails when either site's value moves
+   away from it. Change a shared value here and in both sites together.
+
+   What the two sites do NOT share is in README.md.
+   ========================================================================== */
+:root {
+  /* ground and ink                         money          coop */
+  --clear-paper:    #DFE3DE;  /*            --paper        --color-paper */
+  --clear-paper-2:  #E9ECE7;  /*            --paper-2      --color-paper-2 */
+  --clear-ink:      #16211D;  /*            --ink          --color-ink */
+
+  /* ink at strength, as it lands on paper. Money writes the solid colour;
+     coop writes the ink at that alpha, which composites to it on paper (and
+     only on paper). */
+  --clear-ink-70-on-paper: #525B57;  /*    --ink-70       --color-ink-70 (.70) */
+  --clear-ink-50-on-paper: #5A635F;  /*    --ink-50       --color-ink-50 (.66) */
+  --clear-ink-28-on-paper: #A7ADA8;  /*    --ink-28       --color-ink-28 (.28) */
+  --clear-ink-13-on-paper: #C5CAC5;  /*    --ink-13       --color-ink-13 (.13) */
+
+  /* text on the ink ground                 money          coop's ink band */
+  --clear-on-ink:      #DFE3DE;  /*         --on-ink       --color-ink */
+  --clear-on-ink-70:   #ABB1AC;  /*         --on-ink-70    --color-ink-70 */
+  --clear-on-ink-50:   #939995;  /*         --on-ink-50    --color-ink-50 */
+  --clear-on-ink-line: rgb(223 227 222 / .16);  /* --on-ink-line  --color-ink-13 */
+
+  /* accents, on paper and on ink            money          coop */
+  --clear-cobalt:       #24409E;  /*        --cobalt       --color-live */
+  --clear-cobalt-light: #7C8CC5;  /*        --cobalt-light --color-live, ink band */
+  --clear-green:        #0E6B4E;  /*        --green        --color-settled */
+  --clear-green-light:  #6FCB9F;  /*        --green-light  --color-settled, ink band */
+  --clear-amber:        #8A5512;  /*        --amber        --color-underway */
+  --clear-amber-light:  #E3B667;  /*        --amber-light  --color-underway, ink band */
+
+  /* space: one scale, six steps            money          coop */
+  --clear-space-1: 8px;   /*                --s1           --spacing-1 */
+  --clear-space-2: 16px;  /*                --s2           --spacing-2 */
+  --clear-space-3: 24px;  /*                --s3           --spacing-3 */
+  --clear-space-4: 40px;  /*                --s4           --spacing-4 */
+  --clear-space-5: 64px;  /*                --s5           --spacing-5 */
+  --clear-space-6: 96px;  /*                --s6           --spacing-6 */
+
+  /* shape, measure, motion                 money          coop */
+  --clear-radius-pill:   999px;  /*         --r-pill       --radius-pill */
+  --clear-radius-device: 14px;   /*         --r-ui         --radius-device */
+  --clear-max:           1280px; /*         --max          --max (system.css) */
+  --clear-ease: cubic-bezier(.16, 1, .3, 1);  /* --ease    --ease */
+}
