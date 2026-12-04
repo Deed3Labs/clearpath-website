@@ -1,5 +1,6 @@
 /* Footer copy. §7 — "Footer, every page". */
 
+import { ORIGINS } from '@clear-web/site-config';
 import { DOCS } from './nav';
 
 export const BRAND_LINE = 'A member-owned cooperative, building in Inland Empire, California.';
@@ -14,7 +15,7 @@ export const FOOTER_COLUMNS: { heading: string; links: FooterLink[] }[] = [
       { href: '/housing', label: 'Housing' },
       { href: '/join', label: 'Join the waitlist' },
       /* TODO(owner): point at the live member app once it is up. */
-      { href: 'https://demo.useclear.org', label: 'Members app', external: true },
+      { href: ORIGINS.demo, label: 'Members app', external: true },
     ],
   },
   {
@@ -24,7 +25,7 @@ export const FOOTER_COLUMNS: { heading: string; links: FooterLink[] }[] = [
       { href: '/shops/tools', label: 'Tools for shops' },
       { href: '/contribute', label: 'Contribute land' },
       { href: '/capital', label: 'Clear Capital' },
-      { href: 'https://merchant.useclear.org', label: 'Merchant app', external: true },
+      { href: ORIGINS.merchant, label: 'Merchant app', external: true },
     ],
   },
   {
