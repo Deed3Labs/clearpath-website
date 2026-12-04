@@ -14,6 +14,77 @@
 
 #join .queue { margin-top: clamp(64px, 7vw, 104px); }
 
+/* ---------- The ask: email and an optional invite code (sections/_waitlist-form.html) ----------
+   Used by #join on every page and by the invite page. The invite code is a dashed pill above the
+   email pill: a ticket stub, not a second form. A successful signup goes to joined.html. */
+[data-wl] [hidden] { display: none !important; }
+[data-wl] { --wl-err: #9B2C22; }
+[data-wl] .wl-ask { display: grid; justify-items: center; gap: 14px; width: 100%; }
+[data-wl] .join-note { font-size: var(--t-small); line-height: 1.5; color: var(--ink-70); }
+[data-wl] .wl-skip { white-space: nowrap; }
+
+[data-wl] .wl-code {
+  display: flex; align-items: center; gap: 12px; width: 100%; height: 50px; padding: 0 6px 0 22px;
+  border: 1.5px dashed var(--ink); border-radius: var(--r-pill); background: var(--paper-2);
+}
+[data-wl] .wl-code:focus-within { box-shadow: 0 0 0 4px rgba(36,64,158,.18); }
+[data-wl] .wl-code-lab { flex: none; color: var(--ink-70); cursor: text; }
+[data-wl] .wl-code input {
+  flex: 1 1 auto; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; outline: none;
+  font-family: var(--f-mono); font-size: 16px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink);
+}
+[data-wl] .wl-code input::placeholder { color: var(--ink-28); }
+[data-wl] .wl-code-x { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border: 0; border-radius: 50%; background: none; color: var(--ink-70); cursor: pointer; }
+[data-wl] .wl-code-x:hover { background: var(--paper); color: var(--ink); }
+[data-wl] .wl-code-x svg { width: 18px; height: 18px; }
+[data-wl] .wl-code.is-bad { border-color: var(--wl-err); }
+[data-wl] .wl-code.is-open { animation: wl-in .35s var(--ease) both; }
+
+[data-wl] .wl-err { font-size: var(--t-small); line-height: 1.45; color: var(--wl-err); }
+.wl-skip, .fs-lk {
+  padding: 0; border: 0; background: none; font: inherit; color: var(--ink); cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--ink-28);
+}
+.wl-skip:hover, .fs-lk:hover { text-decoration-color: var(--ink); }
+[data-wl] .waitlist .btn[aria-busy="true"] { pointer-events: none; opacity: .7; }
+@keyframes wl-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { [data-wl] .wl-code.is-open, .fs-top { animation: none !important; } }
+@media (max-width: 420px) { [data-wl] .wl-code { padding-left: 18px; } }
+
+/* ---------- Full-screen pages: joined.html (the confirmation) and invite.html (a friend's link) ----------
+   One screen, no scroll: the words sit at the top, the queue art takes whatever height is left
+   (js/join.js sets --art-h to it), and under ~600px tall the art goes so the words always fit. */
+.fs { --hh: 73px; height: calc(100vh - var(--hh)); height: calc(100svh - var(--hh)); display: flex; flex-direction: column; overflow: clip; }
+@media (max-width: 899.98px) { .fs { --hh: 65px; } }   /* the header plus its 1px rule */
+.fs-top {
+  flex: none; display: grid; justify-items: center; text-align: center;
+  padding-top: clamp(24px, 7svh, 88px); padding-bottom: clamp(16px, 3svh, 32px);
+  animation: wl-in .6s var(--ease) both;
+}
+.fs-top[hidden] { display: none; }
+.fs-k { color: var(--ink-70); }
+.fs-h { margin-top: clamp(8px, 1.4svh, 14px); font-size: min(clamp(56px, 9vw, 152px), 17svh); line-height: .88; letter-spacing: -0.055em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fs-h.is-num { font-size: min(clamp(84px, 13vw, 200px), 20svh); }
+.fs-say { margin-top: clamp(12px, 2.2svh, 22px); max-width: 38ch; font-size: var(--t-body); line-height: 1.5; color: var(--ink-70); text-wrap: balance; }
+.fs-act { margin-top: clamp(16px, 3svh, 30px); width: min(100%, 480px); display: grid; justify-items: center; gap: 12px; }
+.fs-act .waitlist { max-width: none; }
+.fs-share input { font-weight: 500; color: var(--ink); text-overflow: ellipsis; }
+.fs-share .btn { min-width: 128px; justify-content: center; }
+.fs-native { gap: 10px; }
+.fs-native svg { width: 16px; height: 16px; }
+.fs-sent { margin-top: clamp(12px, 2svh, 20px); font-size: var(--t-small); color: var(--ink-70); }
+.fs-sent b { font-weight: 600; color: var(--ink); }
+.fs-art { flex: 1 1 auto; min-height: 0; position: relative; display: flex; align-items: flex-end; }
+.fs-art .art-queue { width: 100%; margin-left: 0; }
+@media (max-height: 600px) { .fs-art { display: none; } .fs { justify-content: center; } .fs-top { padding-block: 16px; } }
+@media (max-width: 420px) {
+  .fs-h { font-size: min(12.6vw, 14svh); }
+  .fs-h.is-num { font-size: min(21vw, 15svh); }
+  .fs-share .btn { width: 100%; }
+}
+/* already joined: no "Join the waitlist" in the header */
+body:has(.fs) .nav-join, body:has(.fs) .nav-join-sm, body:has(.fs) .sheet-join { display: none; }
+
 /* ---------- The waitlist illustration (art/queue.css) ---------- */
 /* ==========================================================================
    Clear Money · waitlist illustration ("Get in line.")
