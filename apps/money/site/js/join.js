@@ -1,18 +1,57 @@
-/* join — submitting the form puts you in your spot (the art reads .is-in on #join). */
+/* join — the waitlist form. It sends the email to the co-op's waitlist, the same one the co-op
+   site's /join uses, tagged source "money". Only once the waitlist has kept it does the page say
+   you're in: the art reads .is-in on #join, and the footer's ticket listens for "waitlist:joined".
+   A failed send says so and leaves the email in the field. The build writes the endpoint in place
+   of the placeholder below; without one (a local build) the form says it didn't send. */
 (function () {
+  var ENDPOINT = '__JOIN_ENDPOINT__';
+  var FAILED = 'That did not send, and nothing was stored. Please try again.';
   document.addEventListener('DOMContentLoaded', () => {
     const root = document.getElementById('join');
     if (!root) return;
-    let joined = false;
+    const form = root.querySelector('form.waitlist');
+    const note = root.querySelector('[data-waitlist-note]');
+    const said = note ? note.textContent : '';
+    if (note) note.setAttribute('aria-live', 'polite');
+    let joined = false, sending = false;
     const join = () => {
       if (joined) return;
       joined = true;
-      const n = root.querySelector('[data-waitlist-note]');
-      if (n) n.textContent = "You're on the list. Your invite comes by email.";
+      if (note) note.textContent = "You're on the list. Your invite comes by email.";
       root.classList.add('is-in');
+      document.dispatchEvent(new CustomEvent('waitlist:joined'));
     };
-    root.querySelector('form.waitlist')?.addEventListener('submit', join);
-    document.querySelector('#footer form.waitlist')?.addEventListener('submit', join);
+    const fail = () => { if (note) note.textContent = FAILED; };
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (joined || sending) return;
+      const email = (form.querySelector('input[name="email"]')?.value || '').trim();
+      if (!email) return;
+      if (note) note.textContent = said;
+      if (!ENDPOINT || ENDPOINT === '__JOIN' + '_ENDPOINT__') {
+        console.error('join: no waitlist endpoint was built in (NEXT_PUBLIC_JOIN_ENDPOINT), so nothing was sent.');
+        fail();
+        return;
+      }
+      const button = form.querySelector('button[type="submit"]');
+      sending = true;
+      form.setAttribute('aria-busy', 'true');
+      if (button) button.disabled = true;
+      try {
+        const res = await fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ email: email, source: 'money' }),
+        });
+        if (res.ok) join(); else fail();
+      } catch (_) {
+        fail();
+      } finally {
+        sending = false;
+        form.removeAttribute('aria-busy');
+        if (button) button.disabled = false;
+      }
+    });
   });
 })();
 
