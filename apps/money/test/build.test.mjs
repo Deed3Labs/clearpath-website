@@ -29,10 +29,10 @@ for (const file of FILES) {
       .replace('<a href="#">Housing<', '<a href="https://coop.useclear.org/housing">Housing<')
       .replace('<a href="#">For shops<', '<a href="https://coop.useclear.org/shops">For shops<')
       // the Legal column links the docs site
-      .replace('<a href="#">Terms<', '<a href="https://docs.useclear.org/governance/legal-agreements#member-and-merchant-terms">Terms<')
-      .replace('<a href="#">Privacy<', '<a href="https://docs.useclear.org/governance/legal-agreements">Privacy<')
-      .replace('<a href="#">Card agreement<', '<a href="https://docs.useclear.org/members/clear-visa-card">Card agreement<')
-      .replace('<a href="#">Points terms<', '<a href="https://docs.useclear.org/members/savings-and-equity-credits#equity-credits">Points terms<')
+      .replace('<a href="#">Terms<', '<a href="https://docs.useclear.org/legal/terms">Terms<')
+      .replace('<a href="#">Privacy<', '<a href="https://docs.useclear.org/legal/privacy">Privacy<')
+      .replace('<a href="#">Card agreement<', '<a href="https://docs.useclear.org/legal/card-agreement">Card agreement<')
+      .replace('<a href="#">Points terms<', '<a href="https://docs.useclear.org/legal/points-terms">Points terms<')
       .replace(new RegExp(`href="(${names})\\.html(#[^"]*)?"`, 'g'), (_, n, h = '') => `href="${pagePath(`${n}.html`)}${h}"`)
       .replace(/(<meta name="description" content="[^"]*">)/, (m) => `${m}\n<link rel="canonical" href="${ORIGIN}${pagePath(file)}">`);
     assert.equal(assemble(file), expected);
