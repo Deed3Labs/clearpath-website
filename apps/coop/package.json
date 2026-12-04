@@ -1,5 +1,5 @@
 {
-  "name": "clear-website",
+  "name": "@clear-web/coop",
   "version": "2.0.0",
   "private": true,
   "scripts": {

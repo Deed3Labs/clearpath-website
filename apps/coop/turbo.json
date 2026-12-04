@@ -1,0 +1,37 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "outputs": [".next/**", "!.next/cache/**"],
+      "env": [
+        "NEXT_PUBLIC_*",
+        "REWARDS_ORIGIN",
+        "CLEAR_APP_ORIGIN",
+        "SHOP_OPEN",
+        "SHOP_SHOW_DRAFTS",
+        "SHOP_ACCOUNT",
+        "DIRECTORY_SHOW_DRAFTS",
+        "EVENTS_*",
+        "VERCEL_ENV"
+      ],
+      "passThroughEnv": [
+        "STRIPE_*",
+        "SHIPPO_*",
+        "SHIP_FROM_*",
+        "SHOP_API_KEY",
+        "SHOP_SESSION_SECRET",
+        "CLEAR_API_*",
+        "MERCHANT_CONNECT_URL",
+        "COMMAND_CATALOG_TOKEN",
+        "CRON_SECRET",
+        "BLOB_*",
+        "VERCEL_*"
+      ]
+    },
+    "test": {
+      "env": ["SHOP_*", "EVENTS_*", "DIRECTORY_SHOW_DRAFTS"],
+      "outputs": []
+    }
+  }
+}
