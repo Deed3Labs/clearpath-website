@@ -22,6 +22,9 @@
       sheet.hidden = !open;
       openBtn.setAttribute('aria-expanded', String(open));
       document.body.style.overflow = open ? 'hidden' : '';
+      /* the header (and so iOS's status bar) takes the sheet's paper while it's open, and its
+         section's colour back after. Patched in clearpath-website. */
+      document.dispatchEvent(new Event('head:retone'));
       if (open) sheet.querySelector('a, button')?.focus();
     };
     openBtn.addEventListener('click', () => set(true));
@@ -43,7 +46,8 @@
       head.classList.toggle('scrolled', window.scrollY > 8);
       const y = head.getBoundingClientRect().bottom + 1;   // the line just under the header: at the top of the page that is the hero
       let t = 'paper', band = false;
-      for (const el of toned()) {
+      // the menu sheet is open: paper, as the sheet is, whatever is under the header
+      if (!sheet || sheet.hidden) for (const el of toned()) {
         if (!el.offsetHeight) continue;            // hidden at this width
         const r = el.getBoundingClientRect();
         if (r.top <= y && r.bottom > y) { t = el.dataset.head; band = true; }

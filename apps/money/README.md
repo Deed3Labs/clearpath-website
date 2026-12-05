@@ -57,8 +57,10 @@ The design source arrives as a zip; `site/` is re-synced from it. These changes 
    - **`js/base.js`:** `<meta name="theme-color">` follows the header's tone. Older Safari and Chrome on Android read it.
 6. **`css/story.css`: on phones and tablets the stage is `100lvh` and `.st-in` is `100svh`.** The colour field runs under Safari 26's floating address bar, so the bar takes the step's colour. In the source, the field stopped at `100svh` and the bar showed a stale colour.
 7. **`css/sf-traps.css`: `#sf-traps li p`, not `#sf-traps p`.** The source's rule sized the list's descriptions and caught the section's eyebrow too, so it showed at 19px instead of 11.5px.
+8. **`css/story.css`: on phones and tablets `.st-in` has `overflow: clip`.** The phone runs off the visible bottom; unclipped, it spilled into the strip under Safari 26's address bar, which then read "several colours" and never took the step's. Clipped at `100svh`, only the stage's colour is under the bar.
+9. **`js/base.js`: the menu sheet retones the header.** While the sheet is open the header is `paper`, as the sheet is, so Safari 26's status bar (and `theme-color`) match the open menu; closing it puts the section's tone back.
 
-`test/patches.test.mjs` fails until all seven are back.
+`test/patches.test.mjs` fails until all nine are back.
 
 ## The waitlist
 
