@@ -74,3 +74,10 @@ test('10. the menu sheet is opaque from its first frame, and on touch screens th
   assert.match(shell, /\.sheet > \* \{ animation: sheet-in/);
   assert.match(shell, /@media \(hover: none\), \(max-width: 1023\.98px\) \{\n  \.site-head \{ transition: color \.45s var\(--ease\), border-color \.3s var\(--ease\); \}/);
 });
+
+test("11. the confirmation page shows the confirm link's states, ahead of a stored signup", () => {
+  const j = read('js/joined.js');
+  assert.match(j, /if \(q\.get\('s'\) === 'confirmed' \|\| q\.get\('s'\) === 'confirm_invalid'\) v = /);
+  assert.match(j, /confirmed: \['Email confirmed'/);
+  assert.match(j, /confirm_invalid: \['Link not recognised'/);
+});

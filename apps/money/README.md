@@ -66,7 +66,9 @@ The design source arrives as a zip; `site/` is re-synced from it. These changes 
 
 10. **`css/shell.css`: the menu sheet is opaque from its first frame, and on touch screens the header's colour changes at once.** Only the sheet's contents fade in (`.sheet > *`): Safari 26 takes a bar's colour from a fixed element at the edge as it appears, and skips one that starts transparent, so the status bar kept the section's colour under the open menu. Under `(hover: none), (max-width: 1023.98px)` the header has no `background-color` transition: Safari keeps the colour from when scrolling stops, and a fade still running then left the bar on the colour before.
 
-`test/patches.test.mjs` fails until all ten are back.
+11. **`js/joined.js`: the confirm link's two states.** The API's waitlist emails carry a link that confirms the address and redirects to `/joined?s=confirmed`, or `?s=confirm_invalid` for a link it doesn't recognise. A confirmed address is what lets a referral move its referrer up the line. Those two states win over a signup stored earlier in the same browser, so the page shows the confirmation rather than an old place in line.
+
+`test/patches.test.mjs` fails until all eleven are back.
 
 ## The waitlist
 
