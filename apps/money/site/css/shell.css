@@ -20,6 +20,11 @@
 /* Opaque, and no backdrop-filter: iOS 26 Safari paints the status bar from a sticky header's
    background-color, but reads a blurred one as "several colours" and falls back to the page's. */
 .site-head { position: sticky; top: 0; z-index: 40; background-color: var(--hd-bg); border-bottom: 1px solid transparent; }
+/* On phones and tablets the header's colour changes at once: Safari 26 keeps the status bar's colour
+   from when scrolling stops, and a fade still running then left it on the colour before. */
+@media (hover: none), (max-width: 1023.98px) {
+  .site-head { transition: color .45s var(--ease), border-color .3s var(--ease); }
+}
 .site-head.scrolled { border-bottom-color: var(--ink-13); }
 /* Over a section that sets the header's colour (story's paper Earn step included), no hairline. */
 .site-head.on-band { border-bottom-color: transparent; }
@@ -44,7 +49,11 @@
   .site-head-in { height: 64px; }
 }
 
-.sheet { position: fixed; inset: 0; z-index: 60; background: var(--paper); overflow-y: auto; animation: sheet-in .35s var(--ease); }
+/* The sheet itself is opaque paper from its first frame and only its contents fade in: iOS 26 Safari
+   takes the bars' colour from a fixed element at the edge when it appears, and skips one that starts
+   transparent. Patched in clearpath-website. */
+.sheet { position: fixed; inset: 0; z-index: 60; background: var(--paper); overflow-y: auto; }
+.sheet > * { animation: sheet-in .35s var(--ease); }
 .sheet[hidden] { display: none; }
 @keyframes sheet-in { from { opacity: 0; transform: translateY(-8px); } }
 .sheet-top { height: 64px; display: flex; align-items: center; justify-content: space-between; }

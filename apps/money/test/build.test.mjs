@@ -10,6 +10,8 @@ import { PAGES, ORIGIN, assemble, buildSite, pagePath } from '../scripts/build.m
 const sha = (s) => createHash('sha256').update(s).digest('hex');
 const REFERENCE = JSON.parse(fs.readFileSync(new URL('./reference-build.sha256.json', import.meta.url), 'utf8'));
 const FILES = Object.keys(PAGES);
+/** Each page's hero tone, the header's from the first paint (change 7); the home page's hero has none. */
+const TONE = { 'card.html': 'cobalt', 'rewards.html': 'amber', 'earn.html': 'green', 'safety.html': 'ink', 'help.html': 'cobalt', 'joined.html': 'paper', 'invite.html': 'paper' };
 
 test('the pages are the ones the review build published', () => {
   assert.deepEqual([...FILES].sort(), Object.keys(REFERENCE).filter((k) => k !== '_').sort());
@@ -38,7 +40,9 @@ for (const file of FILES) {
       // the Help column gets Docs, above Sign in
       .replace('<li><a href="#">Sign in<', '<li><a href="https://docs.useclear.org">Docs<svg class="lk-arr" viewBox="0 0 14 10" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="#">Sign in<')
       .replace(new RegExp(`href="(${names})\\.html(#[^"]*)?"`, 'g'), (_, n, h = '') => `href="${pagePath(`${n}.html`)}${h}"`)
-      .replace(/(<meta name="description" content="[^"]*">)/, (m) => `${m}\n${head}`);
+      .replace(/(<meta name="description" content="[^"]*">)/, (m) => `${m}\n${head}`)
+      // the header starts in its hero's tone (change 7)
+      .replace('<header class="site-head">', TONE[file] ? `<header class="site-head" data-tone="${TONE[file]}">` : '<header class="site-head">');
     assert.equal(assemble(file), expected);
     // and with an endpoint, the one line js/join.js reads
     assert.equal(assemble(file, { endpoint }), expected.replace('</head>', `<script>window.CLEAR_WAITLIST = {"endpoint":"${endpoint}"};</script>\n</head>`));

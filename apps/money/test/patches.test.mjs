@@ -37,10 +37,12 @@ test("5. the header is opaque with no backdrop-filter, drops its hairline over a
   assert.match(b, /theme\.content = c/);
 });
 
-test("6. the story stage's colour runs under the address bar on phones", () => {
+test("6. the story stage stops short of the bottom edge on phones, and the track under it takes the step's colour", () => {
   const s = read('css/story.css');
-  assert.match(s, /#story \.st-stage \{ height: 100vh; height: 100lvh; \}/);
-  assert.match(s, /#story \.st-in \{ height: 100vh; height: 100svh; \}/);
+  const phones = s.slice(s.indexOf('@media (max-width: 1023.98px) {'));
+  assert.match(phones, /#story \.st-stage \{ height: calc\(100vh - 16px\); height: calc\(100lvh - 16px\); \}/);
+  assert.match(phones, /#story \.st-in \{ height: 100vh; height: 100svh; \}/);
+  for (const k of ['save', 'spend', 'clear', 'rewards']) assert.match(phones, new RegExp(`#story \\.st-track:has\\(> \\.st-stage\\[data-on="${k}"\\]\\) \\{ background: var\\(--c-${k}\\); \\}`), k);
 });
 
 test("7. sf-traps' description size stays off the section's eyebrow", () => {
@@ -49,7 +51,7 @@ test("7. sf-traps' description size stays off the section's eyebrow", () => {
   assert.doesNotMatch(s, /^#sf-traps p \{/m);
 });
 
-test("8. on phones the story's phone stops at the visible bottom, so only the step's colour is under the address bar", () => {
+test("8. on phones the story's phone stops at the visible bottom", () => {
   const s = read('css/story.css');
   const phones = s.slice(s.indexOf('@media (max-width: 1023.98px) {'));
   assert.match(phones, /#story \.st-in \{ overflow: clip; \}/);
@@ -61,4 +63,11 @@ test('9. the header (and theme-color) takes the menu sheet\'s paper while it is 
   assert.match(menu, /document\.dispatchEvent\(new Event\('head:retone'\)\)/);
   assert.match(b, /if \(!sheet \|\| sheet\.hidden\) for \(const el of toned\(\)\)/);
   assert.match(read('css/shell.css'), /\.sheet \{[^}]*background: var\(--paper\)/);
+});
+
+test('10. the menu sheet is opaque from its first frame, and on touch screens the header changes colour at once', () => {
+  const shell = read('css/shell.css');
+  assert.match(shell, /\.sheet \{ position: fixed; inset: 0; z-index: 60; background: var\(--paper\); overflow-y: auto; \}/);
+  assert.match(shell, /\.sheet > \* \{ animation: sheet-in/);
+  assert.match(shell, /@media \(hover: none\), \(max-width: 1023\.98px\) \{\n  \.site-head \{ transition: color \.45s var\(--ease\), border-color \.3s var\(--ease\); \}/);
 });
