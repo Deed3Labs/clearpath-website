@@ -19,9 +19,3 @@
   #hp-hero .hp-search input { font-size: 16px; }
 }
 #hp-hero .hp-clear[hidden] { display: none; }
-
-/* Its words sit in the middle of that height (cp-base.css makes the hero the screen's full height on
-   phones and tablets). Patched in clearpath-website. */
-@media (max-width: 1023.98px) {
-  #hp-hero { display: flex; flex-direction: column; justify-content: center; }
-}
