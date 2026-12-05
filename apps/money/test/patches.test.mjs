@@ -48,3 +48,17 @@ test("7. sf-traps' description size stays off the section's eyebrow", () => {
   assert.match(s, /^#sf-traps li p \{/m);
   assert.doesNotMatch(s, /^#sf-traps p \{/m);
 });
+
+test("8. on phones the story's phone stops at the visible bottom, so only the step's colour is under the address bar", () => {
+  const s = read('css/story.css');
+  const phones = s.slice(s.indexOf('@media (max-width: 1023.98px) {'));
+  assert.match(phones, /#story \.st-in \{ overflow: clip; \}/);
+});
+
+test('9. the header (and theme-color) takes the menu sheet\'s paper while it is open', () => {
+  const b = read('js/base.js');
+  const menu = b.slice(b.indexOf('const set = (open) =>'), b.indexOf("openBtn.addEventListener('click'"));
+  assert.match(menu, /document\.dispatchEvent\(new Event\('head:retone'\)\)/);
+  assert.match(b, /if \(!sheet \|\| sheet\.hidden\) for \(const el of toned\(\)\)/);
+  assert.match(read('css/shell.css'), /\.sheet \{[^}]*background: var\(--paper\)/);
+});
