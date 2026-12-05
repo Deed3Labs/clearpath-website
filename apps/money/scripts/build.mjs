@@ -23,6 +23,9 @@
 //   6. With NEXT_PUBLIC_UMAMI_SRC and NEXT_PUBLIC_UMAMI_WEBSITE_ID set (Production in Vercel), each
 //      page loads js/analytics.js and then Umami's tracker, counting on useclear.org and www only
 //      (ANALYTICS_HOSTS.money). Without them, no page loads either.
+//   7. The header starts in the tone of the page's first section (its hero's data-head), as
+//      js/base.js would set it: iOS 26 Safari takes the status bar's colour from the header as the
+//      page first shows, and a header that only turned cobalt once the script ran left it paper.
 // dist/ also gets sitemap.xml (without the noindex pages) and robots.txt.
 
 import fs from 'node:fs';
@@ -192,6 +195,10 @@ export function assemble(file, { reference = false, endpoint = '', analytics = n
   page = page.replace(/(<meta name="description" content="[^"]*">)/, (m) => `${m}\n${head}`);
   // 4. the waitlist endpoint, read by js/join.js
   if (endpoint) page = page.replace('</head>', () => `<script>window.CLEAR_WAITLIST = ${JSON.stringify({ endpoint })};</script>\n</head>`);
+  // 7. the header in its hero's tone from the first paint
+  const hero = ids.find((i) => /<section\b/.test(read(`sections/${i}.html`)));
+  const tone = hero && /^\s*(?:<!--[^]*?-->\s*)*<section\b[^>]*\bdata-head="([a-z]+)"/.exec(read(`sections/${hero}.html`));
+  if (tone) page = page.replace('<header class="site-head">', () => `<header class="site-head" data-tone="${tone[1]}">`);
   // 6. Umami, when the env names it
   if (analytics) page = page.replace('</head>', () => `${trackerTags(analytics)}</head>`);
   return page;

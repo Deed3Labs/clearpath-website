@@ -39,6 +39,7 @@ npm test -w @clear-web/money
 4. Each page sets `window.CLEAR_WAITLIST = { endpoint }` from `NEXT_PUBLIC_JOIN_ENDPOINT` at build time.
 5. The footer's "The co-op" and Legal links are filled from `@clear-web/site-config`: coop.useclear.org, and the docs site's legal pages. The Help column gets a Docs link to the docs site above Sign in, which stays `#`.
 6. With `NEXT_PUBLIC_UMAMI_SRC` and `NEXT_PUBLIC_UMAMI_WEBSITE_ID` set (Production in Vercel), each page loads `js/analytics.js` and then Umami's tracker, which counts on useclear.org and www only. The Command Center's Growth page reads the visits back. `js/analytics.js` strips every query parameter but `utm_` (an invite's `?ref=` never leaves) and sends `Leave` as a page closes, as the co-op site's tracker does. Without the two variables no page loads either; a malformed one fails the build.
+7. The header starts in the tone of the page's first section (its hero's `data-head`), as `js/base.js` would set it. iOS 26 Safari takes the status bar's colour from the header as the page first shows; a header that only turned cobalt once the script ran left the bar paper.
 
 `dist/` also gets `sitemap.xml`, without `invite` and `joined`, and `robots.txt`.
 
@@ -58,12 +59,14 @@ The design source arrives as a zip; `site/` is re-synced from it. These changes 
    - **`css/shell.css`:** the header's paper is opaque (`var(--paper)`) and it has no `backdrop-filter`. Safari 26 colours the status bar from a sticky header's `background-color`. It reads a blurred header as several colours and falls back to the page's paper.
    - **`css/shell.css` + `js/base.js`:** `.on-band` drops the hairline while the header is over any `[data-head]` section. Story's Earn step is `paper`, and showed it.
    - **`js/base.js`:** `<meta name="theme-color">` follows the header's tone. Older Safari and Chrome on Android read it.
-6. **`css/story.css`: on phones and tablets the stage is `100lvh` and `.st-in` is `100svh`.** The colour field runs under Safari 26's floating address bar, so the bar takes the step's colour. In the source, the field stopped at `100svh` and the bar showed a stale colour.
+6. **`css/story.css`: on phones and tablets the stage is `100lvh` less 16px, `.st-in` is `100svh`, and the track takes the step's colour.** Safari 26 paints its floating address bar solid from a sticky or fixed element at the bottom edge, and leaves it glass over the page otherwise, as on every other page. The stage is sticky, so it stops short of the edge, and the track under it carries the step's colour (`:has(> .st-stage[data-on=…])`): the bar stays glass over the step's colour. In the source the stage was `100svh`, reached the edge, and the bar went solid on a stale colour.
 7. **`css/sf-traps.css`: `#sf-traps li p`, not `#sf-traps p`.** The source's rule sized the list's descriptions and caught the section's eyebrow too, so it showed at 19px instead of 11.5px.
-8. **`css/story.css`: on phones and tablets `.st-in` has `overflow: clip`.** The phone runs off the visible bottom; unclipped, it spilled into the strip under Safari 26's address bar, which then read "several colours" and never took the step's. Clipped at `100svh`, only the stage's colour is under the bar.
+8. **`css/story.css`: on phones and tablets `.st-in` has `overflow: clip`.** The phone runs off the visible bottom; clipped at `100svh`, it doesn't spill under Safari 26's address bar.
 9. **`js/base.js`: the menu sheet retones the header.** While the sheet is open the header is `paper`, as the sheet is, so Safari 26's status bar (and `theme-color`) match the open menu; closing it puts the section's tone back.
 
-`test/patches.test.mjs` fails until all nine are back.
+10. **`css/shell.css`: the menu sheet is opaque from its first frame, and on touch screens the header's colour changes at once.** Only the sheet's contents fade in (`.sheet > *`): Safari 26 takes a bar's colour from a fixed element at the edge as it appears, and skips one that starts transparent, so the status bar kept the section's colour under the open menu. Under `(hover: none), (max-width: 1023.98px)` the header has no `background-color` transition: Safari keeps the colour from when scrolling stops, and a fade still running then left the bar on the colour before.
+
+`test/patches.test.mjs` fails until all ten are back.
 
 ## The waitlist
 
