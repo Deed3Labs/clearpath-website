@@ -29,7 +29,9 @@ import { track } from '@/components/analytics/Analytics';
  *
  * Rendered inside the page hero, so the answers join the hero's intro. */
 
-const ENDPOINT = process.env.NEXT_PUBLIC_JOIN_ENDPOINT;
+/* The Join page can post to the Clear API (NEXT_PUBLIC_JOIN_API_ENDPOINT) while the
+   events and directory forms, which send no name, stay on NEXT_PUBLIC_JOIN_ENDPOINT. */
+const ENDPOINT = process.env.NEXT_PUBLIC_JOIN_API_ENDPOINT || process.env.NEXT_PUBLIC_JOIN_ENDPOINT;
 
 type Status = 'idle' | 'sending' | 'error';
 type Sent = { rows: [string, string][]; next: string };
@@ -164,7 +166,7 @@ export function JoinForm({ initialMode }: { initialMode: ModeKey }) {
     if (!ENDPOINT) {
       /* Loud rather than silent: without this the only symptom of a missing
          variable is a form that fails for every visitor and nobody knowing. */
-      console.error('JoinForm: NEXT_PUBLIC_JOIN_ENDPOINT is not set, so the submission was not sent.');
+      console.error('JoinForm: neither NEXT_PUBLIC_JOIN_API_ENDPOINT nor NEXT_PUBLIC_JOIN_ENDPOINT is set, so the submission was not sent.');
       setStatus('error');
       return;
     }
