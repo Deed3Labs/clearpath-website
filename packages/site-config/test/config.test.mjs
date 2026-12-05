@@ -9,6 +9,7 @@ test('every origin is https, a bare origin, with no trailing slash', () => {
 test('cross-site links go to the other site', () => {
   for (const k of ['coop', 'housing', 'shops']) assert.ok(LINKS.money[k].startsWith(ORIGINS.coop), k);
   for (const k of ['terms', 'privacy', 'cardAgreement', 'pointsTerms']) assert.ok(LINKS.money[k].startsWith(`${ORIGINS.docs}/`), k);
+  assert.equal(LINKS.money.docs, ORIGINS.docs);
   assert.equal(LINKS.coop.clearMoney, ORIGINS.apex);
 });
 

@@ -34,6 +34,8 @@ export const LINKS = Object.freeze({
     privacy: `${ORIGINS.docs}/legal/privacy`,
     cardAgreement: `${ORIGINS.docs}/legal/card-agreement`,
     pointsTerms: `${ORIGINS.docs}/legal/points-terms`,
+    /* The footer's Help column: the docs site itself. */
+    docs: ORIGINS.docs,
   }),
   /** Where the co-op site points for Clear Money. */
   coop: Object.freeze({
