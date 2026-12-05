@@ -79,4 +79,9 @@ test("11. on phones each page's hero runs under the bottom bar, FAQ's words in i
   const base = read('css/cp-base.css');
   assert.match(base, /@media \(max-width: 1023\.98px\) \{\n  main > section\.cp:first-child\[data-head\] \{ min-height: 100vh; min-height: 100lvh; \}/);
   assert.match(read('css/hp-hero.css'), /#hp-hero \{ display: flex; flex-direction: column; justify-content: center; \}/);
+  const hero = read('css/hero.css');
+  assert.match(hero, /#hero \{ --mq-over: calc\(2 \* clamp\(22px, 1\.9vw, 28px\) \+ var\(--t-d3\) \* 1\.1 \+ 2px\); display: flex; flex-direction: column; min-height: calc\(100vh \+ var\(--mq-over\)\); min-height: calc\(100lvh \+ var\(--mq-over\)\); \}/);
+  // the overlap is the marquee's own pull-up, so the hero clears it exactly
+  assert.match(read('css/marquee.css'), /margin-top: calc\(-2 \* clamp\(22px, 1\.9vw, 28px\) - var\(--t-d3\) \* 1\.1 - 2px\)/);
+  assert.match(hero, /#hero \.hero-copy \{ margin-block: auto; \}/);
 });

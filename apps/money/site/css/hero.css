@@ -58,3 +58,12 @@
 
 /* the hero screen's own status bar spacing */
 #hero .hx .a-status { padding: 0 32px 0 36px; }
+
+/* On phones and tablets the hero is at least the screen's full height plus the marquee's overlap (it rides
+   up over the hero's foot, marquee.css), so the hero, not the marquee, runs under iOS 26 Safari's glass
+   bottom bar, as the other pages' heroes do (cp-base.css). The words sit in the middle of what's left
+   above the phone. Patched in clearpath-website. */
+@media (max-width: 1023.98px) {
+  #hero { --mq-over: calc(2 * clamp(22px, 1.9vw, 28px) + var(--t-d3) * 1.1 + 2px); display: flex; flex-direction: column; min-height: calc(100vh + var(--mq-over)); min-height: calc(100lvh + var(--mq-over)); }
+  #hero .hero-copy { margin-block: auto; }
+}
