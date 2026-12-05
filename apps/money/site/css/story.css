@@ -124,12 +124,13 @@
    screen change together exactly as on desktop. */
 @media (max-width: 1023.98px) {
   #story .st-blocks { display: none; }
-  /* iOS 26 Safari paints its floating address bar solid from a sticky or fixed element at the bottom
-     edge; with none there, the bar is glass over the page, as on every other page. The stage is sticky,
-     so it stops 16px short of the bottom (past the few pixels Safari looks at), and the track under it
-     takes the step's colour: the bar stays glass, over the step's colour. The words and the phone keep
-     to the visible 100svh, clipped there. Patched in clearpath-website. */
-  #story .st-stage { height: calc(100vh - 16px); height: calc(100lvh - 16px); }
+  /* iOS 26 Safari paints its address bar solid from a sticky or fixed element at the bottom edge, and
+     keeps that colour until the element leaves the page; with none there, the bar is glass over the
+     page, as on every other page. The edge it looks at is the top of the full-size bar, so the sticky
+     stage stops 16px above the small viewport (100svh), and the track under it takes the step's colour:
+     the bar stays glass, over the step's colour. The words and the phone are clipped with the stage.
+     Patched in clearpath-website. */
+  #story .st-stage { height: calc(100vh - 16px); height: calc(100svh - 16px); }
   #story .st-in { height: 100vh; height: 100svh; }
   #story .st-in { overflow: clip; }
   #story .st-track { transition: background-color .7s var(--ease); }

@@ -40,7 +40,7 @@ test("5. the header is opaque with no backdrop-filter, drops its hairline over a
 test("6. the story stage stops short of the bottom edge on phones, and the track under it takes the step's colour", () => {
   const s = read('css/story.css');
   const phones = s.slice(s.indexOf('@media (max-width: 1023.98px) {'));
-  assert.match(phones, /#story \.st-stage \{ height: calc\(100vh - 16px\); height: calc\(100lvh - 16px\); \}/);
+  assert.match(phones, /#story \.st-stage \{ height: calc\(100vh - 16px\); height: calc\(100svh - 16px\); \}/);
   assert.match(phones, /#story \.st-in \{ height: 100vh; height: 100svh; \}/);
   for (const k of ['save', 'spend', 'clear', 'rewards']) assert.match(phones, new RegExp(`#story \\.st-track:has\\(> \\.st-stage\\[data-on="${k}"\\]\\) \\{ background: var\\(--c-${k}\\); \\}`), k);
 });
@@ -62,6 +62,9 @@ test('9. the header (and theme-color) takes the menu sheet\'s paper while it is 
   const menu = b.slice(b.indexOf('const set = (open) =>'), b.indexOf("openBtn.addEventListener('click'"));
   assert.match(menu, /document\.dispatchEvent\(new Event\('head:retone'\)\)/);
   assert.match(b, /if \(!sheet \|\| sheet\.hidden\) for \(const el of toned\(\)\)/);
+  // the header leaves the page while the sheet is open, so Safari samples the sheet, and the header again after
+  assert.match(menu, /if \(hd && open\) \{ document\.body\.style\.paddingTop = `\$\{hd\.offsetHeight\}px`; hd\.style\.display = 'none'; \}/);
+  assert.match(menu, /else if \(hd\) \{ hd\.style\.display = ''; document\.body\.style\.paddingTop = ''; \}/);
   assert.match(read('css/shell.css'), /\.sheet \{[^}]*background: var\(--paper\)/);
 });
 
