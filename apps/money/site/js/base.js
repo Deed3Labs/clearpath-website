@@ -22,6 +22,14 @@
       sheet.hidden = !open;
       openBtn.setAttribute('aria-expanded', String(open));
       document.body.style.overflow = open ? 'hidden' : '';
+      /* iOS 26 Safari keeps the status bar's colour from the element it sampled (the sticky header)
+         until that element leaves the page: the sheet opening over it changed nothing. So the header
+         leaves while the sheet is open (the sheet has its own logo row), a spacer of its height keeping
+         the page where it was, and Safari samples the sheet; closing brings the header back and Safari
+         samples it afresh. Patched in clearpath-website. */
+      const hd = document.querySelector('.site-head');
+      if (hd && open) { document.body.style.paddingTop = `${hd.offsetHeight}px`; hd.style.display = 'none'; }
+      else if (hd) { hd.style.display = ''; document.body.style.paddingTop = ''; }
       /* the header (and so iOS's status bar) takes the sheet's paper while it's open, and its
          section's colour back after. Patched in clearpath-website. */
       document.dispatchEvent(new Event('head:retone'));
