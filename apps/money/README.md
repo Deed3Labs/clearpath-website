@@ -11,6 +11,7 @@ site/css/<id>.css          that section's styles; base.css and shell.css are sha
 site/js/<id>.js            that section's script, if any
 site/static/fonts          self-hosted woff2: Bricolage Grotesque, Instrument Sans, IBM Plex Mono
 site/static/js             gsap.min.js, ScrollTrigger.min.js (3.15.1)
+extra/js/analytics.js      ours, not the design source's (so a re-sync of site/ can't drop it): Umami's URL cleaner and Leave event, copied into dist/js/
 scripts/build.mjs          assembles the pages into dist/; PAGES gives each page its sections, title, description, nav item and `extra`
                            (sections whose css/js it loads without their markup). `{{part:name}}` includes sections/_name.html.
 scripts/dev.mjs            builds, serves dist/ on :8142 with clean URLs and the /w, /i share links, and rebuilds on change
@@ -37,6 +38,7 @@ npm test -w @clear-web/money
 3. Each page has a canonical link on `https://useclear.org`, except `invite` and `joined`, which get `noindex` instead.
 4. Each page sets `window.CLEAR_WAITLIST = { endpoint }` from `NEXT_PUBLIC_JOIN_ENDPOINT` at build time.
 5. The footer's "The co-op" and Legal links are filled from `@clear-web/site-config`: coop.useclear.org, and the docs site's legal pages. Sign in stays `#`.
+6. With `NEXT_PUBLIC_UMAMI_SRC` and `NEXT_PUBLIC_UMAMI_WEBSITE_ID` set (Production in Vercel), each page loads `js/analytics.js` and then Umami's tracker, which counts on useclear.org and www only. The Command Center's Growth page reads the visits back. `js/analytics.js` strips every query parameter but `utm_` (an invite's `?ref=` never leaves) and sends `Leave` as a page closes, as the co-op site's tracker does. Without the two variables no page loads either; a malformed one fails the build.
 
 `dist/` also gets `sitemap.xml`, without `invite` and `joined`, and `robots.txt`.
 
