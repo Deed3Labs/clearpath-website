@@ -66,9 +66,7 @@ The design source arrives as a zip; `site/` is re-synced from it. These changes 
 
 10. **`css/shell.css`: the menu sheet is opaque from its first frame, and on touch screens the header's colour changes at once.** Only the sheet's contents fade in (`.sheet > *`): Safari 26 takes a bar's colour from a fixed element at the edge as it appears, and skips one that starts transparent, so the status bar kept the section's colour under the open menu. Under `(hover: none), (max-width: 1023.98px)` the header has no `background-color` transition: Safari keeps the colour from when scrolling stops, and a fade still running then left the bar on the colour before.
 
-11. **`css/cp-base.css`, `css/hp-hero.css`, `css/hero.css`: on phones and tablets each page's hero is at least `100lvh`.** It runs under Safari 26's glass bottom bar, so the bar opens over the hero. Card, rewards, earn and how it works already ran that tall; FAQ's hero stopped halfway (the bar showed the paper below) and the home hero stopped just short (the marquee, which rides up over its foot, showed under the bar), so home's hero is the screen plus the marquee's overlap. FAQ's words sit in the middle of the height; home's sit in the middle of what's left above the phone.
-
-`test/patches.test.mjs` fails until all eleven are back.
+`test/patches.test.mjs` fails until all ten are back.
 
 ## The waitlist
 

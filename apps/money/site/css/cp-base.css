@@ -74,11 +74,3 @@
   #er-yours .cp-figs li { padding: 18px 12px 18px 0; }
   #er-yours .cp-figs li + li { padding-left: 14px; border-top: 0; border-left: 1px solid var(--rule); }
 }
-
-/* On phones and tablets each page's hero is at least the screen's full height, so it runs under iOS 26
-   Safari's glass bottom bar and the bar opens over the hero's colour, as the taller heroes (card,
-   rewards, earn, how it works) already did; FAQ's stopped halfway and showed the paper below.
-   Patched in clearpath-website. */
-@media (max-width: 1023.98px) {
-  main > section.cp:first-child[data-head] { min-height: 100vh; min-height: 100lvh; }
-}
