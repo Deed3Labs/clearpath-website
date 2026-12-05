@@ -20,16 +20,21 @@
 //      the published build linked useclear.org, which is this site now, and had "#" for
 //      Housing and For shops. The Legal column links the docs site's pages, and the Help column
 //      gets a Docs link to the docs site above Sign in, which stays "#".
+//   6. With NEXT_PUBLIC_UMAMI_SRC and NEXT_PUBLIC_UMAMI_WEBSITE_ID set (Production in Vercel), each
+//      page loads js/analytics.js and then Umami's tracker, counting on useclear.org and www only
+//      (ANALYTICS_HOSTS.money). Without them, no page loads either.
 // dist/ also gets sitemap.xml (without the noindex pages) and robots.txt.
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { JOIN_ENDPOINT_ENV as JOIN_ENV, LEGAL_LINE, LINKS, ORIGINS, host } from '@clear-web/site-config';
+import { ANALYTICS_HOSTS, JOIN_ENDPOINT_ENV as JOIN_ENV, LEGAL_LINE, LINKS, ORIGINS, host } from '@clear-web/site-config';
 
 export const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const SITE = path.join(APP, 'site');
 export const DIST = path.join(APP, 'dist');
+/** Files of our own that dist/ gets as they are, kept out of site/ so a re-sync of the design source can't drop them. */
+export const EXTRA = path.join(APP, 'extra');
 export const ORIGIN = ORIGINS.apex;
 export const JOIN_ENDPOINT_ENV = JOIN_ENV;
 
@@ -126,6 +131,26 @@ export const PAGES = {
   },
 };
 
+/* Umami's tracker, from the env: its address only as an https URL ending in .js, and the website's id
+   only as a uuid, as the co-op site takes them (apps/coop/components/analytics/Analytics.tsx). */
+export const UMAMI_SRC_ENV = 'NEXT_PUBLIC_UMAMI_SRC';
+export const UMAMI_ID_ENV = 'NEXT_PUBLIC_UMAMI_WEBSITE_ID';
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+export function tracker(src, id) {
+  const s = src?.trim(),
+    i = id?.trim();
+  if (!s || !i || !UUID.test(i)) return null;
+  try {
+    const u = new URL(s);
+    return u.protocol === 'https:' && !u.search && !u.hash && u.pathname.endsWith('.js') ? { src: u.toString(), id: i } : null;
+  } catch {
+    return null;
+  }
+}
+/** The lines a page's head gets for Umami: the cleaner and Leave first, then the tracker (both defer, so in that order). */
+export const trackerTags = ({ src, id }) =>
+  `<script src="js/analytics.js" defer></script>\n<script src="${src}" data-website-id="${id}" data-domains="${ANALYTICS_HOSTS.money.join(',')}" data-exclude-hash="true" data-before-send="clearUmamiBeforeSend" defer></script>\n`;
+
 const read = (p) => fs.readFileSync(path.join(SITE, p), 'utf8');
 const exists = (p) => fs.existsSync(path.join(SITE, p));
 /* str.replace in Python replaces every occurrence; String.replaceAll with a function keeps `$`
@@ -136,7 +161,7 @@ const swap = (s, from, to) => s.split(from).join(to);
 export const pagePath = (file) => (file === 'index.html' ? '/' : `/${file.replace(/\.html$/, '')}`);
 
 /** One page, as build.py writes it (reference) or as the site serves it. */
-export function assemble(file, { reference = false, endpoint = '' } = {}) {
+export function assemble(file, { reference = false, endpoint = '', analytics = null } = {}) {
   const { order, title, desc, nav, extra = [], noindex = false } = PAGES[file];
   const ids = order.filter((i) => exists(`sections/${i}.html`));
   const assets = [...extra, ...ids];
@@ -167,6 +192,8 @@ export function assemble(file, { reference = false, endpoint = '' } = {}) {
   page = page.replace(/(<meta name="description" content="[^"]*">)/, (m) => `${m}\n${head}`);
   // 4. the waitlist endpoint, read by js/join.js
   if (endpoint) page = page.replace('</head>', () => `<script>window.CLEAR_WAITLIST = ${JSON.stringify({ endpoint })};</script>\n</head>`);
+  // 6. Umami, when the env names it
+  if (analytics) page = page.replace('</head>', () => `${trackerTags(analytics)}</head>`);
   return page;
 }
 
@@ -179,12 +206,19 @@ export function buildSite({ env = process.env, out = DIST, log = console.log } =
     throw new Error(`${JOIN_ENDPOINT_ENV} is not set: the waitlist form would only simulate its answers.`);
   }
   if (endpoint && !/^https:\/\/[^\s"'<>]+$/.test(endpoint)) throw new Error(`${JOIN_ENDPOINT_ENV} is not an https URL.`);
+  const rawSrc = env[UMAMI_SRC_ENV],
+    rawId = env[UMAMI_ID_ENV];
+  const analytics = tracker(rawSrc, rawId);
+  if (!analytics && (rawSrc?.trim() || rawId?.trim())) throw new Error(`${UMAMI_SRC_ENV} must be an https .js URL and ${UMAMI_ID_ENV} a website id.`);
 
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(out, { recursive: true });
-  for (const file of Object.keys(PAGES)) fs.writeFileSync(path.join(out, file), assemble(file, { endpoint }));
+  for (const file of Object.keys(PAGES)) fs.writeFileSync(path.join(out, file), assemble(file, { endpoint, analytics }));
   for (const dir of ['css', 'js', 'static']) copyDir(path.join(SITE, dir), path.join(out, dir));
+  // ours, not the design source's: js/analytics.js (change 6)
+  copyDir(EXTRA, out);
   if (!endpoint) log(`apps/money: ${JOIN_ENDPOINT_ENV} is not set; the waitlist form will simulate its answers.`);
+  if (!analytics) log(`apps/money: ${UMAMI_SRC_ENV} and ${UMAMI_ID_ENV} are not set; no page loads Umami.`);
 
   const urls = Object.keys(PAGES)
     .filter((f) => !PAGES[f].noindex)

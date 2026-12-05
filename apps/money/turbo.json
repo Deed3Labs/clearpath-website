@@ -4,7 +4,7 @@
   "tasks": {
     "build": {
       "outputs": ["dist/**"],
-      "env": ["NEXT_PUBLIC_JOIN_ENDPOINT", "VERCEL_ENV"]
+      "env": ["NEXT_PUBLIC_JOIN_ENDPOINT", "NEXT_PUBLIC_UMAMI_SRC", "NEXT_PUBLIC_UMAMI_WEBSITE_ID", "VERCEL_ENV"]
     },
     "test": {
       "outputs": []
