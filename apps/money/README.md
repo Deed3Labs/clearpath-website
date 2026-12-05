@@ -37,7 +37,7 @@ npm test -w @clear-web/money
 2. Links between the pages are clean (`/card`, not `card.html`), so a click isn't a redirect.
 3. Each page has a canonical link on `https://useclear.org`, except `invite` and `joined`, which get `noindex` instead.
 4. Each page sets `window.CLEAR_WAITLIST = { endpoint }` from `NEXT_PUBLIC_JOIN_ENDPOINT` at build time.
-5. The footer's "The co-op" and Legal links are filled from `@clear-web/site-config`: coop.useclear.org, and the docs site's legal pages. Sign in stays `#`.
+5. The footer's "The co-op" and Legal links are filled from `@clear-web/site-config`: coop.useclear.org, and the docs site's legal pages. The Help column gets a Docs link to the docs site above Sign in, which stays `#`.
 6. With `NEXT_PUBLIC_UMAMI_SRC` and `NEXT_PUBLIC_UMAMI_WEBSITE_ID` set (Production in Vercel), each page loads `js/analytics.js` and then Umami's tracker, which counts on useclear.org and www only. The Command Center's Growth page reads the visits back. `js/analytics.js` strips every query parameter but `utm_` (an invite's `?ref=` never leaves) and sends `Leave` as a page closes, as the co-op site's tracker does. Without the two variables no page loads either; a malformed one fails the build.
 
 `dist/` also gets `sitemap.xml`, without `invite` and `joined`, and `robots.txt`.
@@ -50,6 +50,7 @@ The design source arrives as a zip; `site/` is re-synced from it. These changes 
 2. **The footer's `{{site:…}}` placeholders in `sections/footer.html`:**
    - the co-op column: `coop`, `coop-host`, `coop-housing`, `coop-shops`;
    - the Legal column: `terms`, `privacy`, `card-agreement`, `points-terms`;
+   - the Help column: `help-docs`, before Sign in's `<li>` (the whole Docs item; reference mode fills it with nothing);
    - the legal line: `legal`.
 3. **`js/base.js`: the hero waitlist forms.** These are the forms outside `[data-wl]`: `hero`, `cp-hero`, `rw-hero`, `er-hero`, `sf-hero` and `er-members`. They hand their email to the join section's form and submit it there, so `js/join.js` sends it. In the source they're a prototype mock that says "You're on the list" and sends nothing.
 4. **`css/join.css`: `#joined [hidden] { display: none !important; }`.** Without it, the confirmation page shows the sample share link and the Share button in states that have no link.

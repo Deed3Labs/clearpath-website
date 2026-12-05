@@ -14,7 +14,7 @@ test('1. the static folder is static/, and nothing points into assets/', () => {
 
 test('2. the footer links come from site-config', () => {
   const f = read('sections/footer.html');
-  for (const k of ['coop', 'coop-host', 'coop-housing', 'coop-shops', 'terms', 'privacy', 'card-agreement', 'points-terms', 'legal']) assert.ok(f.includes(`{{site:${k}}}`), k);
+  for (const k of ['coop', 'coop-host', 'coop-housing', 'coop-shops', 'terms', 'privacy', 'card-agreement', 'points-terms', 'help-docs', 'legal']) assert.ok(f.includes(`{{site:${k}}}`), k);
 });
 
 test('3. the hero waitlist forms hand their email to the join section instead of faking a success', () => {

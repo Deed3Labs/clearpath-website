@@ -10,7 +10,7 @@ export declare const ORIGINS: Readonly<{
 }>;
 export declare function host(origin: string): string;
 export declare const LINKS: Readonly<{
-  money: Readonly<{ coop: string; housing: string; shops: string; terms: string; privacy: string; cardAgreement: string; pointsTerms: string }>;
+  money: Readonly<{ coop: string; housing: string; shops: string; terms: string; privacy: string; cardAgreement: string; pointsTerms: string; docs: string }>;
   coop: Readonly<{ clearMoney: string }>;
 }>;
 export declare const LEGAL_LINE: string;

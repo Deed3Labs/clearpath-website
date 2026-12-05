@@ -35,6 +35,8 @@ for (const file of FILES) {
       .replace('<a href="#">Privacy<', '<a href="https://docs.useclear.org/legal/privacy">Privacy<')
       .replace('<a href="#">Card agreement<', '<a href="https://docs.useclear.org/legal/card-agreement">Card agreement<')
       .replace('<a href="#">Points terms<', '<a href="https://docs.useclear.org/legal/points-terms">Points terms<')
+      // the Help column gets Docs, above Sign in
+      .replace('<li><a href="#">Sign in<', '<li><a href="https://docs.useclear.org">Docs<svg class="lk-arr" viewBox="0 0 14 10" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="#">Sign in<')
       .replace(new RegExp(`href="(${names})\\.html(#[^"]*)?"`, 'g'), (_, n, h = '') => `href="${pagePath(`${n}.html`)}${h}"`)
       .replace(/(<meta name="description" content="[^"]*">)/, (m) => `${m}\n${head}`);
     assert.equal(assemble(file), expected);

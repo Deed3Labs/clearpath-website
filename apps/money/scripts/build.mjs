@@ -18,7 +18,8 @@
 //      time, the contract js/join.js documents. With no endpoint (a local build) join.js simulates.
 //   5. The footer's "The co-op" links go to coop.useclear.org (from @clear-web/site-config):
 //      the published build linked useclear.org, which is this site now, and had "#" for
-//      Housing and For shops. The Legal column links the docs site's pages; Sign in stays "#".
+//      Housing and For shops. The Legal column links the docs site's pages, and the Help column
+//      gets a Docs link to the docs site above Sign in, which stays "#".
 //   6. With NEXT_PUBLIC_UMAMI_SRC and NEXT_PUBLIC_UMAMI_WEBSITE_ID set (Production in Vercel), each
 //      page loads js/analytics.js and then Umami's tracker, counting on useclear.org and www only
 //      (ANALYTICS_HOSTS.money). Without them, no page loads either.
@@ -49,6 +50,8 @@ export const FILL = {
   privacy: LINKS.money.privacy,
   'card-agreement': LINKS.money.cardAgreement,
   'points-terms': LINKS.money.pointsTerms,
+  // the Help column's Docs link, above Sign in: an item of its own, so reference mode leaves no trace of it
+  'help-docs': `<li><a href="${LINKS.money.docs}">Docs<svg class="lk-arr" viewBox="0 0 14 10" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>`,
   legal: LEGAL_LINE,
 };
 export const REFERENCE_FILL = {
@@ -60,6 +63,7 @@ export const REFERENCE_FILL = {
   privacy: '#',
   'card-agreement': '#',
   'points-terms': '#',
+  'help-docs': '',
   legal: 'Clear is a member-owned cooperative, not a bank.',
 };
 const fill = (page, values) =>
