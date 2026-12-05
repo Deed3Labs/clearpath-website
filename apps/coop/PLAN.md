@@ -217,7 +217,8 @@ mockup's `.phero .hero-h1` values.
   the mockup's formats (`$5,000+`, `$2M+`, `200+`, compact `$400K` via plain arithmetic).
 - Side panel: what happens next, the caveat (member: "Joining the waitlist is not an
   application and does not affect your credit." verbatim), "Your answers" progress bar.
-- Submit: **keep the existing endpoint logic and rule**: POST to `NEXT_PUBLIC_JOIN_ENDPOINT`,
+- Submit: **keep the existing endpoint logic and rule**: POST to `NEXT_PUBLIC_JOIN_API_ENDPOINT` (the
+  Clear API's join route), else `NEXT_PUBLIC_JOIN_ENDPOINT`,
   confirmation only after a 2xx, otherwise the existing error string and "nothing was stored".
   Confirmation repeats back what was sent; below 1000px scroll it into view. No mockup
   simulated submit, no "Preview of the confirmed state" note.
