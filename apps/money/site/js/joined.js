@@ -7,6 +7,9 @@
     const KEY = 'clear:joined', q = new URLSearchParams(location.search);
     let v = null;
     try { v = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (_) {}
+    // the confirm link in a waitlist email lands here as ?s=confirmed (or confirm_invalid): that wins
+    // over anything an earlier signup stored in this browser
+    if (q.get('s') === 'confirmed' || q.get('s') === 'confirm_invalid') v = { status: q.get('s'), position: 0, link: '', email: '' };
     if (!v && q.has('s')) v = { status: q.get('s'), position: +q.get('p') || 0, link: q.get('l') || '', email: '' };
     if (!v) { location.replace('index.html#join'); return; }
 
@@ -15,6 +18,8 @@
       waitlisted: ['Your place in line', '#' + Number(v.position).toLocaleString('en-US'), 'Invites go out by email, in line order. Every friend who joins with your link moves you up.'],
       waiting: ['Already on the list', 'Welcome back.', 'We just emailed you your place in line and your link to share.'],
       invited: ['Invite accepted', 'You’re in.', 'Check your email for the link to download Clear and open your account.'],
+      confirmed: ['Email confirmed', 'You’re confirmed.', 'You’re in line. If a friend’s link brought you here, it now counts for them. Your invite comes by email when it’s your turn.'],
+      confirm_invalid: ['Link not recognised', 'That link didn’t work.', 'It may be old or mistyped. Join again with the same email and we’ll send you a fresh one.'],
       '': ['On the list', 'You’re in line.', 'Your invite comes by email when it’s your turn.'],
     };
     const st = S[v.status] ? v.status : '';
