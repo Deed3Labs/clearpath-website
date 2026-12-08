@@ -61,6 +61,9 @@ export const FILL = {
   'badge-savings': '<span class="sw-b">Fully reserved</span>',
   'badge-earn': '<span class="sw-b no">Co-op reserve</span>',
   'badge-points': '<span class="sw-b">Toward a home</span>',
+  // Repair assurance's line on the safety page and the rewards ladder (README patch 13)
+  'repair-safety': '<p>Up to $1,000 a year for repairs.</p>',
+  'repair-rewards': '<p>Up to $1,000 a year for repairs, paid straight to whoever does the work.</p>',
 };
 export const REFERENCE_FILL = {
   coop: 'https://useclear.org',
@@ -77,6 +80,8 @@ export const REFERENCE_FILL = {
   'badge-savings': '<span class="sw-b no">Not FDIC insured</span>',
   'badge-earn': '<span class="sw-b no">Not insured</span>',
   'badge-points': '<span class="sw-b no">Not money</span>',
+  'repair-safety': '<p>Help with a repair at home.</p>',
+  'repair-rewards': '<p>Help with a repair on the place you live.</p>',
 };
 const fill = (page, values) =>
   page.replace(/\{\{site:([a-z-]+)\}\}/g, (_, k) => {

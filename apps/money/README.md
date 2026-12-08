@@ -70,7 +70,9 @@ The design source arrives as a zip; `site/` is re-synced from it. These changes 
 
 12. **`sections/sf-where.html`: the "Covered by" badges.** The four badges are `{{site:badge-…}}` placeholders, filled by `scripts/build.mjs` (reference mode puts the source's back, so it still matches byte for byte). Spendable keeps "Held at a bank", Savings "Fully reserved", Earn "Co-op reserve" and Points "Toward a home". Spendable, Savings and Points are filled (the source's dark badge); Earn's stays outlined. The source had "Not FDIC insured", "Not insured" and "Not money", outlined, for the last three.
 
-`test/patches.test.mjs` fails until all twelve are back.
+13. **`sections/sf-backed.html` + `sections/rw-ladder.html`: Repair assurance's line.** Both are `{{site:repair-…}}` placeholders, filled by `scripts/build.mjs`. The safety page says "Up to $1,000 a year for repairs." and the rewards ladder adds "paid straight to whoever does the work." The source had "Help with a repair at home." and "Help with a repair on the place you live." The amount is the governance parameter (Protocol-Contracts `docs/governance/parameters.md`).
+
+`test/patches.test.mjs` fails until all thirteen are back.
 
 ## The waitlist
 
