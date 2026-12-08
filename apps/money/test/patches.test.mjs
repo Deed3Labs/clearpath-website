@@ -90,5 +90,4 @@ test('12. the safety page\'s "Covered by" badges', async () => {
   assert.equal(FILL['badge-savings'], '<span class="sw-b">Fully reserved</span>');
   assert.equal(FILL['badge-earn'], '<span class="sw-b no">Co-op reserve</span>');
   assert.equal(FILL['badge-points'], '<span class="sw-b">Toward a home</span>');
-  assert.match(read('css/sf-where.css'), /#sf-where \.sw-b \{[^}]*background: var\(--green\)/);
 });
