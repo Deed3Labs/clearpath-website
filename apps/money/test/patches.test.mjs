@@ -91,3 +91,11 @@ test('12. the safety page\'s "Covered by" badges', async () => {
   assert.equal(FILL['badge-earn'], '<span class="sw-b no">Co-op reserve</span>');
   assert.equal(FILL['badge-points'], '<span class="sw-b">Toward a home</span>');
 });
+
+test("13. Repair assurance's line says what it covers", async () => {
+  assert.ok(read('sections/sf-backed.html').includes('{{site:repair-safety}}'));
+  assert.ok(read('sections/rw-ladder.html').includes('{{site:repair-rewards}}'));
+  const { FILL } = await import('../scripts/build.mjs');
+  assert.equal(FILL['repair-safety'], '<p>Up to $1,000 a year for repairs.</p>');
+  assert.equal(FILL['repair-rewards'], '<p>Up to $1,000 a year for repairs, paid straight to whoever does the work.</p>');
+});

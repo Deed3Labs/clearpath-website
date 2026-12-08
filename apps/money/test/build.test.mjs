@@ -45,6 +45,9 @@ for (const file of FILES) {
             .replace('<span class="sw-b no">Not FDIC insured</span>', '<span class="sw-b">Fully reserved</span>')
       .replace('<span class="sw-b no">Not insured</span>', '<span class="sw-b no">Co-op reserve</span>')
       .replace('<span class="sw-b no">Not money</span>', '<span class="sw-b">Toward a home</span>')
+      // Repair assurance's line (patch 13)
+      .replace('<p>Help with a repair at home.</p>', '<p>Up to $$1,000 a year for repairs.</p>')
+      .replace('<p>Help with a repair on the place you live.</p>', '<p>Up to $$1,000 a year for repairs, paid straight to whoever does the work.</p>')
       // the header starts in its hero's tone (change 7)
       .replace('<header class="site-head">', TONE[file] ? `<header class="site-head" data-tone="${TONE[file]}">` : '<header class="site-head">');
     assert.equal(assemble(file), expected);
