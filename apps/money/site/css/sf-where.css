@@ -9,7 +9,7 @@
 #sf-where h3 { font-family: var(--f-display); font-weight: 700; font-size: clamp(22px, 2vw, 28px); letter-spacing: -0.03em; }
 #sf-where li p { text-wrap: pretty; font-size: 16px; line-height: 1.45; color: var(--fg2); max-width: 36ch; }
 #sf-where li p .label { display: none; }
-#sf-where .sw-b { justify-self: end; display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 999px; background: var(--ink); color: var(--paper-3); font-size: 13px; font-weight: 600; white-space: nowrap; }
+#sf-where .sw-b { justify-self: end; display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 999px; background: var(--green); color: var(--paper-3); font-size: 13px; font-weight: 600; white-space: nowrap; }
 #sf-where .sw-b.no { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px rgba(22,33,29,.3); }
 @media (max-width: 1000px) {
   #sf-where .sw-head { display: none; }

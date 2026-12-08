@@ -56,6 +56,11 @@ export const FILL = {
   // the Help column's Docs link, above Sign in: an item of its own, so reference mode leaves no trace of it
   'help-docs': `<li><a href="${LINKS.money.docs}">Docs<svg class="lk-arr" viewBox="0 0 14 10" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>`,
   legal: LEGAL_LINE,
+  // the safety page's "Covered by" badges (README patch 12)
+  'badge-spendable': '<span class="sw-b">FDIC insured</span>',
+  'badge-savings': '<span class="sw-b">Fully reserved</span>',
+  'badge-earn': '<span class="sw-b no">Co-op reserve</span>',
+  'badge-points': '<span class="sw-b">Toward a home</span>',
 };
 export const REFERENCE_FILL = {
   coop: 'https://useclear.org',
@@ -68,6 +73,10 @@ export const REFERENCE_FILL = {
   'points-terms': '#',
   'help-docs': '',
   legal: 'Clear is a member-owned cooperative, not a bank.',
+  'badge-spendable': '<span class="sw-b">Held at a bank</span>',
+  'badge-savings': '<span class="sw-b no">Not FDIC insured</span>',
+  'badge-earn': '<span class="sw-b no">Not insured</span>',
+  'badge-points': '<span class="sw-b no">Not money</span>',
 };
 const fill = (page, values) =>
   page.replace(/\{\{site:([a-z-]+)\}\}/g, (_, k) => {

@@ -68,7 +68,9 @@ The design source arrives as a zip; `site/` is re-synced from it. These changes 
 
 11. **`js/joined.js`: the confirm link's two states.** The API's waitlist emails carry a link that confirms the address and redirects to `/joined?s=confirmed`, or `?s=confirm_invalid` for a link it doesn't recognise. A confirmed address is what lets a referral move its referrer up the line. Those two states win over a signup stored earlier in the same browser, so the page shows the confirmation rather than an old place in line.
 
-`test/patches.test.mjs` fails until all eleven are back.
+12. **`sections/sf-where.html` + `css/sf-where.css`: the "Covered by" badges.** The four badges are `{{site:badge-…}}` placeholders, filled by `scripts/build.mjs` (reference mode puts the source's back, so it still matches byte for byte). Spendable says "FDIC insured", Savings "Fully reserved", Earn "Co-op reserve" and Points "Toward a home". The first, second and fourth are filled in `--green`; Earn's stays outlined. The source had "Held at a bank", "Not FDIC insured", "Not insured" and "Not money", with only the first filled, in ink.
+
+`test/patches.test.mjs` fails until all twelve are back.
 
 ## The waitlist
 
