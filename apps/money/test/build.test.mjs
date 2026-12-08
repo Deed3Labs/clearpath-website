@@ -41,6 +41,10 @@ for (const file of FILES) {
       .replace('<li><a href="#">Sign in<', '<li><a href="https://docs.useclear.org">Docs<svg class="lk-arr" viewBox="0 0 14 10" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="#">Sign in<')
       .replace(new RegExp(`href="(${names})\\.html(#[^"]*)?"`, 'g'), (_, n, h = '') => `href="${pagePath(`${n}.html`)}${h}"`)
       .replace(/(<meta name="description" content="[^"]*">)/, (m) => `${m}\n${head}`)
+      // the safety page's "Covered by" badges (patch 12)
+            .replace('<span class="sw-b no">Not FDIC insured</span>', '<span class="sw-b">Fully reserved</span>')
+      .replace('<span class="sw-b no">Not insured</span>', '<span class="sw-b no">Co-op reserve</span>')
+      .replace('<span class="sw-b no">Not money</span>', '<span class="sw-b">Toward a home</span>')
       // the header starts in its hero's tone (change 7)
       .replace('<header class="site-head">', TONE[file] ? `<header class="site-head" data-tone="${TONE[file]}">` : '<header class="site-head">');
     assert.equal(assemble(file), expected);
