@@ -86,7 +86,7 @@ test('12. the safety page\'s "Covered by" badges', async () => {
   const h = read('sections/sf-where.html');
   for (const k of ['spendable', 'savings', 'earn', 'points']) assert.ok(h.includes(`{{site:badge-${k}}}`), k);
   const { FILL } = await import('../scripts/build.mjs');
-  assert.equal(FILL['badge-spendable'], '<span class="sw-b">FDIC insured</span>');
+  assert.equal(FILL['badge-spendable'], '<span class="sw-b">Held at a bank</span>');
   assert.equal(FILL['badge-savings'], '<span class="sw-b">Fully reserved</span>');
   assert.equal(FILL['badge-earn'], '<span class="sw-b no">Co-op reserve</span>');
   assert.equal(FILL['badge-points'], '<span class="sw-b">Toward a home</span>');

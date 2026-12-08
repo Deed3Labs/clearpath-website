@@ -57,7 +57,7 @@ export const FILL = {
   'help-docs': `<li><a href="${LINKS.money.docs}">Docs<svg class="lk-arr" viewBox="0 0 14 10" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>`,
   legal: LEGAL_LINE,
   // the safety page's "Covered by" badges (README patch 12)
-  'badge-spendable': '<span class="sw-b">FDIC insured</span>',
+  'badge-spendable': '<span class="sw-b">Held at a bank</span>',
   'badge-savings': '<span class="sw-b">Fully reserved</span>',
   'badge-earn': '<span class="sw-b no">Co-op reserve</span>',
   'badge-points': '<span class="sw-b">Toward a home</span>',
